@@ -7,6 +7,7 @@ from pathlib import Path
 import hashlib
 import json
 import os
+import time
 
 import numpy as np
 
@@ -48,7 +49,17 @@ def atomic_json(path, value):
             stream.write(canonical(value)+b'\n')
             stream.flush()
             os.fsync(stream.fileno())
-        os.replace(temporary, path)
+        # Windows indexers/readers can hold a sharing lock very briefly. Keep
+        # the old complete file visible, retry only the atomic rename, then
+        # fail closed if access does not recover. Never unlink the target.
+        for attempt in range(6):
+            try:
+                os.replace(temporary,path)
+                break
+            except PermissionError:
+                if attempt==5:
+                    raise
+                time.sleep(.05*2**attempt)
     finally:
         if temporary.exists():
             temporary.unlink()

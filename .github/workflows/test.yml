@@ -18,6 +18,10 @@ jobs:
     name: Run Unit Tests
     runs-on: ${{ matrix.os }}
     timeout-minutes: 20
+    env:
+      OMP_NUM_THREADS: '4'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
     defaults:
       run:
         shell: bash
@@ -47,6 +51,9 @@ jobs:
 
       - name: Run execution smoke checks
         run: |
+          python -m unittest discover -s phase_a_rsm_blocking -p 'test_extended*.py'
+          python -m unittest discover -s phase_a_rsm_blocking -p test_datasets_registry.py
+          python phase_a_rsm_blocking/scripts/run_extended_regression_study.py --mode smoke --stage all --n-splits 2 --n-seeds 2 --budget 60 --methods Planned_CCD Sequential_CCD_GP Maximin_LHS --time-fractions --cache results/extended_ci_cache --output-dir results/extended_ci_smoke
           python -m unittest discover -s phase_b_sequential_xai -p test_protocol_extensions.py
           python run_experiment.py --smoke
           python phase_b_sequential_xai/run_phase_b.py --stage smoke --device cpu --threshold-mode capacity_matched --latency-panel-size 32 --consistent-tfidf-perturbations --output-dir results/protocol_smoke --findings-dir results/protocol_smoke/findings
