@@ -41,6 +41,7 @@ class ExecutionSession:
     def checkpoint(self):
         if self.hours is not None and self.clock()-self.started >= self.hours*3600:
             raise SessionBudgetReached('Execution session budget reached at a safe checkpoint')
+        self.finish('RUNNING')
 
     def finish(self, status, *, request_shutdown=False):
         if self.path is None:

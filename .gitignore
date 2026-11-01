@@ -57,4 +57,5 @@ phase_b_sequential_xai/results/
 # Local caches for the prospective regression suite
 /data/regression_suite/
 /data/prospective_final_access.json
+/data/prospective_final_access_identity.json
 /data/prospective_final_access_lock/

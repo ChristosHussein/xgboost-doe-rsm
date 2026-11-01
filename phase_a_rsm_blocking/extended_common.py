@@ -19,6 +19,13 @@ def digest(value):
     return hashlib.sha256(canonical(value)).hexdigest()
 
 
+def timed_cases(protocol):
+    """Predeclared method/time matrix, shared by collection and verification."""
+    primary=set(protocol.get('primary_comparison',['Planned_CCD','Sequential_CCD_GP']))
+    return [(method,fraction) for method in protocol['methods'] for fraction in protocol.get('time_fractions',[])
+            if protocol.get('all_timed_methods',True) or fraction>=1. or method in primary]
+
+
 def seed_for(master, dataset_id, split_id, seed_id=0, stream=0):
     """Stable named streams; never depend on method order or Python hash().
 
