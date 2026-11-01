@@ -194,6 +194,7 @@ def build_plan(pilot,output):
         conditional_planning=True,final_outcomes_used=False,
         assumptions=['Gaussian random effects, paired differences, split-cluster working inference; partitions overlap.',
             'Variance inflated twofold; pilot variance estimates from three splits remain very uncertain.',
+            'Timed-arm planning uses fixed-fit paired variability as a proxy; actual time-budgeted variability may differ.',
             '80% detection power at the practical margin and CI halfwidth targets are planning goals, not equivalence guarantees.',
             'Candidate allocation is bounded at twelve splits and five seeds; unmet goals must be reported.',
             'Response-model and latency comparisons are secondary precision diagnostics; not powered by the score calculation.'],
