@@ -111,9 +111,15 @@ def supervise(root,cache,registry):
             if not description.exists():
                 description.write_text(content,encoding='utf-8')
             main=root/'main_study'
+            design=plan.get('main_design',{})
+            main_datasets=design.get('datasets',DATASETS)
             options=['--mode','full','--planning-report',str(plan_path)]
+            if 'methods' in design:
+                options.extend(['--methods',*design['methods']])
+            if 'timed_fractions' in design:
+                options.extend(['--time-fractions',*(str(v) for v in design['timed_fractions'])])
             for stage in ['search','timed','responses','simulations','refit','timing','readiness','final','analyse']:
-                run('main_'+stage,main,options,stage)
+                run('main_'+stage,main,options,stage,datasets=main_datasets)
             status('COMPLETED','independently_reconstructed_analysis',planning_report=str(plan_path),
                    experiment_description=str(description),results=str(main))
         except BaseException as error:
@@ -123,7 +129,10 @@ def supervise(root,cache,registry):
 
 
 def describe(plan):
-    counts=plan['recommendation'];forecast=plan['runtime_forecast']
+    counts=plan['recommendation'];forecast=plan['runtime_forecast'];design=plan.get('main_design',{})
+    datasets=', '.join(design.get('datasets',DATASETS))
+    methods=', '.join(design.get('methods',['Planned_CCD','Sequential_CCD_GP','Maximin_LHS','Random_Search','TPE_SingleObj','MO_TPE','Constrained_TPE']))
+    fractions=', '.join(f'{round(100*v)}%' for v in design.get('timed_fractions',[.25,.5,.75,1.]))
     return f'''# Prospective design, adaptation and response-model study
 
 Research question: when do adaptive additions to a common experimental design
@@ -131,17 +140,16 @@ improve model selection or response prediction enough to justify their cost?
 CCD, GP modelling and sequential design are established methods. The contribution
 is their controlled comparison, not a claim to have invented their combination.
 
-Datasets: Airfoil Self-Noise, Spambase, Bank Marketing, California Housing,
-Concrete, kin8nm and Combined Cycle Power Plant. The first three supply new-to-this-
-pipeline final holdouts; the earlier regression suite is a replication cohort
-with declared prior development use. Historical IMDb results remain historical.
+Main study datasets: {datasets}.
+Full-input development pilots also covered California Housing, Concrete, kin8nm
+and Combined Cycle Power Plant as an exploratory replication cohort with declared
+prior development use. Historical IMDb results remain historical.
 Bank excludes post-contact duration and uses chronological partitions; Airfoil
 holds out experimental condition groups. Other tasks use random/stratified splits.
 
 The primary planned/adaptive pair shares 28 full-rank FCCD observations and adds
 28 preplanned maximin-LHS or GP expected-improvement observations, respectively.
-Maximin LHS, Random Search, single-objective TPE, MO-TPE and constrained TPE are
-additional arms. All use common observed-point accuracy and compromise selection.
+Main study arms: {methods}. All use common observed-point accuracy and compromise selection.
 Each search has 56 configurations with five nuisance folds: 280 logical fits.
 Shared physical fits and each arm's charged budget are recorded separately.
 
@@ -157,9 +165,8 @@ then shared across methods within a partition. Learning rate is 0.05–0.30,
 depth 3–9, subsample 0.5–1 and regularization 0.1–10. Untuned XGBoost,
 capacity-matched untuned XGBoost and a linear model are reference arms.
 
-Equal-wall-clock searches are separate runs. Every method receives 100% of the
-planned arm's mean search time within its partition; the matched pair also
-receives 25%, 50% and 75% diagnostics. A completed evaluation after its deadline
+Equal-wall-clock searches are separate runs at timed fractions ({fractions}) of the
+planned arm's mean search time within its partition. A completed evaluation after its deadline
 is recorded as cost but is ineligible for selection. Final assessment covers
 the frozen policy selections; development histories provide convergence curves.
 

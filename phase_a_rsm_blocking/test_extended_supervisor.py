@@ -45,6 +45,41 @@ class SupervisorTests(unittest.TestCase):
             self.assertEqual(commands[1],commands[0]+['--resume'])
             self.assertEqual(json.loads((root/'status.json').read_text())['state'],'FAILED_SAFE_STOP')
 
+    def test_main_stage_honours_frozen_main_design_scope(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root=Path(temporary);commands=[]
+            completed=['engineering_pilot_all','engineering_pilot_assessment','statistical_pilot_search',
+                'statistical_pilot_assessment','statistical_pilot_responses','initial20_search',
+                'initial20_assessment','initial20_responses','offcentre8_search','offcentre8_assessment',
+                'offcentre8_responses']
+            (root/'status.json').write_text(json.dumps(dict(completed_stages=completed)))
+            (root/'planning_report.json').write_text(json.dumps(dict(
+                status='READY_FOR_MAIN',
+                recommendation=dict(splits=6,seeds=3,planning_goals_met=False),
+                runtime_forecast=dict(overhead_scenario_hours=[26.6,66.8]),
+                main_design=dict(datasets=['airfoil','spambase','bank_marketing'],
+                    methods=['Planned_CCD','Sequential_CCD_GP','Maximin_LHS','Random_Search','TPE_SingleObj'],
+                    timed_fractions=[1.0]))))
+            class Process:
+                pid=123
+                def wait(self):
+                    return 0
+            def spawn(command,**kwargs):
+                commands.append(list(command));return Process()
+            with patch.object(supervisor.subprocess,'Popen',side_effect=spawn):
+                supervisor.supervise(root,root/'cache',root/'registry.json')
+            self.assertEqual(len(commands),9)
+            self.assertIn('--datasets',commands[0])
+            ds_idx=commands[0].index('--datasets')
+            self.assertEqual(commands[0][ds_idx+1:ds_idx+4],['airfoil','spambase','bank_marketing'])
+            self.assertIn('--methods',commands[0])
+            m_idx=commands[0].index('--methods')
+            self.assertEqual(commands[0][m_idx+1:m_idx+6],
+                ['Planned_CCD','Sequential_CCD_GP','Maximin_LHS','Random_Search','TPE_SingleObj'])
+            self.assertIn('--time-fractions',commands[0])
+            tf_idx=commands[0].index('--time-fractions')
+            self.assertEqual(commands[0][tf_idx+1],'1.0')
+
 
 if __name__=='__main__':
     unittest.main()
