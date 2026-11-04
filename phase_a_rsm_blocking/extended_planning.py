@@ -10,6 +10,7 @@ import time
 
 import numpy as np
 from scipy import stats
+from scipy.integrate import quad
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 from sklearn.linear_model import Ridge,LogisticRegression
@@ -91,6 +92,27 @@ def assess_development(destination,protocol,arrays,partition_fn,*,resume):
     return result
 
 
+def two_sided_power(critical,df,noncentrality):
+    """P(|T|>critical), with an independently formulated numerical fallback.
+
+    T=(Z+noncentrality)/sqrt(V/df), Z normal and V chi-square. Integrate
+    conditional normal tails over the chi-square quantile to avoid density
+    singularities. A failed probability calculation never becomes power=1.
+    """
+    if not np.isfinite([critical,df,noncentrality]).all() or critical<=0 or df<=0:
+        raise ValueError('Finite critical value/noncentrality and positive degrees of freedom required')
+    value=float(stats.nct.sf(critical,df,noncentrality)+stats.nct.cdf(-critical,df,noncentrality))
+    if np.isfinite(value) and 0<=value<=1:
+        return dict(power=value,method='scipy_noncentral_t',numerical_error=None)
+    def integrand(u):
+        cutoff=critical*np.sqrt(stats.chi2.ppf(u,df)/df)
+        return float(stats.norm.sf(cutoff-noncentrality)+stats.norm.cdf(-cutoff-noncentrality))
+    value,error=quad(integrand,0.,1.,epsabs=1e-10,epsrel=1e-10,limit=200)
+    if not np.isfinite([value,error]).all() or not 0<=value<=1 or error>1e-8:
+        raise ValueError('Noncentral-t power could not be calculated accurately')
+    return dict(power=float(value),method='normal_chi_square_quadrature',numerical_error=float(error))
+
+
 def repeat_scenarios(differences,margin,*,tests):
     components=variance_components(differences)
     rows=[]
@@ -103,12 +125,16 @@ def repeat_scenarios(differences,margin,*,tests):
             critical=stats.t.ppf(1-alpha/2,df)
             if se>0:
                 nc=margin/se
-                power=float(stats.nct.sf(critical,df,nc)+stats.nct.cdf(-critical,df,nc))
+                calculation=two_sided_power(float(critical),df,float(nc))
+                power=calculation['power']
                 half=float(stats.t.ppf(.975,df)*se)
             else:
-                power=None;half=None
+                power=None;half=None;nc=None
+                calculation=dict(method='undefined_zero_estimated_variance',numerical_error=None)
             rows.append(dict(splits=splits,seeds=seeds,power_at_margin=power,halfwidth95=half,
                 margin=float(margin),variance_multiplier=2.,alpha_bonferroni=alpha,
+                planning_standard_error=se,noncentrality=nc,power_method=calculation['method'],
+                power_numerical_error=calculation['numerical_error'],
                 planning_goals_met=bool(power is not None and power>=.8 and half<=margin)))
     return rows
 
