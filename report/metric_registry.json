@@ -4937,7 +4937,7 @@
     "output/research_extension_main/run/campaign/main_assessment_results.json": "7401491a055da29b89e15fc39a92797041d741a80634a356694d945b7235a781",
     "output/research_extension_main/run/campaign/response_analysis.json": "31aa6aa75c11bc5bf8f9d7c6a74e9164220d9b9b45c2b3eaca69935463311531",
     "output/research_extension_main/run/campaign/timing_summary.json": "aa7c5cf72c1954aaf95dffec0c62f0ab7029a60221d72d8cc8534caee5b5697e",
-    "report/extension_evidence.py": "913013ba1c8c01feb7c9aed3ef7a3ac69402afd57eca5700c445a77e57435bc1",
+    "report/extension_evidence.py": "5b8948b7a6ac893e521615064aba380e7225a858e3846665ae44d696569dcd6b",
     "phase_a_rsm_blocking/results/env.json": "d61b16b25bcc0797bf49fade33bb177a3de42ad04aeecd8a0ecf0a8ba77af566",
     "findings/phase_a/figures/explainer_research_pipeline.pdf": "402bf27dd9699582a04520284d7b81be3ce9667ed6d70d7174c2fa9b33fdb11e",
     "findings/phase_a/figures/explainer_design_projection.pdf": "7ffee6253ef190d76b20b1d0ced3fedbc986571737177120aad2aa6c089b76bc",

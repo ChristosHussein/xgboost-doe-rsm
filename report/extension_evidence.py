@@ -436,7 +436,7 @@ def emit_extension(root: Path, out: Path, metric, table, save_figure):
         ax.set_xticks(x, cats, fontsize=8.5)
         ax.set_ylabel('Mean error / rate (lower is better)')
         ax.set_title('GP stabilization: dev vs. held-out confirmation')
-        ax.legend(fontsize=8, frameon=False)
+        ax.legend(loc='upper right', fontsize=8, frameon=False)
 
         ax2 = axes[1]
         cps = np.array([28, 56, 112])
@@ -444,15 +444,15 @@ def emit_extension(root: Path, out: Path, metric, table, save_figure):
             ('Sequential_CCD_GP', 'Sequential CCD-GP', '#d47b26', '-o'),
             ('Sequential_LHS_GP', 'Sequential LHS-GP', '#27856c', '-s'),
             ('Planned_CCD', 'Planned CCD', '#3566a1', '--^'),
-            ('Planned_LHS', 'Planned LHS', '#7b61a8', '--v'),
-            ('Random_Pool_CCD', 'Random-pool CCD', '#7f7f7f', ':d'),
+            ('Planned_LHS', 'Planned LHS', '#7b61a8', '--D'),
+            ('Random_Pool_CCD', 'Random-pool CCD', '#7f7f7f', ':x'),
         ]
         for mid, mlabel, col, fmt_s in mstyles:
             ys = _display([c_conf['regret_by_cp_method'][(int(cp), mid)] for cp in cps])
             ax2.plot(cps, ys, fmt_s, color=col, linewidth=1.8, markersize=5, label=mlabel)
         ax2.set_xticks(cps)
         ax2.set(xlabel='Complete evaluation budget', ylabel='Mean true regret (20 strata)', title='Held-out confirmation regret trajectories')
-        ax2.legend(fontsize=8, frameon=False)
+        ax2.legend(loc='upper right', fontsize=8, frameon=False)
         save_figure(fig, 'phase_c_oracles.pdf', list(oracle_paths.values()))
 
     # Figure C2: Margin-Normalized Primary Confirmatory Forest Plot
@@ -497,8 +497,8 @@ def emit_extension(root: Path, out: Path, metric, table, save_figure):
             ('Sequential_CCD_GP', 'Sequential CCD-GP', '#d47b26', '-o'),
             ('Planned_CCD', 'Planned CCD', '#3566a1', '--^'),
             ('Sequential_LHS_GP', 'Sequential LHS-GP', '#27856c', '-s'),
-            ('Planned_LHS', 'Planned LHS', '#7b61a8', '--v'),
-            ('TPE_SingleObj', 'Single-obj. TPE', '#b5523b', '-.d'),
+            ('Planned_LHS', 'Planned LHS', '#7b61a8', '--D'),
+            ('TPE_SingleObj', 'Single-obj. TPE', '#b5523b', '-.+'),
             ('Random_Search', 'Random search', '#7f7f7f', ':x'),
         ]
         for ax, (ds_id, _, dlabel, task_str, _, _) in zip(axes.flat, DATASETS):
@@ -517,7 +517,7 @@ def emit_extension(root: Path, out: Path, metric, table, save_figure):
             ax.set_ylabel('Final holdout loss')
             if ds_id == 'qsar_biodegradation':
                 ax.legend(fontsize=7.2, loc='center right', frameon=True, facecolor='white', framealpha=0.85)
-        axes[0, 0].legend(fontsize=7.5, loc='best', frameon=True, facecolor='white', framealpha=0.85)
+        axes[0, 0].legend(fontsize=7.5, loc='upper right', frameon=True, facecolor='white', framealpha=0.85)
         save_figure(fig, 'phase_c_checkpoints.pdf', [fr_path])
 
     # Figure C4: Post-Freeze Response-Surface Fidelity and Dual 95% Coverage
