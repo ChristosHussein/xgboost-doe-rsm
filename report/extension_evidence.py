@@ -444,7 +444,7 @@ def emit_extension(root: Path, out: Path, metric, table, save_figure):
             ('Sequential_CCD_GP', 'Sequential CCD-GP', '#d47b26', '-o'),
             ('Sequential_LHS_GP', 'Sequential LHS-GP', '#27856c', '-s'),
             ('Planned_CCD', 'Planned CCD', '#3566a1', '--^'),
-            ('Planned_LHS', 'Planned LHS', '#7b61a8', '--D'),
+            ('Planned_LHS', 'Planned LHS', '#7b61a8', '--P'),
             ('Random_Pool_CCD', 'Random-pool CCD', '#7f7f7f', ':x'),
         ]
         for mid, mlabel, col, fmt_s in mstyles:
@@ -497,7 +497,7 @@ def emit_extension(root: Path, out: Path, metric, table, save_figure):
             ('Sequential_CCD_GP', 'Sequential CCD-GP', '#d47b26', '-o'),
             ('Planned_CCD', 'Planned CCD', '#3566a1', '--^'),
             ('Sequential_LHS_GP', 'Sequential LHS-GP', '#27856c', '-s'),
-            ('Planned_LHS', 'Planned LHS', '#7b61a8', '--D'),
+            ('Planned_LHS', 'Planned LHS', '#7b61a8', '--P'),
             ('TPE_SingleObj', 'Single-obj. TPE', '#b5523b', '-.+'),
             ('Random_Search', 'Random search', '#7f7f7f', ':x'),
         ]
