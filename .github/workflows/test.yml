@@ -93,6 +93,7 @@ jobs:
           cd report
           pdflatex -halt-on-error -interaction=nonstopmode -output-directory="$RUNNER_TEMP/paper" report.tex
           pdflatex -halt-on-error -interaction=nonstopmode -output-directory="$RUNNER_TEMP/paper" report.tex
+          pdflatex -halt-on-error -interaction=nonstopmode -output-directory="$RUNNER_TEMP/paper" report.tex
           pdftotext -layout report.pdf "$RUNNER_TEMP/published.txt"
           pdftotext -layout "$RUNNER_TEMP/paper/report.pdf" "$RUNNER_TEMP/rebuilt.txt"
           python - <<'PY'
