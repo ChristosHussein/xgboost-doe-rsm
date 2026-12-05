@@ -44,6 +44,7 @@ if args.check:
     raise SystemExit(0)
 OUT=args.output
 (OUT/'figures').mkdir(parents=True,exist_ok=True)
+(OUT/'tables').mkdir(parents=True,exist_ok=True)
 sys.path.insert(0,str(ROOT/'phase_b_sequential_xai'))
 from xgb_doe_xai.study import check_study
 from verify_words import verify_words
@@ -69,7 +70,7 @@ def show(name):
 def table(name,headers,rows):
     s='\\begin{tabular}{l'+'r'*(len(headers)-1)+'}\n\\toprule\n'+' & '.join(headers)+' \\\\\n\\midrule\n'
     s+=''.join(' & '.join(row)+' \\\\\n' for row in rows)+'\\bottomrule\n\\end{tabular}\n'
-    (OUT/(name+'.tex')).write_text(s,encoding='utf-8',newline='\n')
+    (OUT/'tables'/(name+'.tex')).write_text(s,encoding='utf-8',newline='\n')
 
 
 figure_sources={}
@@ -428,11 +429,22 @@ for i,(method,label) in enumerate(labels.items()):
             cells.append(metric('Matched'+chr(65+i)+model+field.replace('_',''),value,paths[0],'mean across repeats: val_loss.comparisons.'+model+'.'+field,'.3f'))
     rows.append(cells)
 table('b_same_model',['Sampling','RSM rank','RSM pairs','GP rank','GP pairs'],rows)
+from extension_evidence import emit_extension
+emit_extension(ROOT,OUT,metric,table,save_figure)
+sources['report/extension_evidence.py']=source_digest(ROOT/'report/extension_evidence.py')
 tex='\n'.join('\\expandafter\\def\\csname metric'+k+'\\endcsname{'+show(k)+'}' for k in registry)
 (OUT/'numbers.tex').write_text(tex,encoding='utf-8',newline='\n')
 accelerator=contract['accelerator'].split(',')[0]
 timing_environment=observations[0]['latency']['environment']
+host_environment_path=ROOT/'phase_a_rsm_blocking/results/env.json'
+host_environment=read(host_environment_path)
+sources[host_environment_path.relative_to(ROOT).as_posix()]=source_digest(host_environment_path)
 text_metrics={
+ 'HostOsName':dict(value=' '.join(host_environment['platform'].split('-')[:2]),source='phase_a_rsm_blocking/results/env.json',selector='platform: OS name'),
+ 'HostCpuName':dict(value=host_environment['cpu_model'],source='phase_a_rsm_blocking/results/env.json',selector='cpu_model'),
+ 'HostWindows':dict(value=host_environment['platform'],source='phase_a_rsm_blocking/results/env.json',selector='platform'),
+ 'HostWindowsBuild':dict(value=host_environment['platform'].split('-')[2].split('.')[-1],source='phase_a_rsm_blocking/results/env.json',selector='platform: Windows build'),
+ 'RecordedPlatform':dict(value=contract['platform'],source='results/phase_b/imdb/measurement_contract.json',selector='platform'),
  'AcceleratorName':dict(value=accelerator,source='results/phase_b/imdb/measurement_contract.json',selector='accelerator name'),
  'InferenceProcessor':dict(value=timing_environment['processor'],source='results/phase_b/imdb/evaluations.jsonl',selector='latency.environment.processor'),
  'XGBoostVersion':dict(value=contract['dependencies']['xgboost'],source='results/phase_b/imdb/measurement_contract.json',selector='dependencies.xgboost'),

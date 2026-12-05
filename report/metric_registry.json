@@ -3037,6 +3037,1819 @@
       "selector": "mean across repeats: val_loss.comparisons.gp.interaction_correlation",
       "format": ".3f",
       "kind": "empirical"
+    },
+    "COracleTrajPerSuite": {
+      "value": 500.0,
+      "source": "output/research_extension/oracle_mechanisms_confirm/oracle_mechanism_results.json",
+      "selector": "len(records)",
+      "format": ".0f",
+      "kind": "protocol"
+    },
+    "COracleTotalTraj": {
+      "value": 1500.0,
+      "source": "output/research_extension/oracle_mechanisms_confirm/oracle_mechanism_results.json",
+      "selector": "3 * len(records) across dev legacy, dev stabilized, confirmation",
+      "format": ".0f",
+      "kind": "protocol"
+    },
+    "COracleCases": {
+      "value": 5.0,
+      "source": "output/research_extension/oracle_mechanisms_confirm/oracle_mechanism_results.json",
+      "selector": "distinct analytical oracle cases",
+      "format": ".0f",
+      "kind": "protocol"
+    },
+    "COracleNoiseRegimes": {
+      "value": 4.0,
+      "source": "output/research_extension/oracle_mechanisms_confirm/oracle_mechanism_results.json",
+      "selector": "distinct oracle noise regimes",
+      "format": ".0f",
+      "kind": "protocol"
+    },
+    "COracleStrata": {
+      "value": 20.0,
+      "source": "output/research_extension/oracle_mechanisms_confirm/oracle_mechanism_results.json",
+      "selector": "case x noise_regime strata count",
+      "format": ".0f",
+      "kind": "protocol"
+    },
+    "COracleMaxDiscrep": {
+      "value": 1.4432899320127035e-15,
+      "source": "output/research_extension/oracle_mechanisms_dev/oracle_mechanism_results.json",
+      "selector": "max oracle_checks.max_absolute_discrepancy across all three suites",
+      "format": ".2e",
+      "kind": "empirical"
+    },
+    "COracleConfirmDiscrep": {
+      "value": 1.3322676295501878e-15,
+      "source": "output/research_extension/oracle_mechanisms_confirm/oracle_mechanism_results.json",
+      "selector": "max oracle_checks.max_absolute_discrepancy on confirmation suite",
+      "format": ".2e",
+      "kind": "empirical"
+    },
+    "COracleLegacyCollapseCount": {
+      "value": 125.0,
+      "source": "output/research_extension/oracle_mechanisms_dev/oracle_mechanism_results.json",
+      "selector": "GP lower-bound length-scale collapse count at cp=112",
+      "format": ".0f",
+      "kind": "empirical"
+    },
+    "COracleConfirmCollapseCount": {
+      "value": 2.0,
+      "source": "output/research_extension/oracle_mechanisms_confirm/oracle_mechanism_results.json",
+      "selector": "GP lower-bound length-scale collapse count at cp=112",
+      "format": ".0f",
+      "kind": "empirical"
+    },
+    "COracleConfirmSeqPlanWins": {
+      "value": 91.0,
+      "source": "output/research_extension/oracle_mechanisms_confirm/oracle_mechanism_results.json",
+      "selector": "Sequential_CCD_GP vs Planned_CCD paired wins at cp=112",
+      "format": ".0f",
+      "kind": "empirical"
+    },
+    "COracleConfirmSeqPlanTies": {
+      "value": 5.0,
+      "source": "output/research_extension/oracle_mechanisms_confirm/oracle_mechanism_results.json",
+      "selector": "Sequential_CCD_GP vs Planned_CCD paired ties at cp=112",
+      "format": ".0f",
+      "kind": "empirical"
+    },
+    "COracleConfirmSeqPlanLosses": {
+      "value": 4.0,
+      "source": "output/research_extension/oracle_mechanisms_confirm/oracle_mechanism_results.json",
+      "selector": "Sequential_CCD_GP vs Planned_CCD paired losses at cp=112",
+      "format": ".0f",
+      "kind": "empirical"
+    },
+    "COracleConfirmPairTotal": {
+      "value": 100.0,
+      "source": "output/research_extension/oracle_mechanisms_confirm/oracle_mechanism_results.json",
+      "selector": "paired oracle instances per contrast at cp=112",
+      "format": ".0f",
+      "kind": "protocol"
+    },
+    "COracleConfirmSeqPlanDiff": {
+      "value": -0.28891519521362247,
+      "source": "output/research_extension/oracle_mechanisms_confirm/oracle_mechanism_results.json",
+      "selector": "Sequential_CCD_GP minus Planned_CCD mean regret at cp=112",
+      "format": ".4f",
+      "kind": "empirical"
+    },
+    "COracleConfirmSeqRandWins": {
+      "value": 89.0,
+      "source": "output/research_extension/oracle_mechanisms_confirm/oracle_mechanism_results.json",
+      "selector": "Sequential_CCD_GP vs Random_Pool_CCD paired wins at cp=112",
+      "format": ".0f",
+      "kind": "empirical"
+    },
+    "COracleConfirmLhsWins": {
+      "value": 96.0,
+      "source": "output/research_extension/oracle_mechanisms_confirm/oracle_mechanism_results.json",
+      "selector": "Sequential_LHS_GP vs Planned_LHS paired wins at cp=112",
+      "format": ".0f",
+      "kind": "empirical"
+    },
+    "COracleConfirmGpOlsRatio": {
+      "value": 2.07208036445245,
+      "source": "output/research_extension/oracle_mechanisms_confirm/oracle_mechanism_results.json",
+      "selector": "quadratic / stabilized GP global RMSE ratio on Sequential_CCD_GP",
+      "format": ".2f",
+      "kind": "empirical"
+    },
+    "COraDevLegRandPoolRegret": {
+      "value": 0.40785767253465616,
+      "source": "output/research_extension/oracle_mechanisms_dev/oracle_mechanism_results.json",
+      "selector": "Random_Pool_CCD mean true regret across strata at cp=112",
+      "format": ".4f",
+      "kind": "empirical"
+    },
+    "COraDevStabRandPoolRegret": {
+      "value": 0.40785767253465616,
+      "source": "output/research_extension/oracle_mechanisms_dev_stabilized/oracle_mechanism_results.json",
+      "selector": "Random_Pool_CCD mean true regret across strata at cp=112",
+      "format": ".4f",
+      "kind": "empirical"
+    },
+    "COraConfirmRandPoolRegret": {
+      "value": 0.3942264209171443,
+      "source": "output/research_extension/oracle_mechanisms_confirm/oracle_mechanism_results.json",
+      "selector": "Random_Pool_CCD mean true regret across strata at cp=112",
+      "format": ".4f",
+      "kind": "empirical"
+    },
+    "COraDevLegPlanCcdRegret": {
+      "value": 0.33966187279845195,
+      "source": "output/research_extension/oracle_mechanisms_dev/oracle_mechanism_results.json",
+      "selector": "Planned_CCD mean true regret across strata at cp=112",
+      "format": ".4f",
+      "kind": "empirical"
+    },
+    "COraDevStabPlanCcdRegret": {
+      "value": 0.33966187279845195,
+      "source": "output/research_extension/oracle_mechanisms_dev_stabilized/oracle_mechanism_results.json",
+      "selector": "Planned_CCD mean true regret across strata at cp=112",
+      "format": ".4f",
+      "kind": "empirical"
+    },
+    "COraConfirmPlanCcdRegret": {
+      "value": 0.3589595857083725,
+      "source": "output/research_extension/oracle_mechanisms_confirm/oracle_mechanism_results.json",
+      "selector": "Planned_CCD mean true regret across strata at cp=112",
+      "format": ".4f",
+      "kind": "empirical"
+    },
+    "COraDevLegSeqCcdRegret": {
+      "value": 0.08974995558480782,
+      "source": "output/research_extension/oracle_mechanisms_dev/oracle_mechanism_results.json",
+      "selector": "Sequential_CCD_GP mean true regret across strata at cp=112",
+      "format": ".4f",
+      "kind": "empirical"
+    },
+    "COraDevStabSeqCcdRegret": {
+      "value": 0.07010040096664619,
+      "source": "output/research_extension/oracle_mechanisms_dev_stabilized/oracle_mechanism_results.json",
+      "selector": "Sequential_CCD_GP mean true regret across strata at cp=112",
+      "format": ".4f",
+      "kind": "empirical"
+    },
+    "COraConfirmSeqCcdRegret": {
+      "value": 0.07004439049475009,
+      "source": "output/research_extension/oracle_mechanisms_confirm/oracle_mechanism_results.json",
+      "selector": "Sequential_CCD_GP mean true regret across strata at cp=112",
+      "format": ".4f",
+      "kind": "empirical"
+    },
+    "COraDevLegPlanLhsRegret": {
+      "value": 0.4241202125892663,
+      "source": "output/research_extension/oracle_mechanisms_dev/oracle_mechanism_results.json",
+      "selector": "Planned_LHS mean true regret across strata at cp=112",
+      "format": ".4f",
+      "kind": "empirical"
+    },
+    "COraDevStabPlanLhsRegret": {
+      "value": 0.4241202125892663,
+      "source": "output/research_extension/oracle_mechanisms_dev_stabilized/oracle_mechanism_results.json",
+      "selector": "Planned_LHS mean true regret across strata at cp=112",
+      "format": ".4f",
+      "kind": "empirical"
+    },
+    "COraConfirmPlanLhsRegret": {
+      "value": 0.390652961111393,
+      "source": "output/research_extension/oracle_mechanisms_confirm/oracle_mechanism_results.json",
+      "selector": "Planned_LHS mean true regret across strata at cp=112",
+      "format": ".4f",
+      "kind": "empirical"
+    },
+    "COraDevLegSeqLhsRegret": {
+      "value": 0.07547542751106391,
+      "source": "output/research_extension/oracle_mechanisms_dev/oracle_mechanism_results.json",
+      "selector": "Sequential_LHS_GP mean true regret across strata at cp=112",
+      "format": ".4f",
+      "kind": "empirical"
+    },
+    "COraDevStabSeqLhsRegret": {
+      "value": 0.06523926764221605,
+      "source": "output/research_extension/oracle_mechanisms_dev_stabilized/oracle_mechanism_results.json",
+      "selector": "Sequential_LHS_GP mean true regret across strata at cp=112",
+      "format": ".4f",
+      "kind": "empirical"
+    },
+    "COraConfirmSeqLhsRegret": {
+      "value": 0.08014963708988607,
+      "source": "output/research_extension/oracle_mechanisms_confirm/oracle_mechanism_results.json",
+      "selector": "Sequential_LHS_GP mean true regret across strata at cp=112",
+      "format": ".4f",
+      "kind": "empirical"
+    },
+    "COraDevLegGpGlobal": {
+      "value": 0.3530191352640042,
+      "source": "output/research_extension/oracle_mechanisms_dev/oracle_mechanism_results.json",
+      "selector": "Sequential_CCD_GP gp_seq_ccd.global_rmse at cp=112",
+      "format": ".4f",
+      "kind": "empirical"
+    },
+    "COraDevStabGpGlobal": {
+      "value": 0.059374391823994455,
+      "source": "output/research_extension/oracle_mechanisms_dev_stabilized/oracle_mechanism_results.json",
+      "selector": "Sequential_CCD_GP gp_seq_ccd.global_rmse at cp=112",
+      "format": ".4f",
+      "kind": "empirical"
+    },
+    "COraConfirmGpGlobal": {
+      "value": 0.05874657231688417,
+      "source": "output/research_extension/oracle_mechanisms_confirm/oracle_mechanism_results.json",
+      "selector": "Sequential_CCD_GP gp_seq_ccd.global_rmse at cp=112",
+      "format": ".4f",
+      "kind": "empirical"
+    },
+    "COraDevLegQuadGlobal": {
+      "value": 0.10382167905741939,
+      "source": "output/research_extension/oracle_mechanisms_dev/oracle_mechanism_results.json",
+      "selector": "Sequential_CCD_GP quad_seq_ccd.global_rmse at cp=112",
+      "format": ".4f",
+      "kind": "empirical"
+    },
+    "COraDevStabQuadGlobal": {
+      "value": 0.12205245394856909,
+      "source": "output/research_extension/oracle_mechanisms_dev_stabilized/oracle_mechanism_results.json",
+      "selector": "Sequential_CCD_GP quad_seq_ccd.global_rmse at cp=112",
+      "format": ".4f",
+      "kind": "empirical"
+    },
+    "COraConfirmQuadGlobal": {
+      "value": 0.12172761897670156,
+      "source": "output/research_extension/oracle_mechanisms_confirm/oracle_mechanism_results.json",
+      "selector": "Sequential_CCD_GP quad_seq_ccd.global_rmse at cp=112",
+      "format": ".4f",
+      "kind": "empirical"
+    },
+    "COraDevLegGpLocal": {
+      "value": 0.3979786885005186,
+      "source": "output/research_extension/oracle_mechanisms_dev/oracle_mechanism_results.json",
+      "selector": "Sequential_CCD_GP gp_seq_ccd.local_rmse at cp=112",
+      "format": ".4f",
+      "kind": "empirical"
+    },
+    "COraDevStabGpLocal": {
+      "value": 0.033135765687635294,
+      "source": "output/research_extension/oracle_mechanisms_dev_stabilized/oracle_mechanism_results.json",
+      "selector": "Sequential_CCD_GP gp_seq_ccd.local_rmse at cp=112",
+      "format": ".4f",
+      "kind": "empirical"
+    },
+    "COraConfirmGpLocal": {
+      "value": 0.030406467773278913,
+      "source": "output/research_extension/oracle_mechanisms_confirm/oracle_mechanism_results.json",
+      "selector": "Sequential_CCD_GP gp_seq_ccd.local_rmse at cp=112",
+      "format": ".4f",
+      "kind": "empirical"
+    },
+    "COraDevLegGpShap": {
+      "value": 0.14422456986194832,
+      "source": "output/research_extension/oracle_mechanisms_dev/oracle_mechanism_results.json",
+      "selector": "Sequential_CCD_GP gp_seq_ccd.shap_rmse at cp=112",
+      "format": ".4f",
+      "kind": "empirical"
+    },
+    "COraDevStabGpShap": {
+      "value": 0.024362082779493303,
+      "source": "output/research_extension/oracle_mechanisms_dev_stabilized/oracle_mechanism_results.json",
+      "selector": "Sequential_CCD_GP gp_seq_ccd.shap_rmse at cp=112",
+      "format": ".4f",
+      "kind": "empirical"
+    },
+    "COraConfirmGpShap": {
+      "value": 0.023849392273884683,
+      "source": "output/research_extension/oracle_mechanisms_confirm/oracle_mechanism_results.json",
+      "selector": "Sequential_CCD_GP gp_seq_ccd.shap_rmse at cp=112",
+      "format": ".4f",
+      "kind": "empirical"
+    },
+    "COraDevLegGpSobol": {
+      "value": 0.18871802170775492,
+      "source": "output/research_extension/oracle_mechanisms_dev/oracle_mechanism_results.json",
+      "selector": "Sequential_CCD_GP gp_seq_ccd.sobol_rmse at cp=112",
+      "format": ".4f",
+      "kind": "empirical"
+    },
+    "COraDevStabGpSobol": {
+      "value": 0.04243402878041838,
+      "source": "output/research_extension/oracle_mechanisms_dev_stabilized/oracle_mechanism_results.json",
+      "selector": "Sequential_CCD_GP gp_seq_ccd.sobol_rmse at cp=112",
+      "format": ".4f",
+      "kind": "empirical"
+    },
+    "COraConfirmGpSobol": {
+      "value": 0.04275167048138503,
+      "source": "output/research_extension/oracle_mechanisms_confirm/oracle_mechanism_results.json",
+      "selector": "Sequential_CCD_GP gp_seq_ccd.sobol_rmse at cp=112",
+      "format": ".4f",
+      "kind": "empirical"
+    },
+    "COraDevLegCollapsePct": {
+      "value": 25.0,
+      "source": "output/research_extension/oracle_mechanisms_dev/oracle_mechanism_results.json",
+      "selector": "percent of 500 GP fits hitting lower length-scale bound at cp=112",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "COraDevStabCollapsePct": {
+      "value": 0.0,
+      "source": "output/research_extension/oracle_mechanisms_dev_stabilized/oracle_mechanism_results.json",
+      "selector": "percent of 500 GP fits hitting lower length-scale bound at cp=112",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "COraConfirmCollapsePct": {
+      "value": 0.4,
+      "source": "output/research_extension/oracle_mechanisms_confirm/oracle_mechanism_results.json",
+      "selector": "percent of 500 GP fits hitting lower length-scale bound at cp=112",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CDatasetCount": {
+      "value": 4.0,
+      "source": "output/research_extension_main/worker/frozen_protocol.json",
+      "selector": "len(datasets)",
+      "format": ".0f",
+      "kind": "protocol"
+    },
+    "CPartitions": {
+      "value": 4.0,
+      "source": "output/research_extension_main/worker/frozen_protocol.json",
+      "selector": "len(partition_ids)",
+      "format": ".0f",
+      "kind": "protocol"
+    },
+    "COptSeeds": {
+      "value": 20.0,
+      "source": "output/research_extension_main/worker/frozen_protocol.json",
+      "selector": "len(optimizer_ids)",
+      "format": ".0f",
+      "kind": "protocol"
+    },
+    "CModelSchedules": {
+      "value": 3.0,
+      "source": "output/research_extension_main/worker/frozen_protocol.json",
+      "selector": "len(model_schedule_ids)",
+      "format": ".0f",
+      "kind": "protocol"
+    },
+    "CPrimaryCells": {
+      "value": 240.0,
+      "source": "output/research_extension_main/worker/frozen_protocol.json",
+      "selector": "P * O * M primary crossed cells per arm per dataset",
+      "format": ".0f",
+      "kind": "protocol"
+    },
+    "CSecCells": {
+      "value": 40.0,
+      "source": "output/research_extension_main/worker/frozen_protocol.json",
+      "selector": "secondary crossed cells per arm per dataset",
+      "format": ".0f",
+      "kind": "protocol"
+    },
+    "CTimedCells": {
+      "value": 80.0,
+      "source": "output/research_extension_main/worker/frozen_protocol.json",
+      "selector": "equal-wall-clock cells per arm per dataset",
+      "format": ".0f",
+      "kind": "protocol"
+    },
+    "CCkptInit": {
+      "value": 28.0,
+      "source": "output/research_extension_main/worker/frozen_protocol.json",
+      "selector": "checkpoints[0]",
+      "format": ".0f",
+      "kind": "protocol"
+    },
+    "CCkptMid": {
+      "value": 56.0,
+      "source": "output/research_extension_main/worker/frozen_protocol.json",
+      "selector": "checkpoints[1]",
+      "format": ".0f",
+      "kind": "protocol"
+    },
+    "CCkptMax": {
+      "value": 112.0,
+      "source": "output/research_extension_main/worker/frozen_protocol.json",
+      "selector": "checkpoints[2]",
+      "format": ".0f",
+      "kind": "protocol"
+    },
+    "CFolds": {
+      "value": 5.0,
+      "source": "output/research_extension_main/worker/frozen_protocol.json",
+      "selector": "folds",
+      "format": ".0f",
+      "kind": "protocol"
+    },
+    "CCapGridLow": {
+      "value": 100.0,
+      "source": "output/research_extension_main/worker/frozen_protocol.json",
+      "selector": "capacity_grid[0]",
+      "format": ".0f",
+      "kind": "protocol"
+    },
+    "CCapGridMid": {
+      "value": 300.0,
+      "source": "output/research_extension_main/worker/frozen_protocol.json",
+      "selector": "capacity_grid[1]",
+      "format": ".0f",
+      "kind": "protocol"
+    },
+    "CCapGridHigh": {
+      "value": 600.0,
+      "source": "output/research_extension_main/worker/frozen_protocol.json",
+      "selector": "capacity_grid[2]",
+      "format": ".0f",
+      "kind": "protocol"
+    },
+    "CBootstrapResamples": {
+      "value": 2000.0,
+      "source": "output/research_extension_main/worker/frozen_protocol.json",
+      "selector": "bootstrap_resamples",
+      "format": ".0f",
+      "kind": "protocol"
+    },
+    "CRespGlobalPts": {
+      "value": 32.0,
+      "source": "output/research_extension_main/worker/frozen_protocol.json",
+      "selector": "response_checks.global_points",
+      "format": ".0f",
+      "kind": "protocol"
+    },
+    "CRespLocalPts": {
+      "value": 16.0,
+      "source": "output/research_extension_main/worker/frozen_protocol.json",
+      "selector": "response_checks.local_points",
+      "format": ".0f",
+      "kind": "protocol"
+    },
+    "CRespReplicates": {
+      "value": 3.0,
+      "source": "output/research_extension_main/worker/frozen_protocol.json",
+      "selector": "response_checks.replicates",
+      "format": ".0f",
+      "kind": "protocol"
+    },
+    "CRespPanels": {
+      "value": 16.0,
+      "source": "output/research_extension_main/worker/frozen_protocol.json",
+      "selector": "total post-freeze unseen response panels",
+      "format": ".0f",
+      "kind": "protocol"
+    },
+    "CTimingSessions": {
+      "value": 3.0,
+      "source": "output/research_extension_main/worker/frozen_protocol.json",
+      "selector": "inference_timing.sessions",
+      "format": ".0f",
+      "kind": "protocol"
+    },
+    "CTimingWarmups": {
+      "value": 10.0,
+      "source": "output/research_extension_main/worker/frozen_protocol.json",
+      "selector": "inference_timing.warmups",
+      "format": ".0f",
+      "kind": "protocol"
+    },
+    "CTimingCalls": {
+      "value": 50.0,
+      "source": "output/research_extension_main/worker/frozen_protocol.json",
+      "selector": "inference_timing.calls",
+      "format": ".0f",
+      "kind": "protocol"
+    },
+    "CTimingGapSec": {
+      "value": 60.0,
+      "source": "output/research_extension_main/worker/frozen_protocol.json",
+      "selector": "inference_timing.min_gap_seconds",
+      "format": ".0f",
+      "kind": "protocol"
+    },
+    "CIntervalLevel": {
+      "value": 95.0,
+      "source": "output/research_extension_main/run/campaign/inference_calibration.json",
+      "selector": "nominal 95% confidence interval level",
+      "format": ".0f",
+      "kind": "protocol"
+    },
+    "CActiveHours": {
+      "value": 162.66847750035038,
+      "source": "output/research_extension_campaign/run/active_time_budget.json",
+      "selector": "active_seconds / 3600",
+      "format": ".2f",
+      "kind": "empirical"
+    },
+    "CBudgetMaxHours": {
+      "value": 336.0,
+      "source": "output/research_extension_campaign/run/active_time_budget.json",
+      "selector": "max_active_hours",
+      "format": ".0f",
+      "kind": "protocol"
+    },
+    "CInterruptedSessions": {
+      "value": 13.0,
+      "source": "output/research_extension_campaign/run/active_time_budget.json",
+      "selector": "uncertain_interrupted_sessions",
+      "format": ".0f",
+      "kind": "empirical"
+    },
+    "CCalTrials": {
+      "value": 100.0,
+      "source": "output/research_extension_main/run/campaign/inference_calibration.json",
+      "selector": "scenarios.null_zero.trials",
+      "format": ".0f",
+      "kind": "protocol"
+    },
+    "CCalNullCov": {
+      "value": 94.0,
+      "source": "output/research_extension_main/run/campaign/inference_calibration.json",
+      "selector": "100 * scenarios.null_zero.ci95_empirical_coverage",
+      "format": ".0f",
+      "kind": "empirical"
+    },
+    "CCalNullRej": {
+      "value": 6.0,
+      "source": "output/research_extension_main/run/campaign/inference_calibration.json",
+      "selector": "100 * scenarios.null_zero.diff_rejection_rate",
+      "format": ".0f",
+      "kind": "empirical"
+    },
+    "CCalNullTost": {
+      "value": 94.0,
+      "source": "output/research_extension_main/run/campaign/inference_calibration.json",
+      "selector": "100 * scenarios.null_zero.tost_equivalence_rate",
+      "format": ".0f",
+      "kind": "empirical"
+    },
+    "CCalNonzeroCov": {
+      "value": 96.0,
+      "source": "output/research_extension_main/run/campaign/inference_calibration.json",
+      "selector": "100 * scenarios.nonzero_two_margins.ci95_empirical_coverage",
+      "format": ".0f",
+      "kind": "empirical"
+    },
+    "CCalNonzeroRej": {
+      "value": 100.0,
+      "source": "output/research_extension_main/run/campaign/inference_calibration.json",
+      "selector": "100 * scenarios.nonzero_two_margins.diff_rejection_rate",
+      "format": ".0f",
+      "kind": "empirical"
+    },
+    "CFinalRecords": {
+      "value": 9328.0,
+      "source": "output/research_extension_main/run/campaign/final_results.json",
+      "selector": "len(records) in final_results.json",
+      "format": ".0f",
+      "kind": "empirical"
+    },
+    "CDistinctModels": {
+      "value": 4964.0,
+      "source": "output/research_extension_main/run/campaign/final_results.json",
+      "selector": "distinct_models in final_results.json",
+      "format": ".0f",
+      "kind": "empirical"
+    },
+    "CTimedRunsTotal": {
+      "value": 640.0,
+      "source": "output/research_extension_main/run/campaign/timed_freeze.json",
+      "selector": "len(records) in timed_freeze.json",
+      "format": ".0f",
+      "kind": "empirical"
+    },
+    "CFixedSearchesTotal": {
+      "value": 2880.0,
+      "source": "output/research_extension_main/worker/frozen_protocol.json",
+      "selector": "total fixed-fit search trajectories across primary and secondary blocks",
+      "format": ".0f",
+      "kind": "protocol"
+    },
+    "CDsAbaloneTreesMin": {
+      "value": 100.0,
+      "source": "output/research_extension_main/run/campaign/final_results.json",
+      "selector": "abalone: min calibrated trees across partitions",
+      "format": ".0f",
+      "kind": "protocol"
+    },
+    "CDsAbaloneSearchRows": {
+      "value": 2672.0,
+      "source": "data/regression_suite/search/abalone/manifest.json",
+      "selector": "abalone: search development_rows",
+      "format": ".0f",
+      "kind": "protocol"
+    },
+    "CDsAbaloneAssessRows": {
+      "value": 669.0,
+      "source": "data/regression_suite/search/abalone/manifest.json",
+      "selector": "abalone: main_assessment final_rows",
+      "format": ".0f",
+      "kind": "protocol"
+    },
+    "CDsAbaloneFinalRows": {
+      "value": 836.0,
+      "source": "data/regression_suite/sealed/abalone/manifest.json",
+      "selector": "abalone: sealed final_rows",
+      "format": ".0f",
+      "kind": "protocol"
+    },
+    "CDsAbaloneMargin": {
+      "value": 0.022666908032247718,
+      "source": "output/research_extension_main/worker/frozen_protocol.json",
+      "selector": "abalone: frozen practical margin",
+      "format": ".6f",
+      "kind": "protocol"
+    },
+    "CDsBikeSharingTreesMin": {
+      "value": 100.0,
+      "source": "output/research_extension_main/run/campaign/final_results.json",
+      "selector": "bike_sharing: min calibrated trees across partitions",
+      "format": ".0f",
+      "kind": "protocol"
+    },
+    "CDsBikeSharingTreesMax": {
+      "value": 300.0,
+      "source": "output/research_extension_main/run/campaign/final_results.json",
+      "selector": "bike_sharing: max calibrated trees across partitions",
+      "format": ".0f",
+      "kind": "protocol"
+    },
+    "CDsBikeSharingSearchRows": {
+      "value": 11122.0,
+      "source": "data/regression_suite/search/bike_sharing/manifest.json",
+      "selector": "bike_sharing: search development_rows",
+      "format": ".0f",
+      "kind": "protocol"
+    },
+    "CDsBikeSharingAssessRows": {
+      "value": 2781.0,
+      "source": "data/regression_suite/search/bike_sharing/manifest.json",
+      "selector": "bike_sharing: main_assessment final_rows",
+      "format": ".0f",
+      "kind": "protocol"
+    },
+    "CDsBikeSharingFinalRows": {
+      "value": 3476.0,
+      "source": "data/regression_suite/sealed/bike_sharing/manifest.json",
+      "selector": "bike_sharing: sealed final_rows",
+      "format": ".0f",
+      "kind": "protocol"
+    },
+    "CDsBikeSharingMargin": {
+      "value": 0.7190733320505277,
+      "source": "output/research_extension_main/worker/frozen_protocol.json",
+      "selector": "bike_sharing: frozen practical margin",
+      "format": ".4f",
+      "kind": "protocol"
+    },
+    "CDsMagicTreesMin": {
+      "value": 100.0,
+      "source": "output/research_extension_main/run/campaign/final_results.json",
+      "selector": "magic_gamma_telescope: min calibrated trees across partitions",
+      "format": ".0f",
+      "kind": "protocol"
+    },
+    "CDsMagicTreesMax": {
+      "value": 300.0,
+      "source": "output/research_extension_main/run/campaign/final_results.json",
+      "selector": "magic_gamma_telescope: max calibrated trees across partitions",
+      "format": ".0f",
+      "kind": "protocol"
+    },
+    "CDsMagicSearchRows": {
+      "value": 12169.0,
+      "source": "data/regression_suite/search/magic_gamma_telescope/manifest.json",
+      "selector": "magic_gamma_telescope: search development_rows",
+      "format": ".0f",
+      "kind": "protocol"
+    },
+    "CDsMagicAssessRows": {
+      "value": 3040.0,
+      "source": "data/regression_suite/search/magic_gamma_telescope/manifest.json",
+      "selector": "magic_gamma_telescope: main_assessment final_rows",
+      "format": ".0f",
+      "kind": "protocol"
+    },
+    "CDsMagicFinalRows": {
+      "value": 3811.0,
+      "source": "data/regression_suite/sealed/magic_gamma_telescope/manifest.json",
+      "selector": "magic_gamma_telescope: sealed final_rows",
+      "format": ".0f",
+      "kind": "protocol"
+    },
+    "CDsMagicMargin": {
+      "value": 0.005,
+      "source": "output/research_extension_main/worker/frozen_protocol.json",
+      "selector": "magic_gamma_telescope: frozen practical margin",
+      "format": ".6f",
+      "kind": "protocol"
+    },
+    "CDsQsarTreesMin": {
+      "value": 100.0,
+      "source": "output/research_extension_main/run/campaign/final_results.json",
+      "selector": "qsar_biodegradation: min calibrated trees across partitions",
+      "format": ".0f",
+      "kind": "protocol"
+    },
+    "CDsQsarSearchRows": {
+      "value": 674.0,
+      "source": "data/regression_suite/search/qsar_biodegradation/manifest.json",
+      "selector": "qsar_biodegradation: search development_rows",
+      "format": ".0f",
+      "kind": "protocol"
+    },
+    "CDsQsarAssessRows": {
+      "value": 169.0,
+      "source": "data/regression_suite/search/qsar_biodegradation/manifest.json",
+      "selector": "qsar_biodegradation: main_assessment final_rows",
+      "format": ".0f",
+      "kind": "protocol"
+    },
+    "CDsQsarFinalRows": {
+      "value": 212.0,
+      "source": "data/regression_suite/sealed/qsar_biodegradation/manifest.json",
+      "selector": "qsar_biodegradation: sealed final_rows",
+      "format": ".0f",
+      "kind": "protocol"
+    },
+    "CDsQsarMargin": {
+      "value": 0.005,
+      "source": "output/research_extension_main/worker/frozen_protocol.json",
+      "selector": "qsar_biodegradation: frozen practical margin",
+      "format": ".6f",
+      "kind": "protocol"
+    },
+    "CBikeBlockUnits": {
+      "value": 145.0,
+      "source": "output/research_extension_main/run/campaign/final_analysis.json",
+      "selector": "bike_sharing: 24-hour contiguous bootstrap blocks",
+      "format": ".0f",
+      "kind": "protocol"
+    },
+    "CBikeBlockHours": {
+      "value": 24.0,
+      "source": "output/research_extension_main/run/campaign/final_analysis.json",
+      "selector": "bike_sharing: contiguous_blocks_24 block length in hours",
+      "format": ".0f",
+      "kind": "protocol"
+    },
+    "CPrimAbaloneDiff": {
+      "value": -0.01518357574228207,
+      "source": "output/research_extension_main/run/campaign/final_analysis.json",
+      "selector": "abalone: mean_difference",
+      "format": ".6f",
+      "kind": "empirical"
+    },
+    "CPrimAbaloneSeSearch": {
+      "value": 0.0018720426125713218,
+      "source": "output/research_extension_main/run/campaign/final_analysis.json",
+      "selector": "abalone: se_search_conditional",
+      "format": ".6f",
+      "kind": "empirical"
+    },
+    "CPrimAbaloneSeFinal": {
+      "value": 0.0032205176738605745,
+      "source": "output/research_extension_main/run/campaign/final_analysis.json",
+      "selector": "abalone: se_final_sample",
+      "format": ".6f",
+      "kind": "empirical"
+    },
+    "CPrimAbaloneCiLo": {
+      "value": -0.02250033766540748,
+      "source": "output/research_extension_main/run/campaign/final_analysis.json",
+      "selector": "abalone: ci95_combined[0]",
+      "format": ".6f",
+      "kind": "empirical"
+    },
+    "CPrimAbaloneCiHi": {
+      "value": -0.007866813819156658,
+      "source": "output/research_extension_main/run/campaign/final_analysis.json",
+      "selector": "abalone: ci95_combined[1]",
+      "format": ".6f",
+      "kind": "empirical"
+    },
+    "CPrimAbaloneHalfW": {
+      "value": 0.007316761923125412,
+      "source": "output/research_extension_main/run/campaign/final_analysis.json",
+      "selector": "abalone: halfwidth95_combined",
+      "format": ".6f",
+      "kind": "empirical"
+    },
+    "CPrimAbalonePHolm": {
+      "value": 0.00020960530855967016,
+      "source": "output/research_extension_main/run/campaign/final_analysis.json",
+      "selector": "abalone: diff_p_holm",
+      "format": ".4f",
+      "kind": "empirical"
+    },
+    "CPrimAbalonePTost": {
+      "value": 0.06753657870050009,
+      "source": "output/research_extension_main/run/campaign/final_analysis.json",
+      "selector": "abalone: tost_p_holm",
+      "format": ".4f",
+      "kind": "empirical"
+    },
+    "CPrimBikeSharingDiff": {
+      "value": -0.44743199490776586,
+      "source": "output/research_extension_main/run/campaign/final_analysis.json",
+      "selector": "bike_sharing: mean_difference",
+      "format": ".4f",
+      "kind": "empirical"
+    },
+    "CPrimBikeSharingSeSearch": {
+      "value": 0.22298827816242994,
+      "source": "output/research_extension_main/run/campaign/final_analysis.json",
+      "selector": "bike_sharing: se_search_conditional",
+      "format": ".4f",
+      "kind": "empirical"
+    },
+    "CPrimBikeSharingSeFinal": {
+      "value": 0.1067971139763718,
+      "source": "output/research_extension_main/run/campaign/final_analysis.json",
+      "selector": "bike_sharing: se_final_sample",
+      "format": ".4f",
+      "kind": "empirical"
+    },
+    "CPrimBikeSharingCiLo": {
+      "value": -0.9571399469200123,
+      "source": "output/research_extension_main/run/campaign/final_analysis.json",
+      "selector": "bike_sharing: ci95_combined[0]",
+      "format": ".4f",
+      "kind": "empirical"
+    },
+    "CPrimBikeSharingCiHi": {
+      "value": 0.06227595710448053,
+      "source": "output/research_extension_main/run/campaign/final_analysis.json",
+      "selector": "bike_sharing: ci95_combined[1]",
+      "format": ".4f",
+      "kind": "empirical"
+    },
+    "CPrimBikeSharingHalfW": {
+      "value": 0.5097079520122464,
+      "source": "output/research_extension_main/run/campaign/final_analysis.json",
+      "selector": "bike_sharing: halfwidth95_combined",
+      "format": ".4f",
+      "kind": "empirical"
+    },
+    "CPrimBikeSharingPHolm": {
+      "value": 0.24785499142511974,
+      "source": "output/research_extension_main/run/campaign/final_analysis.json",
+      "selector": "bike_sharing: diff_p_holm",
+      "format": ".4f",
+      "kind": "empirical"
+    },
+    "CPrimBikeSharingPTost": {
+      "value": 0.28257723453681277,
+      "source": "output/research_extension_main/run/campaign/final_analysis.json",
+      "selector": "bike_sharing: tost_p_holm",
+      "format": ".4f",
+      "kind": "empirical"
+    },
+    "CPrimMagicDiff": {
+      "value": -0.0007477168401304867,
+      "source": "output/research_extension_main/run/campaign/final_analysis.json",
+      "selector": "magic_gamma_telescope: mean_difference",
+      "format": ".6f",
+      "kind": "empirical"
+    },
+    "CPrimMagicSeSearch": {
+      "value": 0.00021883038111783092,
+      "source": "output/research_extension_main/run/campaign/final_analysis.json",
+      "selector": "magic_gamma_telescope: se_search_conditional",
+      "format": ".6f",
+      "kind": "empirical"
+    },
+    "CPrimMagicSeFinal": {
+      "value": 0.0004563157696122169,
+      "source": "output/research_extension_main/run/campaign/final_analysis.json",
+      "selector": "magic_gamma_telescope: se_final_sample",
+      "format": ".6f",
+      "kind": "empirical"
+    },
+    "CPrimMagicCiLo": {
+      "value": -0.0017413619858903779,
+      "source": "output/research_extension_main/run/campaign/final_analysis.json",
+      "selector": "magic_gamma_telescope: ci95_combined[0]",
+      "format": ".6f",
+      "kind": "empirical"
+    },
+    "CPrimMagicCiHi": {
+      "value": 0.00024592830562940446,
+      "source": "output/research_extension_main/run/campaign/final_analysis.json",
+      "selector": "magic_gamma_telescope: ci95_combined[1]",
+      "format": ".6f",
+      "kind": "empirical"
+    },
+    "CPrimMagicHalfW": {
+      "value": 0.0009936451457598912,
+      "source": "output/research_extension_main/run/campaign/final_analysis.json",
+      "selector": "magic_gamma_telescope: halfwidth95_combined",
+      "format": ".6f",
+      "kind": "empirical"
+    },
+    "CPrimMagicPHolm": {
+      "value": 0.2800118154460976,
+      "source": "output/research_extension_main/run/campaign/final_analysis.json",
+      "selector": "magic_gamma_telescope: diff_p_holm",
+      "format": ".4f",
+      "kind": "empirical"
+    },
+    "CPrimMagicPTost": {
+      "value": 5.053192475183719e-16,
+      "source": "output/research_extension_main/run/campaign/final_analysis.json",
+      "selector": "magic_gamma_telescope: tost_p_holm",
+      "format": ".2e",
+      "kind": "empirical"
+    },
+    "CPrimQsarDiff": {
+      "value": 0.006929132916916852,
+      "source": "output/research_extension_main/run/campaign/final_analysis.json",
+      "selector": "qsar_biodegradation: mean_difference",
+      "format": ".6f",
+      "kind": "empirical"
+    },
+    "CPrimQsarSeSearch": {
+      "value": 0.0021548236103957775,
+      "source": "output/research_extension_main/run/campaign/final_analysis.json",
+      "selector": "qsar_biodegradation: se_search_conditional",
+      "format": ".6f",
+      "kind": "empirical"
+    },
+    "CPrimQsarSeFinal": {
+      "value": 0.004255607710024606,
+      "source": "output/research_extension_main/run/campaign/final_analysis.json",
+      "selector": "qsar_biodegradation: se_final_sample",
+      "format": ".6f",
+      "kind": "empirical"
+    },
+    "CPrimQsarCiLo": {
+      "value": -0.002489194058757689,
+      "source": "output/research_extension_main/run/campaign/final_analysis.json",
+      "selector": "qsar_biodegradation: ci95_combined[0]",
+      "format": ".6f",
+      "kind": "empirical"
+    },
+    "CPrimQsarCiHi": {
+      "value": 0.01634745989259139,
+      "source": "output/research_extension_main/run/campaign/final_analysis.json",
+      "selector": "qsar_biodegradation: ci95_combined[1]",
+      "format": ".6f",
+      "kind": "empirical"
+    },
+    "CPrimQsarHalfW": {
+      "value": 0.00941832697567454,
+      "source": "output/research_extension_main/run/campaign/final_analysis.json",
+      "selector": "qsar_biodegradation: halfwidth95_combined",
+      "format": ".6f",
+      "kind": "empirical"
+    },
+    "CPrimQsarPHolm": {
+      "value": 0.2800118154460976,
+      "source": "output/research_extension_main/run/campaign/final_analysis.json",
+      "selector": "qsar_biodegradation: diff_p_holm",
+      "format": ".4f",
+      "kind": "empirical"
+    },
+    "CPrimQsarPTost": {
+      "value": 0.6567877605627865,
+      "source": "output/research_extension_main/run/campaign/final_analysis.json",
+      "selector": "qsar_biodegradation: tost_p_holm",
+      "format": ".4f",
+      "kind": "empirical"
+    },
+    "CTierTwoAbaloneDiff": {
+      "value": -0.007433518048593157,
+      "source": "output/research_extension_main/run/campaign/main_assessment_results.json",
+      "selector": "abalone: Tier-2 main_assessment Sequential_CCD_GP minus Planned_CCD at cp=112",
+      "format": ".5f",
+      "kind": "empirical"
+    },
+    "CTierTwoBikeSharingDiff": {
+      "value": -0.99560372591732,
+      "source": "output/research_extension_main/run/campaign/main_assessment_results.json",
+      "selector": "bike_sharing: Tier-2 main_assessment Sequential_CCD_GP minus Planned_CCD at cp=112",
+      "format": ".3f",
+      "kind": "empirical"
+    },
+    "CTierTwoMagicDiff": {
+      "value": -0.0012786539492208593,
+      "source": "output/research_extension_main/run/campaign/main_assessment_results.json",
+      "selector": "magic_gamma_telescope: Tier-2 main_assessment Sequential_CCD_GP minus Planned_CCD at cp=112",
+      "format": ".5f",
+      "kind": "empirical"
+    },
+    "CTierTwoQsarDiff": {
+      "value": 0.00221242127883714,
+      "source": "output/research_extension_main/run/campaign/main_assessment_results.json",
+      "selector": "qsar_biodegradation: Tier-2 main_assessment Sequential_CCD_GP minus Planned_CCD at cp=112",
+      "format": ".5f",
+      "kind": "empirical"
+    },
+    "CTimedAbaloneLimit": {
+      "value": 56.0,
+      "source": "output/research_extension_main/run/campaign/timed_freeze.json",
+      "selector": "abalone: frozen equal-wall-clock limit seconds",
+      "format": ".0f",
+      "kind": "protocol"
+    },
+    "CTimedAbaloneSeqElig": {
+      "value": 68.9625,
+      "source": "output/research_extension_main/run/campaign/timed_freeze.json",
+      "selector": "abalone: Sequential_CCD_GP mean eligible timed evaluations",
+      "format": ".2f",
+      "kind": "empirical"
+    },
+    "CTimedAbalonePlanElig": {
+      "value": 58.7125,
+      "source": "output/research_extension_main/run/campaign/timed_freeze.json",
+      "selector": "abalone: Planned_CCD mean eligible timed evaluations",
+      "format": ".2f",
+      "kind": "empirical"
+    },
+    "CTimedBikeSharingLimit": {
+      "value": 70.0,
+      "source": "output/research_extension_main/run/campaign/timed_freeze.json",
+      "selector": "bike_sharing: frozen equal-wall-clock limit seconds",
+      "format": ".0f",
+      "kind": "protocol"
+    },
+    "CTimedBikeSharingSeqElig": {
+      "value": 48.2875,
+      "source": "output/research_extension_main/run/campaign/timed_freeze.json",
+      "selector": "bike_sharing: Sequential_CCD_GP mean eligible timed evaluations",
+      "format": ".2f",
+      "kind": "empirical"
+    },
+    "CTimedBikeSharingPlanElig": {
+      "value": 55.9,
+      "source": "output/research_extension_main/run/campaign/timed_freeze.json",
+      "selector": "bike_sharing: Planned_CCD mean eligible timed evaluations",
+      "format": ".2f",
+      "kind": "empirical"
+    },
+    "CTimedMagicLimit": {
+      "value": 120.0,
+      "source": "output/research_extension_main/run/campaign/timed_freeze.json",
+      "selector": "magic_gamma_telescope: frozen equal-wall-clock limit seconds",
+      "format": ".0f",
+      "kind": "protocol"
+    },
+    "CTimedMagicSeqElig": {
+      "value": 69.125,
+      "source": "output/research_extension_main/run/campaign/timed_freeze.json",
+      "selector": "magic_gamma_telescope: Sequential_CCD_GP mean eligible timed evaluations",
+      "format": ".2f",
+      "kind": "empirical"
+    },
+    "CTimedMagicPlanElig": {
+      "value": 70.525,
+      "source": "output/research_extension_main/run/campaign/timed_freeze.json",
+      "selector": "magic_gamma_telescope: Planned_CCD mean eligible timed evaluations",
+      "format": ".2f",
+      "kind": "empirical"
+    },
+    "CTimedQsarLimit": {
+      "value": 56.0,
+      "source": "output/research_extension_main/run/campaign/timed_freeze.json",
+      "selector": "qsar_biodegradation: frozen equal-wall-clock limit seconds",
+      "format": ".0f",
+      "kind": "protocol"
+    },
+    "CTimedQsarSeqElig": {
+      "value": 57.2625,
+      "source": "output/research_extension_main/run/campaign/timed_freeze.json",
+      "selector": "qsar_biodegradation: Sequential_CCD_GP mean eligible timed evaluations",
+      "format": ".2f",
+      "kind": "empirical"
+    },
+    "CTimedQsarPlanElig": {
+      "value": 65.525,
+      "source": "output/research_extension_main/run/campaign/timed_freeze.json",
+      "selector": "qsar_biodegradation: Planned_CCD mean eligible timed evaluations",
+      "format": ".2f",
+      "kind": "empirical"
+    },
+    "CMethAbaloneSeqCcd": {
+      "value": 2.053639568825275,
+      "source": "output/research_extension_main/run/campaign/final_results.json",
+      "selector": "abalone: Sequential_CCD_GP cp=112 mean final test_loss",
+      "format": ".5f",
+      "kind": "empirical"
+    },
+    "CMethBikeSharingSeqCcd": {
+      "value": 75.01710722824076,
+      "source": "output/research_extension_main/run/campaign/final_results.json",
+      "selector": "bike_sharing: Sequential_CCD_GP cp=112 mean final test_loss",
+      "format": ".3f",
+      "kind": "empirical"
+    },
+    "CMethMagicSeqCcd": {
+      "value": 0.13901734688891462,
+      "source": "output/research_extension_main/run/campaign/final_results.json",
+      "selector": "magic_gamma_telescope: Sequential_CCD_GP cp=112 mean final test_loss",
+      "format": ".5f",
+      "kind": "empirical"
+    },
+    "CMethQsarSeqCcd": {
+      "value": 0.15658201630322868,
+      "source": "output/research_extension_main/run/campaign/final_results.json",
+      "selector": "qsar_biodegradation: Sequential_CCD_GP cp=112 mean final test_loss",
+      "format": ".5f",
+      "kind": "empirical"
+    },
+    "CMethAbalonePlanCcd": {
+      "value": 2.068823144567557,
+      "source": "output/research_extension_main/run/campaign/final_results.json",
+      "selector": "abalone: Planned_CCD cp=112 mean final test_loss",
+      "format": ".5f",
+      "kind": "empirical"
+    },
+    "CMethBikeSharingPlanCcd": {
+      "value": 75.46453922314852,
+      "source": "output/research_extension_main/run/campaign/final_results.json",
+      "selector": "bike_sharing: Planned_CCD cp=112 mean final test_loss",
+      "format": ".3f",
+      "kind": "empirical"
+    },
+    "CMethMagicPlanCcd": {
+      "value": 0.13976506372904512,
+      "source": "output/research_extension_main/run/campaign/final_results.json",
+      "selector": "magic_gamma_telescope: Planned_CCD cp=112 mean final test_loss",
+      "format": ".5f",
+      "kind": "empirical"
+    },
+    "CMethQsarPlanCcd": {
+      "value": 0.1496528833863118,
+      "source": "output/research_extension_main/run/campaign/final_results.json",
+      "selector": "qsar_biodegradation: Planned_CCD cp=112 mean final test_loss",
+      "format": ".5f",
+      "kind": "empirical"
+    },
+    "CMethAbaloneSeqLhs": {
+      "value": 2.0539379614161106,
+      "source": "output/research_extension_main/run/campaign/final_results.json",
+      "selector": "abalone: Sequential_LHS_GP cp=112 mean final test_loss",
+      "format": ".5f",
+      "kind": "empirical"
+    },
+    "CMethBikeSharingSeqLhs": {
+      "value": 75.25819724730408,
+      "source": "output/research_extension_main/run/campaign/final_results.json",
+      "selector": "bike_sharing: Sequential_LHS_GP cp=112 mean final test_loss",
+      "format": ".3f",
+      "kind": "empirical"
+    },
+    "CMethMagicSeqLhs": {
+      "value": 0.1386641681112945,
+      "source": "output/research_extension_main/run/campaign/final_results.json",
+      "selector": "magic_gamma_telescope: Sequential_LHS_GP cp=112 mean final test_loss",
+      "format": ".5f",
+      "kind": "empirical"
+    },
+    "CMethQsarSeqLhs": {
+      "value": 0.15517703076338277,
+      "source": "output/research_extension_main/run/campaign/final_results.json",
+      "selector": "qsar_biodegradation: Sequential_LHS_GP cp=112 mean final test_loss",
+      "format": ".5f",
+      "kind": "empirical"
+    },
+    "CMethAbalonePlanLhs": {
+      "value": 2.067808510921528,
+      "source": "output/research_extension_main/run/campaign/final_results.json",
+      "selector": "abalone: Planned_LHS cp=112 mean final test_loss",
+      "format": ".5f",
+      "kind": "empirical"
+    },
+    "CMethBikeSharingPlanLhs": {
+      "value": 75.31166415518328,
+      "source": "output/research_extension_main/run/campaign/final_results.json",
+      "selector": "bike_sharing: Planned_LHS cp=112 mean final test_loss",
+      "format": ".3f",
+      "kind": "empirical"
+    },
+    "CMethMagicPlanLhs": {
+      "value": 0.13974290254516247,
+      "source": "output/research_extension_main/run/campaign/final_results.json",
+      "selector": "magic_gamma_telescope: Planned_LHS cp=112 mean final test_loss",
+      "format": ".5f",
+      "kind": "empirical"
+    },
+    "CMethQsarPlanLhs": {
+      "value": 0.14950619197850207,
+      "source": "output/research_extension_main/run/campaign/final_results.json",
+      "selector": "qsar_biodegradation: Planned_LHS cp=112 mean final test_loss",
+      "format": ".5f",
+      "kind": "empirical"
+    },
+    "CMethAbaloneRandPool": {
+      "value": 2.0650470489345194,
+      "source": "output/research_extension_main/run/campaign/final_results.json",
+      "selector": "abalone: Random_Pool_CCD cp=112 mean final test_loss",
+      "format": ".5f",
+      "kind": "empirical"
+    },
+    "CMethBikeSharingRandPool": {
+      "value": 75.85555666714673,
+      "source": "output/research_extension_main/run/campaign/final_results.json",
+      "selector": "bike_sharing: Random_Pool_CCD cp=112 mean final test_loss",
+      "format": ".3f",
+      "kind": "empirical"
+    },
+    "CMethMagicRandPool": {
+      "value": 0.14006900181465584,
+      "source": "output/research_extension_main/run/campaign/final_results.json",
+      "selector": "magic_gamma_telescope: Random_Pool_CCD cp=112 mean final test_loss",
+      "format": ".5f",
+      "kind": "empirical"
+    },
+    "CMethQsarRandPool": {
+      "value": 0.1480067497849344,
+      "source": "output/research_extension_main/run/campaign/final_results.json",
+      "selector": "qsar_biodegradation: Random_Pool_CCD cp=112 mean final test_loss",
+      "format": ".5f",
+      "kind": "empirical"
+    },
+    "CMethAbaloneNatLhs": {
+      "value": 2.0703396932132168,
+      "source": "output/research_extension_main/run/campaign/final_results.json",
+      "selector": "abalone: Native_LHS cp=112 mean final test_loss",
+      "format": ".5f",
+      "kind": "empirical"
+    },
+    "CMethBikeSharingNatLhs": {
+      "value": 74.95264263414568,
+      "source": "output/research_extension_main/run/campaign/final_results.json",
+      "selector": "bike_sharing: Native_LHS cp=112 mean final test_loss",
+      "format": ".3f",
+      "kind": "empirical"
+    },
+    "CMethMagicNatLhs": {
+      "value": 0.1391871012562917,
+      "source": "output/research_extension_main/run/campaign/final_results.json",
+      "selector": "magic_gamma_telescope: Native_LHS cp=112 mean final test_loss",
+      "format": ".5f",
+      "kind": "empirical"
+    },
+    "CMethQsarNatLhs": {
+      "value": 0.14877408180354484,
+      "source": "output/research_extension_main/run/campaign/final_results.json",
+      "selector": "qsar_biodegradation: Native_LHS cp=112 mean final test_loss",
+      "format": ".5f",
+      "kind": "empirical"
+    },
+    "CMethAbaloneRandSearch": {
+      "value": 2.0766630705358877,
+      "source": "output/research_extension_main/run/campaign/final_results.json",
+      "selector": "abalone: Random_Search cp=112 mean final test_loss",
+      "format": ".5f",
+      "kind": "empirical"
+    },
+    "CMethBikeSharingRandSearch": {
+      "value": 74.91690090635754,
+      "source": "output/research_extension_main/run/campaign/final_results.json",
+      "selector": "bike_sharing: Random_Search cp=112 mean final test_loss",
+      "format": ".3f",
+      "kind": "empirical"
+    },
+    "CMethMagicRandSearch": {
+      "value": 0.13928167472533587,
+      "source": "output/research_extension_main/run/campaign/final_results.json",
+      "selector": "magic_gamma_telescope: Random_Search cp=112 mean final test_loss",
+      "format": ".5f",
+      "kind": "empirical"
+    },
+    "CMethQsarRandSearch": {
+      "value": 0.15026369864074818,
+      "source": "output/research_extension_main/run/campaign/final_results.json",
+      "selector": "qsar_biodegradation: Random_Search cp=112 mean final test_loss",
+      "format": ".5f",
+      "kind": "empirical"
+    },
+    "CMethAbaloneTpe": {
+      "value": 2.0597780092420694,
+      "source": "output/research_extension_main/run/campaign/final_results.json",
+      "selector": "abalone: TPE_SingleObj cp=112 mean final test_loss",
+      "format": ".5f",
+      "kind": "empirical"
+    },
+    "CMethBikeSharingTpe": {
+      "value": 75.29710448684452,
+      "source": "output/research_extension_main/run/campaign/final_results.json",
+      "selector": "bike_sharing: TPE_SingleObj cp=112 mean final test_loss",
+      "format": ".3f",
+      "kind": "empirical"
+    },
+    "CMethMagicTpe": {
+      "value": 0.139303177331032,
+      "source": "output/research_extension_main/run/campaign/final_results.json",
+      "selector": "magic_gamma_telescope: TPE_SingleObj cp=112 mean final test_loss",
+      "format": ".5f",
+      "kind": "empirical"
+    },
+    "CMethQsarTpe": {
+      "value": 0.15089701228810423,
+      "source": "output/research_extension_main/run/campaign/final_results.json",
+      "selector": "qsar_biodegradation: TPE_SingleObj cp=112 mean final test_loss",
+      "format": ".5f",
+      "kind": "empirical"
+    },
+    "CMethAbaloneSeqCcdTimed": {
+      "value": 2.054312491721622,
+      "source": "output/research_extension_main/run/campaign/final_results.json",
+      "selector": "abalone: Sequential_CCD_GP__timed mean final test_loss",
+      "format": ".5f",
+      "kind": "empirical"
+    },
+    "CMethBikeSharingSeqCcdTimed": {
+      "value": 74.84901417739175,
+      "source": "output/research_extension_main/run/campaign/final_results.json",
+      "selector": "bike_sharing: Sequential_CCD_GP__timed mean final test_loss",
+      "format": ".3f",
+      "kind": "empirical"
+    },
+    "CMethMagicSeqCcdTimed": {
+      "value": 0.13974610358256778,
+      "source": "output/research_extension_main/run/campaign/final_results.json",
+      "selector": "magic_gamma_telescope: Sequential_CCD_GP__timed mean final test_loss",
+      "format": ".5f",
+      "kind": "empirical"
+    },
+    "CMethQsarSeqCcdTimed": {
+      "value": 0.15445868667037646,
+      "source": "output/research_extension_main/run/campaign/final_results.json",
+      "selector": "qsar_biodegradation: Sequential_CCD_GP__timed mean final test_loss",
+      "format": ".5f",
+      "kind": "empirical"
+    },
+    "CMethAbalonePlanCcdTimed": {
+      "value": 2.065939312103893,
+      "source": "output/research_extension_main/run/campaign/final_results.json",
+      "selector": "abalone: Planned_CCD__timed mean final test_loss",
+      "format": ".5f",
+      "kind": "empirical"
+    },
+    "CMethBikeSharingPlanCcdTimed": {
+      "value": 75.5326065279688,
+      "source": "output/research_extension_main/run/campaign/final_results.json",
+      "selector": "bike_sharing: Planned_CCD__timed mean final test_loss",
+      "format": ".3f",
+      "kind": "empirical"
+    },
+    "CMethMagicPlanCcdTimed": {
+      "value": 0.14001971269987154,
+      "source": "output/research_extension_main/run/campaign/final_results.json",
+      "selector": "magic_gamma_telescope: Planned_CCD__timed mean final test_loss",
+      "format": ".5f",
+      "kind": "empirical"
+    },
+    "CMethQsarPlanCcdTimed": {
+      "value": 0.14860193760807924,
+      "source": "output/research_extension_main/run/campaign/final_results.json",
+      "selector": "qsar_biodegradation: Planned_CCD__timed mean final test_loss",
+      "format": ".5f",
+      "kind": "empirical"
+    },
+    "CMethAbaloneBaseDef": {
+      "value": 2.2596828178573753,
+      "source": "output/research_extension_main/run/campaign/final_results.json",
+      "selector": "abalone: Baseline_Default_XGB mean final test_loss",
+      "format": ".5f",
+      "kind": "empirical"
+    },
+    "CMethBikeSharingBaseDef": {
+      "value": 84.87880142606502,
+      "source": "output/research_extension_main/run/campaign/final_results.json",
+      "selector": "bike_sharing: Baseline_Default_XGB mean final test_loss",
+      "format": ".3f",
+      "kind": "empirical"
+    },
+    "CMethMagicBaseDef": {
+      "value": 0.14055648858002945,
+      "source": "output/research_extension_main/run/campaign/final_results.json",
+      "selector": "magic_gamma_telescope: Baseline_Default_XGB mean final test_loss",
+      "format": ".5f",
+      "kind": "empirical"
+    },
+    "CMethQsarBaseDef": {
+      "value": 0.15175375805297064,
+      "source": "output/research_extension_main/run/campaign/final_results.json",
+      "selector": "qsar_biodegradation: Baseline_Default_XGB mean final test_loss",
+      "format": ".5f",
+      "kind": "empirical"
+    },
+    "CMethAbaloneBaseCal": {
+      "value": 2.2596828178573753,
+      "source": "output/research_extension_main/run/campaign/final_results.json",
+      "selector": "abalone: Baseline_Calibrated_XGB mean final test_loss",
+      "format": ".5f",
+      "kind": "empirical"
+    },
+    "CMethBikeSharingBaseCal": {
+      "value": 86.15489290350543,
+      "source": "output/research_extension_main/run/campaign/final_results.json",
+      "selector": "bike_sharing: Baseline_Calibrated_XGB mean final test_loss",
+      "format": ".3f",
+      "kind": "empirical"
+    },
+    "CMethMagicBaseCal": {
+      "value": 0.14067291802813842,
+      "source": "output/research_extension_main/run/campaign/final_results.json",
+      "selector": "magic_gamma_telescope: Baseline_Calibrated_XGB mean final test_loss",
+      "format": ".5f",
+      "kind": "empirical"
+    },
+    "CMethQsarBaseCal": {
+      "value": 0.15175375805297064,
+      "source": "output/research_extension_main/run/campaign/final_results.json",
+      "selector": "qsar_biodegradation: Baseline_Calibrated_XGB mean final test_loss",
+      "format": ".5f",
+      "kind": "empirical"
+    },
+    "CMethAbaloneBaseLin": {
+      "value": 2.2863555616742706,
+      "source": "output/research_extension_main/run/campaign/final_results.json",
+      "selector": "abalone: Baseline_Linear mean final test_loss",
+      "format": ".5f",
+      "kind": "empirical"
+    },
+    "CMethBikeSharingBaseLin": {
+      "value": 183.28244641567528,
+      "source": "output/research_extension_main/run/campaign/final_results.json",
+      "selector": "bike_sharing: Baseline_Linear mean final test_loss",
+      "format": ".3f",
+      "kind": "empirical"
+    },
+    "CMethMagicBaseLin": {
+      "value": 0.25033309242752755,
+      "source": "output/research_extension_main/run/campaign/final_results.json",
+      "selector": "magic_gamma_telescope: Baseline_Linear mean final test_loss",
+      "format": ".5f",
+      "kind": "empirical"
+    },
+    "CMethQsarBaseLin": {
+      "value": 0.12813033766916304,
+      "source": "output/research_extension_main/run/campaign/final_results.json",
+      "selector": "qsar_biodegradation: Baseline_Linear mean final test_loss",
+      "format": ".5f",
+      "kind": "empirical"
+    },
+    "CRespAbalonePlanQuadG": {
+      "value": 0.017114550806895813,
+      "source": "output/research_extension_main/run/campaign/response_analysis.json",
+      "selector": "abalone Planned_CCD quadratic global RMSE",
+      "format": ".5f",
+      "kind": "empirical"
+    },
+    "CRespAbalonePlanGpG": {
+      "value": 0.012414353303471237,
+      "source": "output/research_extension_main/run/campaign/response_analysis.json",
+      "selector": "abalone Planned_CCD GP global RMSE",
+      "format": ".5f",
+      "kind": "empirical"
+    },
+    "CRespAbalonePlanGpL": {
+      "value": 0.009619645617187103,
+      "source": "output/research_extension_main/run/campaign/response_analysis.json",
+      "selector": "abalone Planned_CCD GP local RMSE",
+      "format": ".5f",
+      "kind": "empirical"
+    },
+    "CRespAbalonePlanCovLat": {
+      "value": 82.421875,
+      "source": "output/research_extension_main/run/campaign/response_analysis.json",
+      "selector": "abalone Planned_CCD GP global 95% latent coverage",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CRespAbalonePlanCovRep": {
+      "value": 94.82421875,
+      "source": "output/research_extension_main/run/campaign/response_analysis.json",
+      "selector": "abalone Planned_CCD GP global 95% replicate coverage",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CLatAbalonePlan": {
+      "value": 149.85145833333334,
+      "source": "output/research_extension_main/run/campaign/timing_summary.json",
+      "selector": "abalone Planned_CCD mean 3-session CPU median latency us",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CRespAbaloneSeqQuadG": {
+      "value": 0.023446629750885427,
+      "source": "output/research_extension_main/run/campaign/response_analysis.json",
+      "selector": "abalone Sequential_CCD_GP quadratic global RMSE",
+      "format": ".5f",
+      "kind": "empirical"
+    },
+    "CRespAbaloneSeqGpG": {
+      "value": 0.018971034827506193,
+      "source": "output/research_extension_main/run/campaign/response_analysis.json",
+      "selector": "abalone Sequential_CCD_GP GP global RMSE",
+      "format": ".5f",
+      "kind": "empirical"
+    },
+    "CRespAbaloneSeqGpL": {
+      "value": 0.008477475021142464,
+      "source": "output/research_extension_main/run/campaign/response_analysis.json",
+      "selector": "abalone Sequential_CCD_GP GP local RMSE",
+      "format": ".5f",
+      "kind": "empirical"
+    },
+    "CRespAbaloneSeqCovLat": {
+      "value": 80.37109375,
+      "source": "output/research_extension_main/run/campaign/response_analysis.json",
+      "selector": "abalone Sequential_CCD_GP GP global 95% latent coverage",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CRespAbaloneSeqCovRep": {
+      "value": 84.27734375,
+      "source": "output/research_extension_main/run/campaign/response_analysis.json",
+      "selector": "abalone Sequential_CCD_GP GP global 95% replicate coverage",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CLatAbaloneSeq": {
+      "value": 150.42229166666667,
+      "source": "output/research_extension_main/run/campaign/timing_summary.json",
+      "selector": "abalone Sequential_CCD_GP mean 3-session CPU median latency us",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CRespBikeSharingPlanQuadG": {
+      "value": 1.6998623827002453,
+      "source": "output/research_extension_main/run/campaign/response_analysis.json",
+      "selector": "bike_sharing Planned_CCD quadratic global RMSE",
+      "format": ".3f",
+      "kind": "empirical"
+    },
+    "CRespBikeSharingPlanGpG": {
+      "value": 0.965798737433592,
+      "source": "output/research_extension_main/run/campaign/response_analysis.json",
+      "selector": "bike_sharing Planned_CCD GP global RMSE",
+      "format": ".3f",
+      "kind": "empirical"
+    },
+    "CRespBikeSharingPlanGpL": {
+      "value": 0.6539881327510572,
+      "source": "output/research_extension_main/run/campaign/response_analysis.json",
+      "selector": "bike_sharing Planned_CCD GP local RMSE",
+      "format": ".3f",
+      "kind": "empirical"
+    },
+    "CRespBikeSharingPlanCovLat": {
+      "value": 81.640625,
+      "source": "output/research_extension_main/run/campaign/response_analysis.json",
+      "selector": "bike_sharing Planned_CCD GP global 95% latent coverage",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CRespBikeSharingPlanCovRep": {
+      "value": 92.87109375,
+      "source": "output/research_extension_main/run/campaign/response_analysis.json",
+      "selector": "bike_sharing Planned_CCD GP global 95% replicate coverage",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CLatBikeSharingPlan": {
+      "value": 199.566875,
+      "source": "output/research_extension_main/run/campaign/timing_summary.json",
+      "selector": "bike_sharing Planned_CCD mean 3-session CPU median latency us",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CRespBikeSharingSeqQuadG": {
+      "value": 2.342532077343491,
+      "source": "output/research_extension_main/run/campaign/response_analysis.json",
+      "selector": "bike_sharing Sequential_CCD_GP quadratic global RMSE",
+      "format": ".3f",
+      "kind": "empirical"
+    },
+    "CRespBikeSharingSeqGpG": {
+      "value": 2.112321565786348,
+      "source": "output/research_extension_main/run/campaign/response_analysis.json",
+      "selector": "bike_sharing Sequential_CCD_GP GP global RMSE",
+      "format": ".3f",
+      "kind": "empirical"
+    },
+    "CRespBikeSharingSeqGpL": {
+      "value": 1.161867392282738,
+      "source": "output/research_extension_main/run/campaign/response_analysis.json",
+      "selector": "bike_sharing Sequential_CCD_GP GP local RMSE",
+      "format": ".3f",
+      "kind": "empirical"
+    },
+    "CRespBikeSharingSeqCovLat": {
+      "value": 66.69921875,
+      "source": "output/research_extension_main/run/campaign/response_analysis.json",
+      "selector": "bike_sharing Sequential_CCD_GP GP global 95% latent coverage",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CRespBikeSharingSeqCovRep": {
+      "value": 69.3359375,
+      "source": "output/research_extension_main/run/campaign/response_analysis.json",
+      "selector": "bike_sharing Sequential_CCD_GP GP global 95% replicate coverage",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CLatBikeSharingSeq": {
+      "value": 203.99604166666668,
+      "source": "output/research_extension_main/run/campaign/timing_summary.json",
+      "selector": "bike_sharing Sequential_CCD_GP mean 3-session CPU median latency us",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CRespMagicPlanQuadG": {
+      "value": 0.0017782734708974611,
+      "source": "output/research_extension_main/run/campaign/response_analysis.json",
+      "selector": "magic_gamma_telescope Planned_CCD quadratic global RMSE",
+      "format": ".5f",
+      "kind": "empirical"
+    },
+    "CRespMagicPlanGpG": {
+      "value": 0.0012777592666762165,
+      "source": "output/research_extension_main/run/campaign/response_analysis.json",
+      "selector": "magic_gamma_telescope Planned_CCD GP global RMSE",
+      "format": ".5f",
+      "kind": "empirical"
+    },
+    "CRespMagicPlanGpL": {
+      "value": 0.0010359622594619242,
+      "source": "output/research_extension_main/run/campaign/response_analysis.json",
+      "selector": "magic_gamma_telescope Planned_CCD GP local RMSE",
+      "format": ".5f",
+      "kind": "empirical"
+    },
+    "CRespMagicPlanCovLat": {
+      "value": 79.19921875,
+      "source": "output/research_extension_main/run/campaign/response_analysis.json",
+      "selector": "magic_gamma_telescope Planned_CCD GP global 95% latent coverage",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CRespMagicPlanCovRep": {
+      "value": 92.67578125,
+      "source": "output/research_extension_main/run/campaign/response_analysis.json",
+      "selector": "magic_gamma_telescope Planned_CCD GP global 95% replicate coverage",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CLatMagicPlan": {
+      "value": 184.76479166666667,
+      "source": "output/research_extension_main/run/campaign/timing_summary.json",
+      "selector": "magic_gamma_telescope Planned_CCD mean 3-session CPU median latency us",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CRespMagicSeqQuadG": {
+      "value": 0.002620223378226893,
+      "source": "output/research_extension_main/run/campaign/response_analysis.json",
+      "selector": "magic_gamma_telescope Sequential_CCD_GP quadratic global RMSE",
+      "format": ".5f",
+      "kind": "empirical"
+    },
+    "CRespMagicSeqGpG": {
+      "value": 0.0020933369687538275,
+      "source": "output/research_extension_main/run/campaign/response_analysis.json",
+      "selector": "magic_gamma_telescope Sequential_CCD_GP GP global RMSE",
+      "format": ".5f",
+      "kind": "empirical"
+    },
+    "CRespMagicSeqGpL": {
+      "value": 0.0017214424362438068,
+      "source": "output/research_extension_main/run/campaign/response_analysis.json",
+      "selector": "magic_gamma_telescope Sequential_CCD_GP GP local RMSE",
+      "format": ".5f",
+      "kind": "empirical"
+    },
+    "CRespMagicSeqCovLat": {
+      "value": 79.78515625,
+      "source": "output/research_extension_main/run/campaign/response_analysis.json",
+      "selector": "magic_gamma_telescope Sequential_CCD_GP GP global 95% latent coverage",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CRespMagicSeqCovRep": {
+      "value": 86.71875,
+      "source": "output/research_extension_main/run/campaign/response_analysis.json",
+      "selector": "magic_gamma_telescope Sequential_CCD_GP GP global 95% replicate coverage",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CLatMagicSeq": {
+      "value": 187.94583333333333,
+      "source": "output/research_extension_main/run/campaign/timing_summary.json",
+      "selector": "magic_gamma_telescope Sequential_CCD_GP mean 3-session CPU median latency us",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CRespQsarPlanQuadG": {
+      "value": 0.005136953303554131,
+      "source": "output/research_extension_main/run/campaign/response_analysis.json",
+      "selector": "qsar_biodegradation Planned_CCD quadratic global RMSE",
+      "format": ".5f",
+      "kind": "empirical"
+    },
+    "CRespQsarPlanGpG": {
+      "value": 0.00521030975952976,
+      "source": "output/research_extension_main/run/campaign/response_analysis.json",
+      "selector": "qsar_biodegradation Planned_CCD GP global RMSE",
+      "format": ".5f",
+      "kind": "empirical"
+    },
+    "CRespQsarPlanGpL": {
+      "value": 0.005354587383660844,
+      "source": "output/research_extension_main/run/campaign/response_analysis.json",
+      "selector": "qsar_biodegradation Planned_CCD GP local RMSE",
+      "format": ".5f",
+      "kind": "empirical"
+    },
+    "CRespQsarPlanCovLat": {
+      "value": 70.3125,
+      "source": "output/research_extension_main/run/campaign/response_analysis.json",
+      "selector": "qsar_biodegradation Planned_CCD GP global 95% latent coverage",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CRespQsarPlanCovRep": {
+      "value": 93.9453125,
+      "source": "output/research_extension_main/run/campaign/response_analysis.json",
+      "selector": "qsar_biodegradation Planned_CCD GP global 95% replicate coverage",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CLatQsarPlan": {
+      "value": 151.484375,
+      "source": "output/research_extension_main/run/campaign/timing_summary.json",
+      "selector": "qsar_biodegradation Planned_CCD mean 3-session CPU median latency us",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CRespQsarSeqQuadG": {
+      "value": 0.005911149211156472,
+      "source": "output/research_extension_main/run/campaign/response_analysis.json",
+      "selector": "qsar_biodegradation Sequential_CCD_GP quadratic global RMSE",
+      "format": ".5f",
+      "kind": "empirical"
+    },
+    "CRespQsarSeqGpG": {
+      "value": 0.005962325516378937,
+      "source": "output/research_extension_main/run/campaign/response_analysis.json",
+      "selector": "qsar_biodegradation Sequential_CCD_GP GP global RMSE",
+      "format": ".5f",
+      "kind": "empirical"
+    },
+    "CRespQsarSeqGpL": {
+      "value": 0.005351585213062911,
+      "source": "output/research_extension_main/run/campaign/response_analysis.json",
+      "selector": "qsar_biodegradation Sequential_CCD_GP GP local RMSE",
+      "format": ".5f",
+      "kind": "empirical"
+    },
+    "CRespQsarSeqCovLat": {
+      "value": 69.921875,
+      "source": "output/research_extension_main/run/campaign/response_analysis.json",
+      "selector": "qsar_biodegradation Sequential_CCD_GP GP global 95% latent coverage",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CRespQsarSeqCovRep": {
+      "value": 90.625,
+      "source": "output/research_extension_main/run/campaign/response_analysis.json",
+      "selector": "qsar_biodegradation Sequential_CCD_GP GP global 95% replicate coverage",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CLatQsarSeq": {
+      "value": 152.08083333333335,
+      "source": "output/research_extension_main/run/campaign/timing_summary.json",
+      "selector": "qsar_biodegradation Sequential_CCD_GP mean 3-session CPU median latency us",
+      "format": ".1f",
+      "kind": "empirical"
     }
   },
   "source_sha256": {
@@ -3104,6 +4917,28 @@
     "phase_a_rsm_blocking/analysis.py": "ba9909bc02c235fd204b4f4d2754c6ae4b826c8ca55468ec0cf36c42fe9aa51a",
     "results/phase_b/imdb_words/inputs.npz": "2989709ba582d9740857c6b54dd264e4d43ba2e26ba3c26ef535bc64356981f3",
     "results/phase_b/imdb_words/classifier.ubj": "6e04cb1d4b1c16743d623ded810c36ed6e4b1a6df0f1b62eeb43fb07c734180d",
+    "output/research_extension/oracle_mechanisms_confirm/oracle_mechanism_results.json": "0f820027877130c1109a1ae2ce0277cd4a2dbdc6a2a60623350a81ead5ce8d94",
+    "output/research_extension/oracle_mechanisms_dev/oracle_mechanism_results.json": "3cff572d69b0d89e4bef7ca14d1c6aa2ed39adc926e7a45cbddd8435ab8fb107",
+    "output/research_extension/oracle_mechanisms_dev_stabilized/oracle_mechanism_results.json": "f68243a556f6c420dbede4f1bfe90214fe941ebdddd10ed3abac48eabfd7014e",
+    "output/research_extension_main/worker/frozen_protocol.json": "1e05ef9f86beca1b0f991b4a9227521d42c618926a2813b2c76c73c6941a17c1",
+    "output/research_extension_main/run/campaign/inference_calibration.json": "e4489c4d4410cd0303d07e5ea49d5ac7e81d3620011364b81bbfba45752ca528",
+    "output/research_extension_campaign/run/active_time_budget.json": "c12ad32381ecb688b51c940743d6620ec2ae5e21e4523e36ed5c61d021833b0c",
+    "output/research_extension_main/run/campaign/final_results.json": "17672a9802f81ad058345fd515a90e300d61eba1c168829865ffe7c1c7c27cee",
+    "output/research_extension_main/run/campaign/timed_freeze.json": "41c9145d90991dd3157fc7d2aad0f17283e96079f9edc19b35491d1452e6fec3",
+    "data/regression_suite/search/abalone/manifest.json": "5127ea8eb0b0d284b7f7957de4dbc1293dc82a112d7dc8adaee16d00995b0b14",
+    "data/regression_suite/sealed/abalone/manifest.json": "7bab2a114776d1ab9ebef513cd9a5feec8896ba6e41ec5e8fab0d97992c7d526",
+    "data/regression_suite/search/bike_sharing/manifest.json": "4511a30591f176b8a9da9808404772519fe3b0d90555e503d9ddc3199e0933e3",
+    "data/regression_suite/sealed/bike_sharing/manifest.json": "17da6f9acf9f50812973032f882c73d87b31793b85400989eca801808e24e41a",
+    "data/regression_suite/search/magic_gamma_telescope/manifest.json": "7ba1e9e35e47e2fbc51384bca4d36c2dd40c91a108e7f9a963552861537fca51",
+    "data/regression_suite/sealed/magic_gamma_telescope/manifest.json": "c46a91b281a91ce1cc4350d465fd10498be41d1e798dc1ff2d6559f1daeb18f5",
+    "data/regression_suite/search/qsar_biodegradation/manifest.json": "8f9a2c2925af6598a701ad589b6683e90e8542ace25ea8bee499af9927c0edb2",
+    "data/regression_suite/sealed/qsar_biodegradation/manifest.json": "d9a7ec361b0efb6cf380ca98bcd2636cbb6626ea70eab72acafa35995f4779ae",
+    "output/research_extension_main/run/campaign/final_analysis.json": "eb163209cf325d044acf111937952c777aaf05ea5f55658d811a93235472488c",
+    "output/research_extension_main/run/campaign/main_assessment_results.json": "7401491a055da29b89e15fc39a92797041d741a80634a356694d945b7235a781",
+    "output/research_extension_main/run/campaign/response_analysis.json": "31aa6aa75c11bc5bf8f9d7c6a74e9164220d9b9b45c2b3eaca69935463311531",
+    "output/research_extension_main/run/campaign/timing_summary.json": "aa7c5cf72c1954aaf95dffec0c62f0ab7029a60221d72d8cc8534caee5b5697e",
+    "report/extension_evidence.py": "913013ba1c8c01feb7c9aed3ef7a3ac69402afd57eca5700c445a77e57435bc1",
+    "phase_a_rsm_blocking/results/env.json": "d61b16b25bcc0797bf49fade33bb177a3de42ad04aeecd8a0ecf0a8ba77af566",
     "findings/phase_a/figures/explainer_research_pipeline.pdf": "402bf27dd9699582a04520284d7b81be3ce9667ed6d70d7174c2fa9b33fdb11e",
     "findings/phase_a/figures/explainer_design_projection.pdf": "7ffee6253ef190d76b20b1d0ced3fedbc986571737177120aad2aa6c089b76bc",
     "findings/phase_a/figures/explainer_blocking.pdf": "6b578abae32d5bee940dd08853ff0dc002d9fb0577ac59cce2ffec48ff1d4fd0",
@@ -3126,6 +4961,31 @@
     "results/phase_b/imdb/snapshot_2_doe_0.json": "3cba855f5af439107d3bf4e285b34f990ed30ba7dff4fc992a07ffeb1f22d933"
   },
   "text_metrics": {
+    "HostOsName": {
+      "value": "Windows 11",
+      "source": "phase_a_rsm_blocking/results/env.json",
+      "selector": "platform: OS name"
+    },
+    "HostCpuName": {
+      "value": "AMD Ryzen 5 9600X 6-Core Processor",
+      "source": "phase_a_rsm_blocking/results/env.json",
+      "selector": "cpu_model"
+    },
+    "HostWindows": {
+      "value": "Windows-11-10.0.26300-SP0",
+      "source": "phase_a_rsm_blocking/results/env.json",
+      "selector": "platform"
+    },
+    "HostWindowsBuild": {
+      "value": "26300",
+      "source": "phase_a_rsm_blocking/results/env.json",
+      "selector": "platform: Windows build"
+    },
+    "RecordedPlatform": {
+      "value": "Windows-10-10.0.26300-SP0",
+      "source": "results/phase_b/imdb/measurement_contract.json",
+      "selector": "platform"
+    },
     "AcceleratorName": {
       "value": "NVIDIA GeForce RTX 5080",
       "source": "results/phase_b/imdb/measurement_contract.json",
@@ -3240,6 +5100,22 @@
     "phase_b_sensitivity.pdf": [
       "report/posthoc_results.json",
       "results/phase_b/imdb/evaluations.jsonl"
+    ],
+    "phase_c_oracles.pdf": [
+      "output/research_extension/oracle_mechanisms_dev/oracle_mechanism_results.json",
+      "output/research_extension/oracle_mechanisms_dev_stabilized/oracle_mechanism_results.json",
+      "output/research_extension/oracle_mechanisms_confirm/oracle_mechanism_results.json"
+    ],
+    "phase_c_forest.pdf": [
+      "output/research_extension_main/run/campaign/final_analysis.json",
+      "output/research_extension_main/run/campaign/final_results.json",
+      "output/research_extension_main/run/campaign/main_assessment_results.json"
+    ],
+    "phase_c_checkpoints.pdf": [
+      "output/research_extension_main/run/campaign/final_results.json"
+    ],
+    "phase_c_responses.pdf": [
+      "output/research_extension_main/run/campaign/response_analysis.json"
     ]
   }
 }

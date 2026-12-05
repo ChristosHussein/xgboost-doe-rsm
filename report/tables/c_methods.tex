@@ -1,0 +1,19 @@
+\begin{tabular}{lrrrr}
+\toprule
+Arm / baseline & Abalone (RMSE) & Bike (RMSE) & MAGIC (F1 loss) & QSAR (F1 loss) \\
+\midrule
+Sequential CCD--GP & \m{CMethAbaloneSeqCcd} & \m{CMethBikeSharingSeqCcd} & \m{CMethMagicSeqCcd} & \m{CMethQsarSeqCcd} \\
+Planned CCD & \m{CMethAbalonePlanCcd} & \m{CMethBikeSharingPlanCcd} & \m{CMethMagicPlanCcd} & \m{CMethQsarPlanCcd} \\
+Sequential LHS--GP & \m{CMethAbaloneSeqLhs} & \m{CMethBikeSharingSeqLhs} & \m{CMethMagicSeqLhs} & \m{CMethQsarSeqLhs} \\
+Planned LHS & \m{CMethAbalonePlanLhs} & \m{CMethBikeSharingPlanLhs} & \m{CMethMagicPlanLhs} & \m{CMethQsarPlanLhs} \\
+Random-pool CCD & \m{CMethAbaloneRandPool} & \m{CMethBikeSharingRandPool} & \m{CMethMagicRandPool} & \m{CMethQsarRandPool} \\
+Native LHS & \m{CMethAbaloneNatLhs} & \m{CMethBikeSharingNatLhs} & \m{CMethMagicNatLhs} & \m{CMethQsarNatLhs} \\
+Random search & \m{CMethAbaloneRandSearch} & \m{CMethBikeSharingRandSearch} & \m{CMethMagicRandSearch} & \m{CMethQsarRandSearch} \\
+Single-obj. TPE & \m{CMethAbaloneTpe} & \m{CMethBikeSharingTpe} & \m{CMethMagicTpe} & \m{CMethQsarTpe} \\
+Sequential CCD--GP (timed) & \m{CMethAbaloneSeqCcdTimed} & \m{CMethBikeSharingSeqCcdTimed} & \m{CMethMagicSeqCcdTimed} & \m{CMethQsarSeqCcdTimed} \\
+Planned CCD (timed) & \m{CMethAbalonePlanCcdTimed} & \m{CMethBikeSharingPlanCcdTimed} & \m{CMethMagicPlanCcdTimed} & \m{CMethQsarPlanCcdTimed} \\
+Default XGBoost & \m{CMethAbaloneBaseDef} & \m{CMethBikeSharingBaseDef} & \m{CMethMagicBaseDef} & \m{CMethQsarBaseDef} \\
+Calibrated XGBoost & \m{CMethAbaloneBaseCal} & \m{CMethBikeSharingBaseCal} & \m{CMethMagicBaseCal} & \m{CMethQsarBaseCal} \\
+Linear / logistic baseline & \m{CMethAbaloneBaseLin} & \m{CMethBikeSharingBaseLin} & \m{CMethMagicBaseLin} & \m{CMethQsarBaseLin} \\
+\bottomrule
+\end{tabular}

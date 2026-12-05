@@ -3,12 +3,39 @@
     {
       "document": "report.tex",
       "section": "abstract",
-      "context": "Mean test macro F1 is \\m{BAFone} for static CCD, \\m{BBFone} for sequential CCD and \\m{BCFone} for MO-TPE. The observed differences do not establish a method ranking. Global response prediction depends on both sampling coverage and surrogate choice, so it is evaluated separately from optimizer performance. The original \\m{BCap}\\,$\\mu$s calibration-derived threshold is unmet; capacity-matched and reference-point sensitivity analyses are reported explicitly as post hoc. The study demonstrates a reproducible comparison of selection, response modeling and diagnostic explanations. It does not establish general efficiency gains or the effectiveness of SHAP-driven acquisition.",
+      "context": "Planned experiments can serve two distinct purposes in machine learning: selecting configurations and learning how model settings affect performance. We examine both across three linked XGBoost studies. In \\term{Phase A}, a blocked central composite design (CCD) on California Housing identifies curvature and partition effects but reveals quadratic lack of fit and optimistic predictions at a selected configuration. In \\term{Phase B}, an IMDb sentiment study compares static CCD, a small sequential extension guided by a Gaussian process (GP), and multi-objective tree-structured Parzen estimation (MO-TPE) under shared folds and equal fit budgets: mean test macro F1 is \\m{BAFone} for static CCD, \\m{BBFone} for sequential CCD and \\m{BCFone} for MO-TPE, without establishing a ranking, while the original \\m{BCap}\\,$\\mu$s calibration-derived threshold is unmet and post-hoc sensitivity analyses are reported separately.",
       "metrics": [
         "BAFone",
         "BBFone",
         "BCFone",
         "BCap"
+      ],
+      "text_metrics": []
+    },
+    {
+      "document": "report.tex",
+      "section": "abstract",
+      "context": "To resolve Phase B's replication, surrogate-stability and evaluation-exposure limits, \\term{Phase C} combines a \\m{COracleTotalTraj}-trajectory known-oracle mechanism suite with a four-dataset, three-tier sealed confirmatory campaign (\\m{CFixedSearchesTotal} fixed-fit searches up to \\m{CCkptMax} five-fold evaluations plus \\m{CTimedRunsTotal} equal-wall-clock searches across Abalone, Bike Sharing, MAGIC Gamma Telescope and QSAR Biodegradation). On held-out analytical oracles, GP kernel stabilization reduces length-scale collapse from \\m{COraDevLegCollapsePct}\\% to \\m{COraConfirmCollapsePct}\\%, lowers sequential CCD--GP regret to \\m{COraConfirmSeqCcdRegret} versus \\m{COraConfirmPlanCcdRegret} for planned CCD (\\m{COracleConfirmSeqPlanWins} of \\m{COracleConfirmPairTotal} paired wins), and improves global surrogate RMSE by a factor of \\m{COracleConfirmGpOlsRatio} over quadratic OLS. On the sealed tabular holdouts under Holm-adjusted crossed ANOVA and paired final-sample bootstrap inference, sequential CCD--GP significantly improves Abalone RMSE ($\\m{CPrimAbaloneDiff}$, $p_{\\mathrm{Holm}}=\\m{CPrimAbalonePHolm}$, inside the \\m{CDsAbaloneMargin} practical margin) and is practically equivalent to planned CCD on MAGIC Gamma ($\\m{CPrimMagicDiff}$ macro-F1 loss, $p_{\\mathrm{TOST}} =$~\\m{CPrimMagicPTost}), while Bike Sharing ($\\m{CPrimBikeSharingDiff}$) and small-sample QSAR Biodegradation ($\\m{CPrimQsarDiff}$, where logistic regression at \\m{CMethQsarBaseLin} beats all tuned XGBoost arms) remain precision-limited. Across all four real datasets, space-filling planned CCD yields lower global surrogate error and better interval coverage than adaptive sampling. Together, these phases show that stabilized sequential CCD--GP is mechanistically effective on smooth surfaces and offers modest, regime-dependent real-data gains rather than universal superiority over planned designs.",
+      "metrics": [
+        "COracleTotalTraj",
+        "CFixedSearchesTotal",
+        "CCkptMax",
+        "CTimedRunsTotal",
+        "COraDevLegCollapsePct",
+        "COraConfirmCollapsePct",
+        "COraConfirmSeqCcdRegret",
+        "COraConfirmPlanCcdRegret",
+        "COracleConfirmSeqPlanWins",
+        "COracleConfirmPairTotal",
+        "COracleConfirmGpOlsRatio",
+        "CPrimAbaloneDiff",
+        "CPrimAbalonePHolm",
+        "CDsAbaloneMargin",
+        "CPrimMagicDiff",
+        "CPrimMagicPTost",
+        "CPrimBikeSharingDiff",
+        "CPrimQsarDiff",
+        "CMethQsarBaseLin"
       ],
       "text_metrics": []
     },
@@ -158,6 +185,18 @@
         "BTrees"
       ],
       "text_metrics": []
+    },
+    {
+      "document": "report.tex",
+      "section": "Calibration and computational setting",
+      "context": "Both phases used the same CPU and operating system: an \\HostCpuName{} running \\HostOsName{} (build \\HostWindowsBuild{}).",
+      "metrics": [],
+      "text_metrics": [
+        "HostOsName",
+        "HostCpuName",
+        "HostWindows",
+        "HostWindowsBuild"
+      ]
     },
     {
       "document": "report.tex",
@@ -374,8 +413,391 @@
     },
     {
       "document": "report.tex",
+      "section": "Oracle mechanism design and GP stabilization",
+      "context": "The synthetic suite evaluates \\m{COracleCases} analytical response structures (additive, interaction, nonlinear, threshold and an off-center shifted interior optimum) crossed with \\m{COracleNoiseRegimes} noise regimes (noiseless, low, high and heteroscedastic), forming \\m{COracleStrata} strata across nested budgets of \\m{CCkptInit}, \\m{CCkptMid} and \\m{CCkptMax} evaluations. Each suite executes \\m{COracleTrajPerSuite} trajectories across five matched methods: \\texttt{Planned\\_CCD}, \\texttt{Sequential\\_CCD\\_GP}, a same-pool random-acquisition control (\\texttt{Random\\_Pool\\_CCD}), \\texttt{Planned\\_LHS} and \\texttt{Sequential\\_LHS\\_GP}. Exact closed-form Shapley and functional-ANOVA Sobol ground truth is verified against exhaustive coalition enumeration on every oracle instance, with maximum absolute discrepancy \\m{COracleMaxDiscrep} across all \\m{COracleTotalTraj} trajectories (\\m{COracleConfirmDiscrep} on held-out confirmation).",
+      "metrics": [
+        "COracleCases",
+        "COracleNoiseRegimes",
+        "COracleStrata",
+        "CCkptInit",
+        "CCkptMid",
+        "CCkptMax",
+        "COracleTrajPerSuite",
+        "COracleMaxDiscrep",
+        "COracleTotalTraj",
+        "COracleConfirmDiscrep"
+      ],
+      "text_metrics": []
+    },
+    {
+      "document": "report.tex",
+      "section": "Oracle mechanism design and GP stabilization",
+      "context": "During development-oracle testing (using synthetic instances disjoint from confirmation), the legacy Mat\\'ern GP specification suffered length-scale lower-bound collapse in \\m{COracleLegacyCollapseCount} of \\m{COracleTrajPerSuite} fits (\\m{COraDevLegCollapsePct}\\%), inflating global GP RMSE to \\m{COraDevLegGpGlobal}---worse than quadratic OLS (\\m{COraDevLegQuadGlobal})---and degrading oracle SHAP RMSE to \\m{COraDevLegGpShap}. Tightening length-scale lower bounds and adding optimizer restarts (\\texttt{gp\\_variant=stabilized}) eliminated collapse entirely in development (\\m{COraDevStabCollapsePct}\\%) and was frozen prior to evaluating the disjoint held-out confirmation oracle suite and all main real-data stages.",
+      "metrics": [
+        "COracleLegacyCollapseCount",
+        "COracleTrajPerSuite",
+        "COraDevLegCollapsePct",
+        "COraDevLegGpGlobal",
+        "COraDevLegQuadGlobal",
+        "COraDevLegGpShap",
+        "COraDevStabCollapsePct"
+      ],
+      "text_metrics": []
+    },
+    {
+      "document": "report.tex",
+      "section": "Oracle mechanism design and GP stabilization",
+      "context": "\\caption{Phase C known-oracle mechanism suite at budget \\m{CCkptMax}, averaged across all \\m{COracleStrata} structure-by-noise strata (\\m{COracleTrajPerSuite} trajectories per suite). GP stabilization was selected solely on development oracle instances and replicated on disjoint held-out confirmation instances. Lower values are better throughout.}\\label{tab:coracles}\\end{table}",
+      "metrics": [
+        "CCkptMax",
+        "COracleStrata",
+        "COracleTrajPerSuite"
+      ],
+      "text_metrics": []
+    },
+    {
+      "document": "report.tex",
+      "section": "Out-of-sample oracle replication",
+      "context": "Table~\\ref{tab:coracles} and Figure~\\ref{fig:coracles} show that every development gain replicates closely on disjoint held-out confirmation instances. Collapse drops from \\m{COraDevLegCollapsePct}\\% to \\m{COraConfirmCollapsePct}\\% (\\m{COracleConfirmCollapseCount} of \\m{COracleTrajPerSuite} fits). At budget \\m{CCkptMax}, \\texttt{Sequential\\_CCD\\_GP} achieves mean true regret \\m{COraConfirmSeqCcdRegret}, outperforming \\texttt{Planned\\_CCD} (\\m{COraConfirmPlanCcdRegret}; mean difference $\\m{COracleConfirmSeqPlanDiff}$, winning \\m{COracleConfirmSeqPlanWins} of \\m{COracleConfirmPairTotal} paired instances with \\m{COracleConfirmSeqPlanTies} ties and \\m{COracleConfirmSeqPlanLosses} losses) and \\texttt{Random\\_Pool\\_CCD} (\\m{COraConfirmRandPoolRegret}; \\m{COracleConfirmSeqRandWins} of \\m{COracleConfirmPairTotal} wins). The same adaptive mechanism holds under Latin hypercube initialization, where \\texttt{Sequential\\_LHS\\_GP} (\\m{COraConfirmSeqLhsRegret}) beats \\texttt{Planned\\_LHS} (\\m{COraConfirmPlanLhsRegret}) in \\m{COracleConfirmLhsWins} of \\m{COracleConfirmPairTotal} paired instances. Stabilized GP global RMSE on \\texttt{Sequential\\_CCD\\_GP} (\\m{COraConfirmGpGlobal}) is \\m{COracleConfirmGpOlsRatio} times more accurate than quadratic OLS (\\m{COraConfirmQuadGlobal}), with local RMSE \\m{COraConfirmGpLocal}, oracle SHAP RMSE \\m{COraConfirmGpShap} and oracle Sobol RMSE \\m{COraConfirmGpSobol}. These results confirm that stabilized GP-guided sequential design works mechanistically on smooth, structured responses.",
+      "metrics": [
+        "COraDevLegCollapsePct",
+        "COraConfirmCollapsePct",
+        "COracleConfirmCollapseCount",
+        "COracleTrajPerSuite",
+        "CCkptMax",
+        "COraConfirmSeqCcdRegret",
+        "COraConfirmPlanCcdRegret",
+        "COracleConfirmSeqPlanDiff",
+        "COracleConfirmSeqPlanWins",
+        "COracleConfirmPairTotal",
+        "COracleConfirmSeqPlanTies",
+        "COracleConfirmSeqPlanLosses",
+        "COraConfirmRandPoolRegret",
+        "COracleConfirmSeqRandWins",
+        "COracleConfirmPairTotal",
+        "COraConfirmSeqLhsRegret",
+        "COraConfirmPlanLhsRegret",
+        "COracleConfirmLhsWins",
+        "COracleConfirmPairTotal",
+        "COraConfirmGpGlobal",
+        "COracleConfirmGpOlsRatio",
+        "COraConfirmQuadGlobal",
+        "COraConfirmGpLocal",
+        "COraConfirmGpShap",
+        "COraConfirmGpSobol"
+      ],
+      "text_metrics": []
+    },
+    {
+      "document": "report.tex",
+      "section": "Three-tier sealing, crossed design and pre-release calibration",
+      "context": "Development-only crossed pilots on the search pool alone revealed that QSAR Biodegradation's small final sample (\\m{CDsQsarFinalRows} rows) imposes a finite-sample precision floor wider than its predeclared \\m{CDsQsarMargin} macro-F1 margin regardless of optimizer seed count. Rather than dropping QSAR post-pilot or pouring compute into uninformative extra seeds, we retained QSAR explicitly as a documented small-sample contrast and added MAGIC Gamma Telescope (\\m{CDsMagicFinalRows} final rows) before freezing the main protocol.",
+      "metrics": [
+        "CDsQsarFinalRows",
+        "CDsQsarMargin",
+        "CDsMagicFinalRows"
+      ],
+      "text_metrics": []
+    },
+    {
+      "document": "report.tex",
+      "section": "Three-tier sealing, crossed design and pre-release calibration",
+      "context": "\\caption{Phase C sealed tabular datasets, split sizes across the three data tiers, development-calibrated tree budgets (grid \\m{CCapGridLow}, \\m{CCapGridMid}, \\m{CCapGridHigh}) and frozen practical margins. Margins are one percent of frozen development planned RMSE for regression and \\m{CDsMagicMargin} macro-F1 loss for classification.}\\label{tab:cdatasets}\\end{table}",
+      "metrics": [
+        "CCapGridLow",
+        "CCapGridMid",
+        "CCapGridHigh",
+        "CDsMagicMargin"
+      ],
+      "text_metrics": []
+    },
+    {
+      "document": "report.tex",
+      "section": "Three-tier sealing, crossed design and pre-release calibration",
+      "context": "Within each dataset, the primary matched pair (\\texttt{Sequential\\_CCD\\_GP} versus \\texttt{Planned\\_CCD}) uses \\m{CPartitions} development partitions crossed with \\m{COptSeeds} optimizer seeds and \\m{CModelSchedules} independent model-seed schedules, yielding \\m{CPrimaryCells} paired crossed cells per primary arm per dataset across nested checkpoints \\m{CCkptInit}, \\m{CCkptMid} and \\m{CCkptMax} (each evaluation is a complete \\m{CFolds}-fold cross-validation score). Uncoupled random streams hold initial CCD observations and coordinate-level model seeds fixed across optimizer seeds within a partition--schedule block so optimizer and model-schedule variance components separate cleanly. A matched secondary comparator block (\\m{CSecCells} crossed cells per arm per dataset) evaluates \\texttt{Sequential\\_LHS\\_GP}, \\texttt{Planned\\_LHS}, \\texttt{Random\\_Pool\\_CCD}, \\texttt{Native\\_LHS}, \\texttt{Random\\_Search} and \\texttt{TPE\\_SingleObj}, giving \\m{CFixedSearchesTotal} fixed-fit trajectories in total. Separate actual equal-wall-clock searches (\\m{CTimedCells} cells per primary arm per dataset; \\m{CTimedRunsTotal} runs total) compare \\texttt{Sequential\\_CCD\\_GP} and \\texttt{Planned\\_CCD} at frozen per-dataset time limits (\\m{CTimedAbaloneLimit}\\,s, \\m{CTimedBikeSharingLimit}\\,s, \\m{CTimedMagicLimit}\\,s and \\m{CTimedQsarLimit}\\,s) with overrun exclusion and charged-time accounting. Untuned default XGBoost, capacity-calibrated untuned XGBoost and standardized linear/logistic models anchor every partition. Across all probes and the ten-stage campaign, cumulative recorded active compute totaled \\m{CActiveHours} hours inside the \\m{CBudgetMaxHours}-hour ceiling, producing \\m{CFinalRecords} final holdout evaluation records from \\m{CDistinctModels} distinct refitted models.",
+      "metrics": [
+        "CPartitions",
+        "COptSeeds",
+        "CModelSchedules",
+        "CPrimaryCells",
+        "CCkptInit",
+        "CCkptMid",
+        "CCkptMax",
+        "CFolds",
+        "CSecCells",
+        "CFixedSearchesTotal",
+        "CTimedCells",
+        "CTimedRunsTotal",
+        "CTimedAbaloneLimit",
+        "CTimedBikeSharingLimit",
+        "CTimedMagicLimit",
+        "CTimedQsarLimit",
+        "CActiveHours",
+        "CBudgetMaxHours",
+        "CFinalRecords",
+        "CDistinctModels"
+      ],
+      "text_metrics": []
+    },
+    {
+      "document": "report.tex",
+      "section": "Three-tier sealing, crossed design and pre-release calibration",
+      "context": "Primary confirmatory inference combines two-way crossed ANOVA variance within partitions with a model-conditional \\m{CBootstrapResamples}-resample paired final-sample bootstrap (row-level on Abalone, exact-feature groups on MAGIC and QSAR, and \\m{CBikeBlockUnits} contiguous \\m{CBikeBlockHours}-hour blocks on Bike Sharing), using Satterthwaite effective degrees of freedom and separate Holm adjustments~\\cite{holm} across the \\m{CDatasetCount} datasets for two-sided difference tests and two one-sided equivalence tests (TOST)~\\cite{schuirmann}. Pre-release synthetic calibration (\\m{CCalTrials} trials) verified nominal behavior before unlocking final labels: under a zero true effect, empirical \\m{CIntervalLevel}\\% CI coverage was \\m{CCalNullCov}\\%, false difference rejection \\m{CCalNullRej}\\% and TOST equivalence confirmation \\m{CCalNullTost}\\%; under a two-margin nonzero effect, coverage was \\m{CCalNonzeroCov}\\% and power \\m{CCalNonzeroRej}\\%.",
+      "metrics": [
+        "CBootstrapResamples",
+        "CBikeBlockUnits",
+        "CBikeBlockHours",
+        "CDatasetCount",
+        "CCalTrials",
+        "CIntervalLevel",
+        "CCalNullCov",
+        "CCalNullRej",
+        "CCalNullTost",
+        "CCalNonzeroCov",
+        "CCalNonzeroRej"
+      ],
+      "text_metrics": []
+    },
+    {
+      "document": "report.tex",
+      "section": "Primary confirmatory outcomes and comparator arms",
+      "context": "Table~\\ref{tab:cprimary} and Figure~\\ref{fig:cforest} summarize the primary Holm-adjusted family at budget \\m{CCkptMax} (negative differences favor \\texttt{Sequential\\_CCD\\_GP}). All four datasets exhibit the same directional sign on the intermediate Tier-two main-assessment split (Abalone $\\m{CTierTwoAbaloneDiff}$, Bike Sharing $\\m{CTierTwoBikeSharingDiff}$, MAGIC $\\m{CTierTwoMagicDiff}$, QSAR $\\m{CTierTwoQsarDiff}$) as on the outer Tier-three final holdout, confirming consistent transfer without post-selection leakage.",
+      "metrics": [
+        "CCkptMax",
+        "CTierTwoAbaloneDiff",
+        "CTierTwoBikeSharingDiff",
+        "CTierTwoMagicDiff",
+        "CTierTwoQsarDiff"
+      ],
+      "text_metrics": []
+    },
+    {
+      "document": "report.tex",
+      "section": "Primary confirmatory outcomes and comparator arms",
+      "context": "\\caption{Phase C primary confirmatory family at budget \\m{CCkptMax}: \\texttt{Sequential\\_CCD\\_GP} minus \\texttt{Planned\\_CCD} on sealed outer final holdouts (negative values favor GP). Search SE reflects crossed optimizer/model variance conditional on the \\m{CPartitions} overlapping partitions; Final SE reflects \\m{CBootstrapResamples} paired model-conditional test resamples; difference and TOST $p$-values are Holm-adjusted separately across the \\m{CDatasetCount} tasks.}\\label{tab:cprimary}\\end{table}",
+      "metrics": [
+        "CCkptMax",
+        "CPartitions",
+        "CBootstrapResamples",
+        "CDatasetCount"
+      ],
+      "text_metrics": []
+    },
+    {
+      "document": "report.tex",
+      "section": "Primary confirmatory outcomes and comparator arms",
+      "context": "\\caption{Margin-normalized confirmatory forest plot for \\texttt{Sequential\\_CCD\\_GP} minus \\texttt{Planned\\_CCD} at budget \\m{CCkptMax}. The shaded region marks the frozen $\\pm$ one-margin practical equivalence band. Decomposed search-only and final-sample intervals illustrate why Bike Sharing is search-variance-limited whereas QSAR is finite-sample-limited; Tier-two assessment and equal-wall-clock means align directionally with the primary holdout estimates.}\\label{fig:cforest}\\end{figure}",
+      "metrics": [
+        "CCkptMax"
+      ],
+      "text_metrics": []
+    },
+    {
+      "document": "report.tex",
+      "section": "Primary confirmatory outcomes and comparator arms",
+      "context": "\\item \\textbf{Abalone (statistically significant, magnitude uncertain).} \\texttt{Sequential\\_CCD\\_GP} (\\m{CMethAbaloneSeqCcd} RMSE) improves over \\texttt{Planned\\_CCD} (\\m{CMethAbalonePlanCcd}) by $\\m{CPrimAbaloneDiff}$ RMSE (\\m{CIntervalLevel}\\% combined CI $[\\m{CPrimAbaloneCiLo},\\,\\m{CPrimAbaloneCiHi}]$, $p_{\\mathrm{Holm}}=\\m{CPrimAbalonePHolm}$). Because the interval remains inside the \\m{CDsAbaloneMargin} practical margin ($p_{\\mathrm{TOST}}=\\m{CPrimAbalonePTost}$), the gain is statistically reproducible yet modest in practical size. Under equal wall-clock time (\\m{CTimedAbaloneLimit}\\,s), \\texttt{Sequential\\_CCD\\_GP} maintains its edge (\\m{CMethAbaloneSeqCcdTimed} versus \\m{CMethAbalonePlanCcdTimed}) and actually completes more eligible evaluations (\\m{CTimedAbaloneSeqElig} versus \\m{CTimedAbalonePlanElig}) by concentrating proposals in faster, shallower hyperparameter regions.",
+      "metrics": [
+        "CMethAbaloneSeqCcd",
+        "CMethAbalonePlanCcd",
+        "CPrimAbaloneDiff",
+        "CIntervalLevel",
+        "CPrimAbaloneCiLo",
+        "CPrimAbaloneCiHi",
+        "CPrimAbalonePHolm",
+        "CDsAbaloneMargin",
+        "CPrimAbalonePTost",
+        "CTimedAbaloneLimit",
+        "CMethAbaloneSeqCcdTimed",
+        "CMethAbalonePlanCcdTimed",
+        "CTimedAbaloneSeqElig",
+        "CTimedAbalonePlanElig"
+      ],
+      "text_metrics": []
+    },
+    {
+      "document": "report.tex",
+      "section": "Primary confirmatory outcomes and comparator arms",
+      "context": "\\item \\textbf{MAGIC Gamma Telescope (practically equivalent).} On this large classification holdout (\\m{CDsMagicFinalRows} rows), \\texttt{Sequential\\_CCD\\_GP} (\\m{CMethMagicSeqCcd}) and \\texttt{Planned\\_CCD} (\\m{CMethMagicPlanCcd}) differ by only $\\m{CPrimMagicDiff}$ macro-F1 loss (combined half-width \\m{CPrimMagicHalfW} versus \\m{CDsMagicMargin} margin; $p_{\\mathrm{Holm}}=\\m{CPrimMagicPHolm}$, $p_{\\mathrm{TOST}} =$~\\m{CPrimMagicPTost}), establishing practical equivalence. Both arms sit close to untuned default XGBoost (\\m{CMethMagicBaseDef}), indicating a relatively flat high-performance landscape.",
+      "metrics": [
+        "CDsMagicFinalRows",
+        "CMethMagicSeqCcd",
+        "CMethMagicPlanCcd",
+        "CPrimMagicDiff",
+        "CPrimMagicHalfW",
+        "CDsMagicMargin",
+        "CPrimMagicPHolm",
+        "CPrimMagicPTost",
+        "CMethMagicBaseDef"
+      ],
+      "text_metrics": []
+    },
+    {
+      "document": "report.tex",
+      "section": "Primary confirmatory outcomes and comparator arms",
+      "context": "\\item \\textbf{Bike Sharing (inconclusive, search-variance-limited).} The point estimate favors \\texttt{Sequential\\_CCD\\_GP} ($\\m{CPrimBikeSharingDiff}$ RMSE; \\m{CMethBikeSharingSeqCcd} versus \\m{CMethBikeSharingPlanCcd}), and the equal-wall-clock arm agrees (\\m{CMethBikeSharingSeqCcdTimed} versus \\m{CMethBikeSharingPlanCcdTimed} despite fewer eligible evaluations, \\m{CTimedBikeSharingSeqElig} versus \\m{CTimedBikeSharingPlanElig}, in \\m{CTimedBikeSharingLimit}\\,s). However, between-partition and search variance (Search SE \\m{CPrimBikeSharingSeSearch} versus Final SE \\m{CPrimBikeSharingSeFinal}) widens the combined \\m{CIntervalLevel}\\% CI to $[\\m{CPrimBikeSharingCiLo},\\,\\m{CPrimBikeSharingCiHi}]$, leaving both difference ($p_{\\mathrm{Holm}}=\\m{CPrimBikeSharingPHolm}$) and equivalence ($p_{\\mathrm{TOST}}=\\m{CPrimBikeSharingPTost}$) unresolved.",
+      "metrics": [
+        "CPrimBikeSharingDiff",
+        "CMethBikeSharingSeqCcd",
+        "CMethBikeSharingPlanCcd",
+        "CMethBikeSharingSeqCcdTimed",
+        "CMethBikeSharingPlanCcdTimed",
+        "CTimedBikeSharingSeqElig",
+        "CTimedBikeSharingPlanElig",
+        "CTimedBikeSharingLimit",
+        "CPrimBikeSharingSeSearch",
+        "CPrimBikeSharingSeFinal",
+        "CIntervalLevel",
+        "CPrimBikeSharingCiLo",
+        "CPrimBikeSharingCiHi",
+        "CPrimBikeSharingPHolm",
+        "CPrimBikeSharingPTost"
+      ],
+      "text_metrics": []
+    },
+    {
+      "document": "report.tex",
+      "section": "Primary confirmatory outcomes and comparator arms",
+      "context": "\\item \\textbf{QSAR Biodegradation (inconclusive, finite-sample-limited).} Here \\texttt{Sequential\\_CCD\\_GP} (\\m{CMethQsarSeqCcd}) trails \\texttt{Planned\\_CCD} (\\m{CMethQsarPlanCcd}) by $\\m{CPrimQsarDiff}$ macro-F1 loss (combined half-width \\m{CPrimQsarHalfW} exceeding the \\m{CDsQsarMargin} margin; $p_{\\mathrm{Holm}}=\\m{CPrimQsarPHolm}$, $p_{\\mathrm{TOST}}=\\m{CPrimQsarPTost}$), matching the pre-freeze precision floor diagnosis. Crucially, the untuned logistic baseline (\\m{CMethQsarBaseLin}) beats every tuned XGBoost arm and default XGBoost (\\m{CMethQsarBaseDef}) on this small dataset, showing that aggressive sequential HPO cannot overcome small-sample selection overfitting.",
+      "metrics": [
+        "CMethQsarSeqCcd",
+        "CMethQsarPlanCcd",
+        "CPrimQsarDiff",
+        "CPrimQsarHalfW",
+        "CDsQsarMargin",
+        "CPrimQsarPHolm",
+        "CPrimQsarPTost",
+        "CMethQsarBaseLin",
+        "CMethQsarBaseDef"
+      ],
+      "text_metrics": []
+    },
+    {
+      "document": "report.tex",
+      "section": "Primary confirmatory outcomes and comparator arms",
+      "context": "Table~\\ref{tab:cmethods} and Figure~\\ref{fig:ccheckpoints} place the primary pair alongside all six secondary comparators, equal-wall-clock arms and untuned baselines. On Abalone and MAGIC, \\texttt{Sequential\\_LHS\\_GP} (\\m{CMethAbaloneSeqLhs}, \\m{CMethMagicSeqLhs}) closely tracks \\texttt{Sequential\\_CCD\\_GP} and also improves over \\texttt{Planned\\_LHS} (\\m{CMethAbalonePlanLhs}, \\m{CMethMagicPlanLhs}). On Bike Sharing, space-filling \\texttt{Native\\_LHS} (\\m{CMethBikeSharingNatLhs}) and \\texttt{Random\\_Search} (\\m{CMethBikeSharingRandSearch}) are competitive with \\texttt{Sequential\\_CCD\\_GP}, while all tuned XGBoost arms substantially improve over untuned default XGBoost (\\m{CMethBikeSharingBaseDef}) and linear regression (\\m{CMethBikeSharingBaseLin}). On QSAR, increasing the adaptive budget from \\m{CCkptInit} to \\m{CCkptMax} slightly degrades both sequential GP arms on final holdout loss, illustrating selection-noise overfitting under tiny evaluation sets.",
+      "metrics": [
+        "CMethAbaloneSeqLhs",
+        "CMethMagicSeqLhs",
+        "CMethAbalonePlanLhs",
+        "CMethMagicPlanLhs",
+        "CMethBikeSharingNatLhs",
+        "CMethBikeSharingRandSearch",
+        "CMethBikeSharingBaseDef",
+        "CMethBikeSharingBaseLin",
+        "CCkptInit",
+        "CCkptMax"
+      ],
+      "text_metrics": []
+    },
+    {
+      "document": "report.tex",
+      "section": "Primary confirmatory outcomes and comparator arms",
+      "context": "\\caption{Phase C final holdout loss across fixed-fit comparators at budget \\m{CCkptMax} (\\m{CPrimaryCells} crossed cells per primary arm; \\m{CSecCells} per secondary arm), actual equal-wall-clock searches (\\m{CTimedCells} cells per arm) and untuned baselines (\\m{CPartitions} partition refits). Lower is better across all columns.}\\label{tab:cmethods}\\end{table}",
+      "metrics": [
+        "CCkptMax",
+        "CPrimaryCells",
+        "CSecCells",
+        "CTimedCells",
+        "CPartitions"
+      ],
+      "text_metrics": []
+    },
+    {
+      "document": "report.tex",
+      "section": "Primary confirmatory outcomes and comparator arms",
+      "context": "\\caption{Phase C nested checkpoint trajectories (\\m{CCkptInit}, \\m{CCkptMid}, \\m{CCkptMax} complete evaluations) on outer sealed final holdouts across all four tasks. Horizontal dashed lines show untuned baselines where within panel scale; on QSAR Biodegradation, logistic regression outperforms all tuned XGBoost arms.}\\label{fig:ccheckpoints}\\end{figure}",
+      "metrics": [
+        "CCkptInit",
+        "CCkptMid",
+        "CCkptMax"
+      ],
+      "text_metrics": []
+    },
+    {
+      "document": "report.tex",
+      "section": "Post-freeze response fidelity and separated CPU latency",
+      "context": "After freezing all search trajectories, \\m{CRespPanels} common unseen response panels (\\m{CRespGlobalPts} global plus \\m{CRespLocalPts} local coordinates per panel, each evaluated across \\m{CRespReplicates} independent model-seed replicates without acquisition repulsion) benchmarked quadratic OLS against stabilized GP surrogates. Table~\\ref{tab:cresponses} and Figure~\\ref{fig:cresponses} expose a sharp, consistent sampling-geometry trade-off:",
+      "metrics": [
+        "CRespPanels",
+        "CRespGlobalPts",
+        "CRespLocalPts",
+        "CRespReplicates"
+      ],
+      "text_metrics": []
+    },
+    {
+      "document": "report.tex",
+      "section": "Post-freeze response fidelity and separated CPU latency",
+      "context": "\\item \\textbf{Global response modeling favors space-filling planned CCD.} Across all four datasets, surrogates fitted to \\texttt{Planned\\_CCD} observations achieve strictly lower global RMSE and better nominal \\m{CIntervalLevel}\\% replicate coverage than surrogates fitted to \\texttt{Sequential\\_CCD\\_GP} observations (for example, Bike Sharing GP global RMSE \\m{CRespBikeSharingPlanGpG} versus \\m{CRespBikeSharingSeqGpG}, replicate coverage \\m{CRespBikeSharingPlanCovRep}\\% versus \\m{CRespBikeSharingSeqCovRep}\\%; MAGIC \\m{CRespMagicPlanGpG} versus \\m{CRespMagicSeqGpG}). Concentrating adaptive evaluations near candidate optima leaves other domain regions under-sampled.",
+      "metrics": [
+        "CIntervalLevel",
+        "CRespBikeSharingPlanGpG",
+        "CRespBikeSharingSeqGpG",
+        "CRespBikeSharingPlanCovRep",
+        "CRespBikeSharingSeqCovRep",
+        "CRespMagicPlanGpG",
+        "CRespMagicSeqGpG"
+      ],
+      "text_metrics": []
+    },
+    {
+      "document": "report.tex",
+      "section": "Post-freeze response fidelity and separated CPU latency",
+      "context": "\\item \\textbf{Stabilized GP outperforms quadratic OLS globally and locally.} On Abalone, Bike Sharing and MAGIC Gamma, stabilized GP reduces global RMSE substantially relative to quadratic OLS under both sampling arms (while tying on noisy QSAR), and on Abalone \\texttt{Sequential\\_CCD\\_GP} achieves the lowest local GP RMSE (\\m{CRespAbaloneSeqGpL} versus \\m{CRespAbalonePlanGpL}) around selected optima. Latent-mean \\m{CIntervalLevel}\\% coverage remains below nominal across all datasets, showing that future-replicate intervals are better calibrated than latent-mean intervals even with stabilized GPs.",
+      "metrics": [
+        "CRespAbaloneSeqGpL",
+        "CRespAbalonePlanGpL",
+        "CIntervalLevel"
+      ],
+      "text_metrics": []
+    },
+    {
+      "document": "report.tex",
+      "section": "Post-freeze response fidelity and separated CPU latency",
+      "context": "\\item \\textbf{Separated CPU inference latency.} Measured across \\m{CTimingSessions} separated single-thread CPU sessions (\\m{CTimingWarmups} warmups, \\m{CTimingCalls} timed calls, minimum \\m{CTimingGapSec}\\,s gap), selected-model latencies are nearly identical between \\texttt{Planned\\_CCD} and \\texttt{Sequential\\_CCD\\_GP} (Table~\\ref{tab:cresponses}: \\m{CLatAbalonePlan} vs \\m{CLatAbaloneSeq}\\,$\\mu$s on Abalone; \\m{CLatBikeSharingPlan} vs \\m{CLatBikeSharingSeq}\\,$\\mu$s on Bike Sharing; \\m{CLatMagicPlan} vs \\m{CLatMagicSeq}\\,$\\mu$s on MAGIC; \\m{CLatQsarPlan} vs \\m{CLatQsarSeq}\\,$\\mu$s on QSAR), confirming that the primary accuracy contrasts do not trade off hidden serving-latency penalties.",
+      "metrics": [
+        "CTimingSessions",
+        "CTimingWarmups",
+        "CTimingCalls",
+        "CTimingGapSec",
+        "CLatAbalonePlan",
+        "CLatAbaloneSeq",
+        "CLatBikeSharingPlan",
+        "CLatBikeSharingSeq",
+        "CLatMagicPlan",
+        "CLatMagicSeq",
+        "CLatQsarPlan",
+        "CLatQsarSeq"
+      ],
+      "text_metrics": []
+    },
+    {
+      "document": "report.tex",
+      "section": "Post-freeze response fidelity and separated CPU latency",
+      "context": "\\caption{Phase C post-freeze unseen response-panel fidelity (\\m{CRespPanels} panels, \\m{CRespGlobalPts} global and \\m{CRespLocalPts} local coordinates across \\m{CRespReplicates} replicates) and separated \\m{CTimingSessions}-session single-thread CPU prediction latency (mean of per-model session medians in microseconds) for primary arms at budget \\m{CCkptMax}.}\\label{tab:cresponses}\\end{table}",
+      "metrics": [
+        "CRespPanels",
+        "CRespGlobalPts",
+        "CRespLocalPts",
+        "CRespReplicates",
+        "CTimingSessions",
+        "CCkptMax"
+      ],
+      "text_metrics": []
+    },
+    {
+      "document": "report.tex",
+      "section": "Post-freeze response fidelity and separated CPU latency",
+      "context": "\\caption{Phase C post-freeze surrogate evaluation across all four datasets. Left: RMSE normalized to \\texttt{Planned\\_CCD} quadratic global RMSE demonstrates that stabilized GP improves over quadratic OLS while space-filling \\texttt{Planned\\_CCD} consistently outperforms adaptive sampling for global prediction. Right: dual \\m{CIntervalLevel}\\% coverage (latent mean versus future replicate) for stabilized GP against the nominal dashed reference.}\\label{fig:cresponses}\\end{figure}",
+      "metrics": [
+        "CIntervalLevel"
+      ],
+      "text_metrics": []
+    },
+    {
+      "document": "report.tex",
       "section": "Limitations and threats to validity",
-      "context": "\\item \\textbf{Replication and information allocation.} Phase B has \\m{BRepeats} search repeats and only \\m{PostAdaptiveCoordinates} infill coordinates per sequential search. It cannot establish modest method advantages or general conclusions about adaptive design. Phase A compares replicated planned coordinates with broader fixed-split searches. The frozen-model document bootstrap does not resolve either asymmetry. No matched random-search, default-XGBoost or linear-text-classifier arm was included in Phase B.",
+      "context": "\\item \\textbf{Phase A and Phase B historical scope.} Phase B has \\m{BRepeats} search repeats, \\m{PostAdaptiveCoordinates} infill coordinates per sequential search, no matched random-search or linear baselines, and prior exploratory exposure of both Phase A and Phase B test partitions. IMDb folds are stratified by sentiment rather than grouped by movie, and Phase B's calibration threshold is descriptive rather than an application SLA.",
       "metrics": [
         "BRepeats",
         "PostAdaptiveCoordinates"
@@ -385,9 +807,42 @@
     {
       "document": "report.tex",
       "section": "Limitations and threats to validity",
-      "context": "\\item \\textbf{Design geometry and explanation.} Face-centered CCD concentrates observations at corners, axial points and repeated centers. Space-filling computer-experiment designs~\\cite{sacks,santner} offer a relevant alternative for GP modeling. Global confirmation favors coverage; it is not the same target as finding a good local operating point. Shared-data explanation agreement is not ground truth. The local word study covers \\m{BWordDocs} selected documents and a small conditional perturbation game.",
+      "context": "\\item \\textbf{Phase C partition overlap and conditional inference.} Although Phase C seals all four datasets under a strict three-tier registry with zero prior local exposure, the \\m{CPartitions} development partitions within each dataset draw from overlapping search pools. Crossed ANOVA variance conditions on those sampled partitions rather than treating them as independent external datasets, and the \\m{CBootstrapResamples}-resample final-sample bootstrap is model-conditional (holding refitted models fixed). Dataset transfer remains a four-dataset observation rather than a universal benchmark proof.",
       "metrics": [
-        "BWordDocs"
+        "CPartitions",
+        "CBootstrapResamples"
+      ],
+      "text_metrics": []
+    },
+    {
+      "document": "report.tex",
+      "section": "Limitations and threats to validity",
+      "context": "\\item \\textbf{Finite-sample ceilings and small-sample overfitting.} QSAR Biodegradation (\\m{CDsQsarFinalRows} final rows) remains underpowered for a \\m{CDsQsarMargin} macro-F1 margin even with \\m{CPrimaryCells} crossed primary cells, and Bike Sharing's temporal autocorrelation (\\m{CBikeBlockUnits} contiguous \\m{CBikeBlockHours}-hour blocks) combined with partition variability prevents decisive resolution.",
+      "metrics": [
+        "CDsQsarFinalRows",
+        "CDsQsarMargin",
+        "CPrimaryCells",
+        "CBikeBlockUnits",
+        "CBikeBlockHours"
+      ],
+      "text_metrics": []
+    },
+    {
+      "document": "report.tex",
+      "section": "Limitations and threats to validity",
+      "context": "\\item \\textbf{Measurement and accounting boundaries.} Single-row CPU latency protocols time fresh DMatrix construction and tree traversal on vectorized inputs rather than end-to-end production serving pipelines. In Phase C, cumulative recorded active compute (\\m{CActiveHours} hours) logs \\m{CInterruptedSessions} interrupted sessions whose brief unmeasured pre-stop tails are excluded from charged active seconds; per-arm equal-wall-clock comparisons use separate dedicated timed runs with persisted overrun accounting. Finally, SHAP-driven acquisition remains unevaluated as an active search policy across all phases.",
+      "metrics": [
+        "CActiveHours",
+        "CInterruptedSessions"
+      ],
+      "text_metrics": []
+    },
+    {
+      "document": "report.tex",
+      "section": "Conclusion",
+      "context": "Planned and sequential experiments serve complementary rather than interchangeable roles in XGBoost tuning. Phase A demonstrates why global response curvature does not ensure local accuracy at a selected optimum. Phase B separates optimization, global surrogate validation and diagnostic attribution while exposing the limits of small budgets and previously seen test sets. Phase C proves on \\m{COracleTotalTraj} known-oracle trajectories that stabilizing GP length scales unlocks reliable adaptive optimization and surrogate attribution, yet demonstrates across four sealed real-world datasets that real tabular improvements over \\texttt{Planned\\_CCD} are modest and regime-specific: statistically significant on Abalone, practically equivalent on MAGIC Gamma Telescope, variance-limited on Bike Sharing and precision-limited on QSAR Biodegradation where a linear baseline dominates all tuned trees. Practitioners prioritizing global response modeling and well-calibrated predictive coverage should favor space-filling planned designs with stabilized GP surrogates; practitioners targeting local predictive error on smooth regression surfaces can adopt stabilized \\texttt{Sequential\\_CCD\\_GP} without incurring a wall-clock or serving-latency penalty, while avoiding aggressive sequential HPO on small-sample tasks where baseline selection matters more than search complexity.",
+      "metrics": [
+        "COracleTotalTraj"
       ],
       "text_metrics": []
     },
@@ -401,7 +856,7 @@
       ]
     },
     {
-      "document": "factors.tex",
+      "document": "tables/factors.tex",
       "section": "table",
       "context": "Learning rate & [\\m{AFactorALow}, \\m{AFactorAHigh}] & [\\m{BFactorALow}, \\m{BFactorAHigh}] \\\\",
       "metrics": [
@@ -413,7 +868,7 @@
       "text_metrics": []
     },
     {
-      "document": "factors.tex",
+      "document": "tables/factors.tex",
       "section": "table",
       "context": "Tree depth & [\\m{AFactorBLow}, \\m{AFactorBHigh}] & [\\m{BFactorBLow}, \\m{BFactorBHigh}] \\\\",
       "metrics": [
@@ -425,7 +880,7 @@
       "text_metrics": []
     },
     {
-      "document": "factors.tex",
+      "document": "tables/factors.tex",
       "section": "table",
       "context": "Row subsampling & [\\m{AFactorCLow}, \\m{AFactorCHigh}] & [\\m{BFactorCLow}, \\m{BFactorCHigh}] \\\\",
       "metrics": [
@@ -437,7 +892,7 @@
       "text_metrics": []
     },
     {
-      "document": "factors.tex",
+      "document": "tables/factors.tex",
       "section": "table",
       "context": "Regularization & [\\m{AFactorDLow}, \\m{AFactorDHigh}] & [\\m{BFactorDLow}, \\m{BFactorDHigh}] \\\\",
       "metrics": [
@@ -449,7 +904,7 @@
       "text_metrics": []
     },
     {
-      "document": "a_confirmation.tex",
+      "document": "tables/a_confirmation.tex",
       "section": "table",
       "context": "Balanced & \\m{ABalancedPred} & $[\\m{ABalancedLower}, \\m{ABalancedUpper}]$ & \\m{ABalancedObs} \\\\",
       "metrics": [
@@ -461,7 +916,7 @@
       "text_metrics": []
     },
     {
-      "document": "a_confirmation.tex",
+      "document": "tables/a_confirmation.tex",
       "section": "table",
       "context": "Accuracy & \\m{AAccuracyPred} & $[\\m{AAccuracyLower}, \\m{AAccuracyUpper}]$ & \\m{AAccuracyObs} \\\\",
       "metrics": [
@@ -473,7 +928,7 @@
       "text_metrics": []
     },
     {
-      "document": "a_coordinates.tex",
+      "document": "tables/a_coordinates.tex",
       "section": "table",
       "context": "Compromise & \\m{ACoordAA} & \\m{ACoordAB} & \\m{ACoordAC} & \\m{ACoordAD} \\\\",
       "metrics": [
@@ -485,7 +940,7 @@
       "text_metrics": []
     },
     {
-      "document": "a_coordinates.tex",
+      "document": "tables/a_coordinates.tex",
       "section": "table",
       "context": "Accuracy & \\m{ACoordBA} & \\m{ACoordBB} & \\m{ACoordBC} & \\m{ACoordBD} \\\\",
       "metrics": [
@@ -497,7 +952,7 @@
       "text_metrics": []
     },
     {
-      "document": "a_benchmark.tex",
+      "document": "tables/a_benchmark.tex",
       "section": "table",
       "context": "Repeated DOE compromise & \\m{ABenchAError} & \\m{ABenchASd} & \\m{PostWithinA} & \\m{ABenchALatency} \\\\",
       "metrics": [
@@ -509,7 +964,7 @@
       "text_metrics": []
     },
     {
-      "document": "a_benchmark.tex",
+      "document": "tables/a_benchmark.tex",
       "section": "table",
       "context": "Repeated DOE accuracy & \\m{ABenchBError} & \\m{ABenchBSd} & \\m{PostWithinB} & \\m{ABenchBLatency} \\\\",
       "metrics": [
@@ -521,7 +976,7 @@
       "text_metrics": []
     },
     {
-      "document": "a_benchmark.tex",
+      "document": "tables/a_benchmark.tex",
       "section": "table",
       "context": "MO-TPE & \\m{ABenchCError} & \\m{ABenchCSd} & \\m{PostWithinC} & \\m{ABenchCLatency} \\\\",
       "metrics": [
@@ -533,7 +988,7 @@
       "text_metrics": []
     },
     {
-      "document": "a_benchmark.tex",
+      "document": "tables/a_benchmark.tex",
       "section": "table",
       "context": "Constrained TPE & \\m{ABenchDError} & \\m{ABenchDSd} & \\m{PostWithinD} & \\m{ABenchDLatency} \\\\",
       "metrics": [
@@ -545,7 +1000,7 @@
       "text_metrics": []
     },
     {
-      "document": "a_benchmark.tex",
+      "document": "tables/a_benchmark.tex",
       "section": "table",
       "context": "Accuracy-focused TPE & \\m{ABenchEError} & \\m{ABenchESd} & \\m{PostWithinE} & \\m{ABenchELatency} \\\\",
       "metrics": [
@@ -557,7 +1012,7 @@
       "text_metrics": []
     },
     {
-      "document": "a_benchmark.tex",
+      "document": "tables/a_benchmark.tex",
       "section": "table",
       "context": "Random search & \\m{ABenchFError} & \\m{ABenchFSd} & \\m{PostWithinF} & \\m{ABenchFLatency} \\\\",
       "metrics": [
@@ -569,7 +1024,7 @@
       "text_metrics": []
     },
     {
-      "document": "b_calibration.tex",
+      "document": "tables/b_calibration.tex",
       "section": "table",
       "context": "\\m{CalibrationATrees} & \\m{CalibrationARate} & \\m{CalibrationAFone} & \\m{CalibrationALatency} \\\\",
       "metrics": [
@@ -581,7 +1036,7 @@
       "text_metrics": []
     },
     {
-      "document": "b_calibration.tex",
+      "document": "tables/b_calibration.tex",
       "section": "table",
       "context": "\\m{CalibrationBTrees} & \\m{CalibrationBRate} & \\m{CalibrationBFone} & \\m{CalibrationBLatency} \\\\",
       "metrics": [
@@ -593,7 +1048,7 @@
       "text_metrics": []
     },
     {
-      "document": "b_calibration.tex",
+      "document": "tables/b_calibration.tex",
       "section": "table",
       "context": "\\m{CalibrationCTrees} & \\m{CalibrationCRate} & \\m{CalibrationCFone} & \\m{CalibrationCLatency} \\\\",
       "metrics": [
@@ -605,7 +1060,7 @@
       "text_metrics": []
     },
     {
-      "document": "b_calibration.tex",
+      "document": "tables/b_calibration.tex",
       "section": "table",
       "context": "\\m{CalibrationDTrees} & \\m{CalibrationDRate} & \\m{CalibrationDFone} & \\m{CalibrationDLatency} \\\\",
       "metrics": [
@@ -617,7 +1072,7 @@
       "text_metrics": []
     },
     {
-      "document": "b_calibration.tex",
+      "document": "tables/b_calibration.tex",
       "section": "table",
       "context": "\\m{CalibrationETrees} & \\m{CalibrationERate} & \\m{CalibrationEFone} & \\m{CalibrationELatency} \\\\",
       "metrics": [
@@ -629,7 +1084,7 @@
       "text_metrics": []
     },
     {
-      "document": "b_calibration.tex",
+      "document": "tables/b_calibration.tex",
       "section": "table",
       "context": "\\m{CalibrationFTrees} & \\m{CalibrationFRate} & \\m{CalibrationFFone} & \\m{CalibrationFLatency} \\\\",
       "metrics": [
@@ -641,7 +1096,7 @@
       "text_metrics": []
     },
     {
-      "document": "b_design.tex",
+      "document": "tables/b_design.tex",
       "section": "table",
       "context": "Static CCD & \\m{BudgetstaticdoeInitial} & \\m{BudgetstaticdoeInfill} & \\m{BudgetstaticdoeTotal} \\\\",
       "metrics": [
@@ -652,7 +1107,7 @@
       "text_metrics": []
     },
     {
-      "document": "b_design.tex",
+      "document": "tables/b_design.tex",
       "section": "table",
       "context": "Sequential CCD & \\m{BudgetdoeInitial} & \\m{BudgetdoeInfill} & \\m{BudgetdoeTotal} \\\\",
       "metrics": [
@@ -663,7 +1118,7 @@
       "text_metrics": []
     },
     {
-      "document": "b_design.tex",
+      "document": "tables/b_design.tex",
       "section": "table",
       "context": "MO-TPE & \\m{BudgettpeInitial} & \\m{BudgettpeInfill} & \\m{BudgettpeTotal} \\\\",
       "metrics": [
@@ -674,7 +1129,7 @@
       "text_metrics": []
     },
     {
-      "document": "b_agreement.tex",
+      "document": "tables/b_agreement.tex",
       "section": "table",
       "context": "Static CCD & \\m{BARank} & \\m{BAInteraction} \\\\",
       "metrics": [
@@ -684,7 +1139,7 @@
       "text_metrics": []
     },
     {
-      "document": "b_agreement.tex",
+      "document": "tables/b_agreement.tex",
       "section": "table",
       "context": "Sequential CCD & \\m{BBRank} & \\m{BBInteraction} \\\\",
       "metrics": [
@@ -694,7 +1149,7 @@
       "text_metrics": []
     },
     {
-      "document": "b_agreement.tex",
+      "document": "tables/b_agreement.tex",
       "section": "table",
       "context": "MO-TPE & \\m{BCRank} & \\m{BCInteraction} \\\\",
       "metrics": [
@@ -704,7 +1159,7 @@
       "text_metrics": []
     },
     {
-      "document": "b_anova.tex",
+      "document": "tables/b_anova.tex",
       "section": "table",
       "context": "Classification loss & Main Effects & \\m{Anovavalloss1SS} & \\m{Anovavalloss1Df} \\\\",
       "metrics": [
@@ -714,7 +1169,7 @@
       "text_metrics": []
     },
     {
-      "document": "b_anova.tex",
+      "document": "tables/b_anova.tex",
       "section": "table",
       "context": "& Pairwise Interactions & \\m{Anovavalloss2SS} & \\m{Anovavalloss2Df} \\\\",
       "metrics": [
@@ -724,7 +1179,7 @@
       "text_metrics": []
     },
     {
-      "document": "b_anova.tex",
+      "document": "tables/b_anova.tex",
       "section": "table",
       "context": "& Curvature (Quadratic) & \\m{Anovavalloss3SS} & \\m{Anovavalloss3Df} \\\\",
       "metrics": [
@@ -734,7 +1189,7 @@
       "text_metrics": []
     },
     {
-      "document": "b_anova.tex",
+      "document": "tables/b_anova.tex",
       "section": "table",
       "context": "& Blocks & \\m{Anovavalloss4SS} & \\m{Anovavalloss4Df} \\\\",
       "metrics": [
@@ -744,7 +1199,7 @@
       "text_metrics": []
     },
     {
-      "document": "b_anova.tex",
+      "document": "tables/b_anova.tex",
       "section": "table",
       "context": "CPU latency & Main Effects & \\m{Anovalatencyus1SS} & \\m{Anovalatencyus1Df} \\\\",
       "metrics": [
@@ -754,7 +1209,7 @@
       "text_metrics": []
     },
     {
-      "document": "b_anova.tex",
+      "document": "tables/b_anova.tex",
       "section": "table",
       "context": "& Pairwise Interactions & \\m{Anovalatencyus2SS} & \\m{Anovalatencyus2Df} \\\\",
       "metrics": [
@@ -764,7 +1219,7 @@
       "text_metrics": []
     },
     {
-      "document": "b_anova.tex",
+      "document": "tables/b_anova.tex",
       "section": "table",
       "context": "& Curvature (Quadratic) & \\m{Anovalatencyus3SS} & \\m{Anovalatencyus3Df} \\\\",
       "metrics": [
@@ -774,7 +1229,7 @@
       "text_metrics": []
     },
     {
-      "document": "b_anova.tex",
+      "document": "tables/b_anova.tex",
       "section": "table",
       "context": "& Blocks & \\m{Anovalatencyus4SS} & \\m{Anovalatencyus4Df} \\\\",
       "metrics": [
@@ -784,7 +1239,7 @@
       "text_metrics": []
     },
     {
-      "document": "b_same_model.tex",
+      "document": "tables/b_same_model.tex",
       "section": "table",
       "context": "Static CCD & \\m{MatchedArsmspearmanrho} & \\m{MatchedArsminteractioncorrelation} & \\m{MatchedAgpspearmanrho} & \\m{MatchedAgpinteractioncorrelation} \\\\",
       "metrics": [
@@ -796,7 +1251,7 @@
       "text_metrics": []
     },
     {
-      "document": "b_same_model.tex",
+      "document": "tables/b_same_model.tex",
       "section": "table",
       "context": "Sequential CCD & \\m{MatchedBrsmspearmanrho} & \\m{MatchedBrsminteractioncorrelation} & \\m{MatchedBgpspearmanrho} & \\m{MatchedBgpinteractioncorrelation} \\\\",
       "metrics": [
@@ -808,7 +1263,7 @@
       "text_metrics": []
     },
     {
-      "document": "b_same_model.tex",
+      "document": "tables/b_same_model.tex",
       "section": "table",
       "context": "MO-TPE & \\m{MatchedCrsmspearmanrho} & \\m{MatchedCrsminteractioncorrelation} & \\m{MatchedCgpspearmanrho} & \\m{MatchedCgpinteractioncorrelation} \\\\",
       "metrics": [
@@ -820,7 +1275,7 @@
       "text_metrics": []
     },
     {
-      "document": "b_interaction_checks.tex",
+      "document": "tables/b_interaction_checks.tex",
       "section": "table",
       "context": "Static CCD & \\m{PostLeverageARank} & \\m{PostLeverageAOmit} & \\m{PostLeverageAShare} \\\\",
       "metrics": [
@@ -831,7 +1286,7 @@
       "text_metrics": []
     },
     {
-      "document": "b_interaction_checks.tex",
+      "document": "tables/b_interaction_checks.tex",
       "section": "table",
       "context": "Sequential CCD & \\m{PostLeverageBRank} & \\m{PostLeverageBOmit} & \\m{PostLeverageBShare} \\\\",
       "metrics": [
@@ -842,7 +1297,7 @@
       "text_metrics": []
     },
     {
-      "document": "b_interaction_checks.tex",
+      "document": "tables/b_interaction_checks.tex",
       "section": "table",
       "context": "MO-TPE & \\m{PostLeverageCRank} & \\m{PostLeverageCOmit} & \\m{PostLeverageCShare} \\\\",
       "metrics": [
@@ -853,7 +1308,7 @@
       "text_metrics": []
     },
     {
-      "document": "b_validation.tex",
+      "document": "tables/b_validation.tex",
       "section": "table",
       "context": "Static CCD & Loss & RSM & \\m{PostConfirmA0RSMError} & \\m{PostConfirmA0RSMBias} & \\m{PostConfirmA0RSMCoverage} & \\m{PostConfirmA0RSMBoundary} \\\\",
       "metrics": [
@@ -865,7 +1320,7 @@
       "text_metrics": []
     },
     {
-      "document": "b_validation.tex",
+      "document": "tables/b_validation.tex",
       "section": "table",
       "context": "Static CCD & Loss & GP & \\m{PostConfirmA0GPError} & \\m{PostConfirmA0GPBias} & \\m{PostConfirmA0GPCoverage} & \\m{PostConfirmA0GPBoundary} \\\\",
       "metrics": [
@@ -877,7 +1332,7 @@
       "text_metrics": []
     },
     {
-      "document": "b_validation.tex",
+      "document": "tables/b_validation.tex",
       "section": "table",
       "context": "Static CCD & Latency & RSM & \\m{PostConfirmA1RSMError} & \\m{PostConfirmA1RSMBias} & \\m{PostConfirmA1RSMCoverage} & \\m{PostConfirmA1RSMBoundary} \\\\",
       "metrics": [
@@ -889,7 +1344,7 @@
       "text_metrics": []
     },
     {
-      "document": "b_validation.tex",
+      "document": "tables/b_validation.tex",
       "section": "table",
       "context": "Static CCD & Latency & GP & \\m{PostConfirmA1GPError} & \\m{PostConfirmA1GPBias} & \\m{PostConfirmA1GPCoverage} & \\m{PostConfirmA1GPBoundary} \\\\",
       "metrics": [
@@ -901,7 +1356,7 @@
       "text_metrics": []
     },
     {
-      "document": "b_validation.tex",
+      "document": "tables/b_validation.tex",
       "section": "table",
       "context": "Sequential CCD & Loss & RSM & \\m{PostConfirmB0RSMError} & \\m{PostConfirmB0RSMBias} & \\m{PostConfirmB0RSMCoverage} & \\m{PostConfirmB0RSMBoundary} \\\\",
       "metrics": [
@@ -913,7 +1368,7 @@
       "text_metrics": []
     },
     {
-      "document": "b_validation.tex",
+      "document": "tables/b_validation.tex",
       "section": "table",
       "context": "Sequential CCD & Loss & GP & \\m{PostConfirmB0GPError} & \\m{PostConfirmB0GPBias} & \\m{PostConfirmB0GPCoverage} & \\m{PostConfirmB0GPBoundary} \\\\",
       "metrics": [
@@ -925,7 +1380,7 @@
       "text_metrics": []
     },
     {
-      "document": "b_validation.tex",
+      "document": "tables/b_validation.tex",
       "section": "table",
       "context": "Sequential CCD & Latency & RSM & \\m{PostConfirmB1RSMError} & \\m{PostConfirmB1RSMBias} & \\m{PostConfirmB1RSMCoverage} & \\m{PostConfirmB1RSMBoundary} \\\\",
       "metrics": [
@@ -937,7 +1392,7 @@
       "text_metrics": []
     },
     {
-      "document": "b_validation.tex",
+      "document": "tables/b_validation.tex",
       "section": "table",
       "context": "Sequential CCD & Latency & GP & \\m{PostConfirmB1GPError} & \\m{PostConfirmB1GPBias} & \\m{PostConfirmB1GPCoverage} & \\m{PostConfirmB1GPBoundary} \\\\",
       "metrics": [
@@ -949,7 +1404,7 @@
       "text_metrics": []
     },
     {
-      "document": "b_validation.tex",
+      "document": "tables/b_validation.tex",
       "section": "table",
       "context": "MO-TPE & Loss & RSM & \\m{PostConfirmC0RSMError} & \\m{PostConfirmC0RSMBias} & \\m{PostConfirmC0RSMCoverage} & \\m{PostConfirmC0RSMBoundary} \\\\",
       "metrics": [
@@ -961,7 +1416,7 @@
       "text_metrics": []
     },
     {
-      "document": "b_validation.tex",
+      "document": "tables/b_validation.tex",
       "section": "table",
       "context": "MO-TPE & Loss & GP & \\m{PostConfirmC0GPError} & \\m{PostConfirmC0GPBias} & \\m{PostConfirmC0GPCoverage} & \\m{PostConfirmC0GPBoundary} \\\\",
       "metrics": [
@@ -973,7 +1428,7 @@
       "text_metrics": []
     },
     {
-      "document": "b_validation.tex",
+      "document": "tables/b_validation.tex",
       "section": "table",
       "context": "MO-TPE & Latency & RSM & \\m{PostConfirmC1RSMError} & \\m{PostConfirmC1RSMBias} & \\m{PostConfirmC1RSMCoverage} & \\m{PostConfirmC1RSMBoundary} \\\\",
       "metrics": [
@@ -985,7 +1440,7 @@
       "text_metrics": []
     },
     {
-      "document": "b_validation.tex",
+      "document": "tables/b_validation.tex",
       "section": "table",
       "context": "MO-TPE & Latency & GP & \\m{PostConfirmC1GPError} & \\m{PostConfirmC1GPBias} & \\m{PostConfirmC1GPCoverage} & \\m{PostConfirmC1GPBoundary} \\\\",
       "metrics": [
@@ -997,7 +1452,7 @@
       "text_metrics": []
     },
     {
-      "document": "b_benchmark.tex",
+      "document": "tables/b_benchmark.tex",
       "section": "table",
       "context": "Static CCD & $\\m{BAFone} \\pm \\m{BAFoneSd}$ & $\\m{BALogloss} \\pm \\m{PostLoglossSdA}$ & $\\m{BALatency} \\pm \\m{PostLatencySdA}$ & $\\m{BAHv} \\pm \\m{BAHvSd}$ \\\\",
       "metrics": [
@@ -1013,7 +1468,7 @@
       "text_metrics": []
     },
     {
-      "document": "b_benchmark.tex",
+      "document": "tables/b_benchmark.tex",
       "section": "table",
       "context": "Sequential CCD & $\\m{BBFone} \\pm \\m{BBFoneSd}$ & $\\m{BBLogloss} \\pm \\m{PostLoglossSdB}$ & $\\m{BBLatency} \\pm \\m{PostLatencySdB}$ & $\\m{BBHv} \\pm \\m{BBHvSd}$ \\\\",
       "metrics": [
@@ -1029,7 +1484,7 @@
       "text_metrics": []
     },
     {
-      "document": "b_benchmark.tex",
+      "document": "tables/b_benchmark.tex",
       "section": "table",
       "context": "MO-TPE & $\\m{BCFone} \\pm \\m{BCFoneSd}$ & $\\m{BCLogloss} \\pm \\m{PostLoglossSdC}$ & $\\m{BCLatency} \\pm \\m{PostLatencySdC}$ & $\\m{BCHv} \\pm \\m{BCHvSd}$ \\\\",
       "metrics": [
@@ -1045,7 +1500,7 @@
       "text_metrics": []
     },
     {
-      "document": "b_bootstrap.tex",
+      "document": "tables/b_bootstrap.tex",
       "section": "table",
       "context": "Static CCD -- Sequential CCD & \\m{PostPairADifference} & \\m{PostPairALower} & \\m{PostPairAUpper} \\\\",
       "metrics": [
@@ -1056,7 +1511,7 @@
       "text_metrics": []
     },
     {
-      "document": "b_bootstrap.tex",
+      "document": "tables/b_bootstrap.tex",
       "section": "table",
       "context": "Static CCD -- MO-TPE & \\m{PostPairBDifference} & \\m{PostPairBLower} & \\m{PostPairBUpper} \\\\",
       "metrics": [
@@ -1067,7 +1522,7 @@
       "text_metrics": []
     },
     {
-      "document": "b_bootstrap.tex",
+      "document": "tables/b_bootstrap.tex",
       "section": "table",
       "context": "Sequential CCD -- MO-TPE & \\m{PostPairCDifference} & \\m{PostPairCLower} & \\m{PostPairCUpper} \\\\",
       "metrics": [
@@ -1078,7 +1533,7 @@
       "text_metrics": []
     },
     {
-      "document": "b_selected.tex",
+      "document": "tables/b_selected.tex",
       "section": "table",
       "context": "Sequential CCD & \\m{SelectedARepeat} & \\m{SelectedAA} & \\m{SelectedAB} & \\m{SelectedAC} & \\m{SelectedAD} \\\\",
       "metrics": [
@@ -1091,7 +1546,7 @@
       "text_metrics": []
     },
     {
-      "document": "b_selected.tex",
+      "document": "tables/b_selected.tex",
       "section": "table",
       "context": "Sequential CCD & \\m{SelectedBRepeat} & \\m{SelectedBA} & \\m{SelectedBB} & \\m{SelectedBC} & \\m{SelectedBD} \\\\",
       "metrics": [
@@ -1104,7 +1559,7 @@
       "text_metrics": []
     },
     {
-      "document": "b_selected.tex",
+      "document": "tables/b_selected.tex",
       "section": "table",
       "context": "Sequential CCD & \\m{SelectedCRepeat} & \\m{SelectedCA} & \\m{SelectedCB} & \\m{SelectedCC} & \\m{SelectedCD} \\\\",
       "metrics": [
@@ -1117,7 +1572,7 @@
       "text_metrics": []
     },
     {
-      "document": "b_selected.tex",
+      "document": "tables/b_selected.tex",
       "section": "table",
       "context": "Static CCD & \\m{SelectedDRepeat} & \\m{SelectedDA} & \\m{SelectedDB} & \\m{SelectedDC} & \\m{SelectedDD} \\\\",
       "metrics": [
@@ -1130,7 +1585,7 @@
       "text_metrics": []
     },
     {
-      "document": "b_selected.tex",
+      "document": "tables/b_selected.tex",
       "section": "table",
       "context": "Static CCD & \\m{SelectedERepeat} & \\m{SelectedEA} & \\m{SelectedEB} & \\m{SelectedEC} & \\m{SelectedED} \\\\",
       "metrics": [
@@ -1143,7 +1598,7 @@
       "text_metrics": []
     },
     {
-      "document": "b_selected.tex",
+      "document": "tables/b_selected.tex",
       "section": "table",
       "context": "Static CCD & \\m{SelectedFRepeat} & \\m{SelectedFA} & \\m{SelectedFB} & \\m{SelectedFC} & \\m{SelectedFD} \\\\",
       "metrics": [
@@ -1156,7 +1611,7 @@
       "text_metrics": []
     },
     {
-      "document": "b_selected.tex",
+      "document": "tables/b_selected.tex",
       "section": "table",
       "context": "MO-TPE & \\m{SelectedGRepeat} & \\m{SelectedGA} & \\m{SelectedGB} & \\m{SelectedGC} & \\m{SelectedGD} \\\\",
       "metrics": [
@@ -1169,7 +1624,7 @@
       "text_metrics": []
     },
     {
-      "document": "b_selected.tex",
+      "document": "tables/b_selected.tex",
       "section": "table",
       "context": "MO-TPE & \\m{SelectedHRepeat} & \\m{SelectedHA} & \\m{SelectedHB} & \\m{SelectedHC} & \\m{SelectedHD} \\\\",
       "metrics": [
@@ -1182,7 +1637,7 @@
       "text_metrics": []
     },
     {
-      "document": "b_selected.tex",
+      "document": "tables/b_selected.tex",
       "section": "table",
       "context": "MO-TPE & \\m{SelectedIRepeat} & \\m{SelectedIA} & \\m{SelectedIB} & \\m{SelectedIC} & \\m{SelectedID} \\\\",
       "metrics": [
@@ -1195,7 +1650,7 @@
       "text_metrics": []
     },
     {
-      "document": "b_operational.tex",
+      "document": "tables/b_operational.tex",
       "section": "table",
       "context": "Static CCD & \\m{PostOperationalAPooled} & \\m{PostOperationalAMatched} & $\\m{PostOperationalASeconds} \\pm \\m{PostOperationalASecondsSd}$ \\\\",
       "metrics": [
@@ -1207,7 +1662,7 @@
       "text_metrics": []
     },
     {
-      "document": "b_operational.tex",
+      "document": "tables/b_operational.tex",
       "section": "table",
       "context": "Sequential CCD & \\m{PostOperationalBPooled} & \\m{PostOperationalBMatched} & $\\m{PostOperationalBSeconds} \\pm \\m{PostOperationalBSecondsSd}$ \\\\",
       "metrics": [
@@ -1219,7 +1674,7 @@
       "text_metrics": []
     },
     {
-      "document": "b_operational.tex",
+      "document": "tables/b_operational.tex",
       "section": "table",
       "context": "MO-TPE & \\m{PostOperationalCPooled} & \\m{PostOperationalCMatched} & $\\m{PostOperationalCSeconds} \\pm \\m{PostOperationalCSecondsSd}$ \\\\",
       "metrics": [
@@ -1227,6 +1682,527 @@
         "PostOperationalCMatched",
         "PostOperationalCSeconds",
         "PostOperationalCSecondsSd"
+      ],
+      "text_metrics": []
+    },
+    {
+      "document": "tables/c_oracles.tex",
+      "section": "table",
+      "context": "Outcome (budget \\m{CCkptMax}) & Dev (legacy GP) & Dev (stabilized GP) & Held-out confirm. \\\\",
+      "metrics": [
+        "CCkptMax"
+      ],
+      "text_metrics": []
+    },
+    {
+      "document": "tables/c_oracles.tex",
+      "section": "table",
+      "context": "Random-pool CCD regret & \\m{COraDevLegRandPoolRegret} & \\m{COraDevStabRandPoolRegret} & \\m{COraConfirmRandPoolRegret} \\\\",
+      "metrics": [
+        "COraDevLegRandPoolRegret",
+        "COraDevStabRandPoolRegret",
+        "COraConfirmRandPoolRegret"
+      ],
+      "text_metrics": []
+    },
+    {
+      "document": "tables/c_oracles.tex",
+      "section": "table",
+      "context": "Planned CCD regret & \\m{COraDevLegPlanCcdRegret} & \\m{COraDevStabPlanCcdRegret} & \\m{COraConfirmPlanCcdRegret} \\\\",
+      "metrics": [
+        "COraDevLegPlanCcdRegret",
+        "COraDevStabPlanCcdRegret",
+        "COraConfirmPlanCcdRegret"
+      ],
+      "text_metrics": []
+    },
+    {
+      "document": "tables/c_oracles.tex",
+      "section": "table",
+      "context": "Sequential CCD--GP regret & \\m{COraDevLegSeqCcdRegret} & \\m{COraDevStabSeqCcdRegret} & \\m{COraConfirmSeqCcdRegret} \\\\",
+      "metrics": [
+        "COraDevLegSeqCcdRegret",
+        "COraDevStabSeqCcdRegret",
+        "COraConfirmSeqCcdRegret"
+      ],
+      "text_metrics": []
+    },
+    {
+      "document": "tables/c_oracles.tex",
+      "section": "table",
+      "context": "Planned LHS regret & \\m{COraDevLegPlanLhsRegret} & \\m{COraDevStabPlanLhsRegret} & \\m{COraConfirmPlanLhsRegret} \\\\",
+      "metrics": [
+        "COraDevLegPlanLhsRegret",
+        "COraDevStabPlanLhsRegret",
+        "COraConfirmPlanLhsRegret"
+      ],
+      "text_metrics": []
+    },
+    {
+      "document": "tables/c_oracles.tex",
+      "section": "table",
+      "context": "Sequential LHS--GP regret & \\m{COraDevLegSeqLhsRegret} & \\m{COraDevStabSeqLhsRegret} & \\m{COraConfirmSeqLhsRegret} \\\\",
+      "metrics": [
+        "COraDevLegSeqLhsRegret",
+        "COraDevStabSeqLhsRegret",
+        "COraConfirmSeqLhsRegret"
+      ],
+      "text_metrics": []
+    },
+    {
+      "document": "tables/c_oracles.tex",
+      "section": "table",
+      "context": "GP global RMSE (Seq. CCD) & \\m{COraDevLegGpGlobal} & \\m{COraDevStabGpGlobal} & \\m{COraConfirmGpGlobal} \\\\",
+      "metrics": [
+        "COraDevLegGpGlobal",
+        "COraDevStabGpGlobal",
+        "COraConfirmGpGlobal"
+      ],
+      "text_metrics": []
+    },
+    {
+      "document": "tables/c_oracles.tex",
+      "section": "table",
+      "context": "Quadratic global RMSE (Seq. CCD) & \\m{COraDevLegQuadGlobal} & \\m{COraDevStabQuadGlobal} & \\m{COraConfirmQuadGlobal} \\\\",
+      "metrics": [
+        "COraDevLegQuadGlobal",
+        "COraDevStabQuadGlobal",
+        "COraConfirmQuadGlobal"
+      ],
+      "text_metrics": []
+    },
+    {
+      "document": "tables/c_oracles.tex",
+      "section": "table",
+      "context": "GP local RMSE (Seq. CCD) & \\m{COraDevLegGpLocal} & \\m{COraDevStabGpLocal} & \\m{COraConfirmGpLocal} \\\\",
+      "metrics": [
+        "COraDevLegGpLocal",
+        "COraDevStabGpLocal",
+        "COraConfirmGpLocal"
+      ],
+      "text_metrics": []
+    },
+    {
+      "document": "tables/c_oracles.tex",
+      "section": "table",
+      "context": "GP oracle SHAP RMSE & \\m{COraDevLegGpShap} & \\m{COraDevStabGpShap} & \\m{COraConfirmGpShap} \\\\",
+      "metrics": [
+        "COraDevLegGpShap",
+        "COraDevStabGpShap",
+        "COraConfirmGpShap"
+      ],
+      "text_metrics": []
+    },
+    {
+      "document": "tables/c_oracles.tex",
+      "section": "table",
+      "context": "GP oracle Sobol RMSE & \\m{COraDevLegGpSobol} & \\m{COraDevStabGpSobol} & \\m{COraConfirmGpSobol} \\\\",
+      "metrics": [
+        "COraDevLegGpSobol",
+        "COraDevStabGpSobol",
+        "COraConfirmGpSobol"
+      ],
+      "text_metrics": []
+    },
+    {
+      "document": "tables/c_oracles.tex",
+      "section": "table",
+      "context": "GP length-scale collapse (\\%) & \\m{COraDevLegCollapsePct} & \\m{COraDevStabCollapsePct} & \\m{COraConfirmCollapsePct} \\\\",
+      "metrics": [
+        "COraDevLegCollapsePct",
+        "COraDevStabCollapsePct",
+        "COraConfirmCollapsePct"
+      ],
+      "text_metrics": []
+    },
+    {
+      "document": "tables/c_datasets.tex",
+      "section": "table",
+      "context": "Abalone & Regression (RMSE) & \\m{CDsAbaloneSearchRows} & \\m{CDsAbaloneAssessRows} & \\m{CDsAbaloneFinalRows} & \\m{CDsAbaloneTreesMin} & \\m{CDsAbaloneMargin} \\\\",
+      "metrics": [
+        "CDsAbaloneSearchRows",
+        "CDsAbaloneAssessRows",
+        "CDsAbaloneFinalRows",
+        "CDsAbaloneTreesMin",
+        "CDsAbaloneMargin"
+      ],
+      "text_metrics": []
+    },
+    {
+      "document": "tables/c_datasets.tex",
+      "section": "table",
+      "context": "Bike Sharing & Temporal reg. (RMSE) & \\m{CDsBikeSharingSearchRows} & \\m{CDsBikeSharingAssessRows} & \\m{CDsBikeSharingFinalRows} & \\m{CDsBikeSharingTreesMin}--\\m{CDsBikeSharingTreesMax} & \\m{CDsBikeSharingMargin} \\\\",
+      "metrics": [
+        "CDsBikeSharingSearchRows",
+        "CDsBikeSharingAssessRows",
+        "CDsBikeSharingFinalRows",
+        "CDsBikeSharingTreesMin",
+        "CDsBikeSharingTreesMax",
+        "CDsBikeSharingMargin"
+      ],
+      "text_metrics": []
+    },
+    {
+      "document": "tables/c_datasets.tex",
+      "section": "table",
+      "context": "MAGIC Gamma & Classif. (F1 loss) & \\m{CDsMagicSearchRows} & \\m{CDsMagicAssessRows} & \\m{CDsMagicFinalRows} & \\m{CDsMagicTreesMin}--\\m{CDsMagicTreesMax} & \\m{CDsMagicMargin} \\\\",
+      "metrics": [
+        "CDsMagicSearchRows",
+        "CDsMagicAssessRows",
+        "CDsMagicFinalRows",
+        "CDsMagicTreesMin",
+        "CDsMagicTreesMax",
+        "CDsMagicMargin"
+      ],
+      "text_metrics": []
+    },
+    {
+      "document": "tables/c_datasets.tex",
+      "section": "table",
+      "context": "QSAR Biodeg. & Classif. (F1 loss) & \\m{CDsQsarSearchRows} & \\m{CDsQsarAssessRows} & \\m{CDsQsarFinalRows} & \\m{CDsQsarTreesMin} & \\m{CDsQsarMargin} \\\\",
+      "metrics": [
+        "CDsQsarSearchRows",
+        "CDsQsarAssessRows",
+        "CDsQsarFinalRows",
+        "CDsQsarTreesMin",
+        "CDsQsarMargin"
+      ],
+      "text_metrics": []
+    },
+    {
+      "document": "tables/c_primary.tex",
+      "section": "table",
+      "context": "Dataset & Mean diff. & Search SE & Final SE & \\m{CIntervalLevel}\\% combined CI & $p_{\\mathrm{Holm}}$ & $p_{\\mathrm{TOST}}$ & Verdict \\\\",
+      "metrics": [
+        "CIntervalLevel"
+      ],
+      "text_metrics": []
+    },
+    {
+      "document": "tables/c_primary.tex",
+      "section": "table",
+      "context": "Abalone & $\\m{CPrimAbaloneDiff}$ & \\m{CPrimAbaloneSeSearch} & \\m{CPrimAbaloneSeFinal} & $[\\m{CPrimAbaloneCiLo},\\,\\m{CPrimAbaloneCiHi}]$ & \\m{CPrimAbalonePHolm} & \\m{CPrimAbalonePTost} & Significant (mag. uncertain) \\\\",
+      "metrics": [
+        "CPrimAbaloneDiff",
+        "CPrimAbaloneSeSearch",
+        "CPrimAbaloneSeFinal",
+        "CPrimAbaloneCiLo",
+        "CPrimAbaloneCiHi",
+        "CPrimAbalonePHolm",
+        "CPrimAbalonePTost"
+      ],
+      "text_metrics": []
+    },
+    {
+      "document": "tables/c_primary.tex",
+      "section": "table",
+      "context": "Bike Sharing & $\\m{CPrimBikeSharingDiff}$ & \\m{CPrimBikeSharingSeSearch} & \\m{CPrimBikeSharingSeFinal} & $[\\m{CPrimBikeSharingCiLo},\\,\\m{CPrimBikeSharingCiHi}]$ & \\m{CPrimBikeSharingPHolm} & \\m{CPrimBikeSharingPTost} & Inconclusive (precision) \\\\",
+      "metrics": [
+        "CPrimBikeSharingDiff",
+        "CPrimBikeSharingSeSearch",
+        "CPrimBikeSharingSeFinal",
+        "CPrimBikeSharingCiLo",
+        "CPrimBikeSharingCiHi",
+        "CPrimBikeSharingPHolm",
+        "CPrimBikeSharingPTost"
+      ],
+      "text_metrics": []
+    },
+    {
+      "document": "tables/c_primary.tex",
+      "section": "table",
+      "context": "MAGIC Gamma & $\\m{CPrimMagicDiff}$ & \\m{CPrimMagicSeSearch} & \\m{CPrimMagicSeFinal} & $[\\m{CPrimMagicCiLo},\\,\\m{CPrimMagicCiHi}]$ & \\m{CPrimMagicPHolm} & \\m{CPrimMagicPTost} & Practically equivalent \\\\",
+      "metrics": [
+        "CPrimMagicDiff",
+        "CPrimMagicSeSearch",
+        "CPrimMagicSeFinal",
+        "CPrimMagicCiLo",
+        "CPrimMagicCiHi",
+        "CPrimMagicPHolm",
+        "CPrimMagicPTost"
+      ],
+      "text_metrics": []
+    },
+    {
+      "document": "tables/c_primary.tex",
+      "section": "table",
+      "context": "QSAR Biodeg. & $\\m{CPrimQsarDiff}$ & \\m{CPrimQsarSeSearch} & \\m{CPrimQsarSeFinal} & $[\\m{CPrimQsarCiLo},\\,\\m{CPrimQsarCiHi}]$ & \\m{CPrimQsarPHolm} & \\m{CPrimQsarPTost} & Inconclusive (precision) \\\\",
+      "metrics": [
+        "CPrimQsarDiff",
+        "CPrimQsarSeSearch",
+        "CPrimQsarSeFinal",
+        "CPrimQsarCiLo",
+        "CPrimQsarCiHi",
+        "CPrimQsarPHolm",
+        "CPrimQsarPTost"
+      ],
+      "text_metrics": []
+    },
+    {
+      "document": "tables/c_methods.tex",
+      "section": "table",
+      "context": "Sequential CCD--GP & \\m{CMethAbaloneSeqCcd} & \\m{CMethBikeSharingSeqCcd} & \\m{CMethMagicSeqCcd} & \\m{CMethQsarSeqCcd} \\\\",
+      "metrics": [
+        "CMethAbaloneSeqCcd",
+        "CMethBikeSharingSeqCcd",
+        "CMethMagicSeqCcd",
+        "CMethQsarSeqCcd"
+      ],
+      "text_metrics": []
+    },
+    {
+      "document": "tables/c_methods.tex",
+      "section": "table",
+      "context": "Planned CCD & \\m{CMethAbalonePlanCcd} & \\m{CMethBikeSharingPlanCcd} & \\m{CMethMagicPlanCcd} & \\m{CMethQsarPlanCcd} \\\\",
+      "metrics": [
+        "CMethAbalonePlanCcd",
+        "CMethBikeSharingPlanCcd",
+        "CMethMagicPlanCcd",
+        "CMethQsarPlanCcd"
+      ],
+      "text_metrics": []
+    },
+    {
+      "document": "tables/c_methods.tex",
+      "section": "table",
+      "context": "Sequential LHS--GP & \\m{CMethAbaloneSeqLhs} & \\m{CMethBikeSharingSeqLhs} & \\m{CMethMagicSeqLhs} & \\m{CMethQsarSeqLhs} \\\\",
+      "metrics": [
+        "CMethAbaloneSeqLhs",
+        "CMethBikeSharingSeqLhs",
+        "CMethMagicSeqLhs",
+        "CMethQsarSeqLhs"
+      ],
+      "text_metrics": []
+    },
+    {
+      "document": "tables/c_methods.tex",
+      "section": "table",
+      "context": "Planned LHS & \\m{CMethAbalonePlanLhs} & \\m{CMethBikeSharingPlanLhs} & \\m{CMethMagicPlanLhs} & \\m{CMethQsarPlanLhs} \\\\",
+      "metrics": [
+        "CMethAbalonePlanLhs",
+        "CMethBikeSharingPlanLhs",
+        "CMethMagicPlanLhs",
+        "CMethQsarPlanLhs"
+      ],
+      "text_metrics": []
+    },
+    {
+      "document": "tables/c_methods.tex",
+      "section": "table",
+      "context": "Random-pool CCD & \\m{CMethAbaloneRandPool} & \\m{CMethBikeSharingRandPool} & \\m{CMethMagicRandPool} & \\m{CMethQsarRandPool} \\\\",
+      "metrics": [
+        "CMethAbaloneRandPool",
+        "CMethBikeSharingRandPool",
+        "CMethMagicRandPool",
+        "CMethQsarRandPool"
+      ],
+      "text_metrics": []
+    },
+    {
+      "document": "tables/c_methods.tex",
+      "section": "table",
+      "context": "Native LHS & \\m{CMethAbaloneNatLhs} & \\m{CMethBikeSharingNatLhs} & \\m{CMethMagicNatLhs} & \\m{CMethQsarNatLhs} \\\\",
+      "metrics": [
+        "CMethAbaloneNatLhs",
+        "CMethBikeSharingNatLhs",
+        "CMethMagicNatLhs",
+        "CMethQsarNatLhs"
+      ],
+      "text_metrics": []
+    },
+    {
+      "document": "tables/c_methods.tex",
+      "section": "table",
+      "context": "Random search & \\m{CMethAbaloneRandSearch} & \\m{CMethBikeSharingRandSearch} & \\m{CMethMagicRandSearch} & \\m{CMethQsarRandSearch} \\\\",
+      "metrics": [
+        "CMethAbaloneRandSearch",
+        "CMethBikeSharingRandSearch",
+        "CMethMagicRandSearch",
+        "CMethQsarRandSearch"
+      ],
+      "text_metrics": []
+    },
+    {
+      "document": "tables/c_methods.tex",
+      "section": "table",
+      "context": "Single-obj. TPE & \\m{CMethAbaloneTpe} & \\m{CMethBikeSharingTpe} & \\m{CMethMagicTpe} & \\m{CMethQsarTpe} \\\\",
+      "metrics": [
+        "CMethAbaloneTpe",
+        "CMethBikeSharingTpe",
+        "CMethMagicTpe",
+        "CMethQsarTpe"
+      ],
+      "text_metrics": []
+    },
+    {
+      "document": "tables/c_methods.tex",
+      "section": "table",
+      "context": "Sequential CCD--GP (timed) & \\m{CMethAbaloneSeqCcdTimed} & \\m{CMethBikeSharingSeqCcdTimed} & \\m{CMethMagicSeqCcdTimed} & \\m{CMethQsarSeqCcdTimed} \\\\",
+      "metrics": [
+        "CMethAbaloneSeqCcdTimed",
+        "CMethBikeSharingSeqCcdTimed",
+        "CMethMagicSeqCcdTimed",
+        "CMethQsarSeqCcdTimed"
+      ],
+      "text_metrics": []
+    },
+    {
+      "document": "tables/c_methods.tex",
+      "section": "table",
+      "context": "Planned CCD (timed) & \\m{CMethAbalonePlanCcdTimed} & \\m{CMethBikeSharingPlanCcdTimed} & \\m{CMethMagicPlanCcdTimed} & \\m{CMethQsarPlanCcdTimed} \\\\",
+      "metrics": [
+        "CMethAbalonePlanCcdTimed",
+        "CMethBikeSharingPlanCcdTimed",
+        "CMethMagicPlanCcdTimed",
+        "CMethQsarPlanCcdTimed"
+      ],
+      "text_metrics": []
+    },
+    {
+      "document": "tables/c_methods.tex",
+      "section": "table",
+      "context": "Default XGBoost & \\m{CMethAbaloneBaseDef} & \\m{CMethBikeSharingBaseDef} & \\m{CMethMagicBaseDef} & \\m{CMethQsarBaseDef} \\\\",
+      "metrics": [
+        "CMethAbaloneBaseDef",
+        "CMethBikeSharingBaseDef",
+        "CMethMagicBaseDef",
+        "CMethQsarBaseDef"
+      ],
+      "text_metrics": []
+    },
+    {
+      "document": "tables/c_methods.tex",
+      "section": "table",
+      "context": "Calibrated XGBoost & \\m{CMethAbaloneBaseCal} & \\m{CMethBikeSharingBaseCal} & \\m{CMethMagicBaseCal} & \\m{CMethQsarBaseCal} \\\\",
+      "metrics": [
+        "CMethAbaloneBaseCal",
+        "CMethBikeSharingBaseCal",
+        "CMethMagicBaseCal",
+        "CMethQsarBaseCal"
+      ],
+      "text_metrics": []
+    },
+    {
+      "document": "tables/c_methods.tex",
+      "section": "table",
+      "context": "Linear / logistic baseline & \\m{CMethAbaloneBaseLin} & \\m{CMethBikeSharingBaseLin} & \\m{CMethMagicBaseLin} & \\m{CMethQsarBaseLin} \\\\",
+      "metrics": [
+        "CMethAbaloneBaseLin",
+        "CMethBikeSharingBaseLin",
+        "CMethMagicBaseLin",
+        "CMethQsarBaseLin"
+      ],
+      "text_metrics": []
+    },
+    {
+      "document": "tables/c_responses.tex",
+      "section": "table",
+      "context": "Abalone & Planned CCD & \\m{CRespAbalonePlanQuadG} & \\m{CRespAbalonePlanGpG} & \\m{CRespAbalonePlanGpL} & \\m{CRespAbalonePlanCovLat}\\% / \\m{CRespAbalonePlanCovRep}\\% & \\m{CLatAbalonePlan} \\\\",
+      "metrics": [
+        "CRespAbalonePlanQuadG",
+        "CRespAbalonePlanGpG",
+        "CRespAbalonePlanGpL",
+        "CRespAbalonePlanCovLat",
+        "CRespAbalonePlanCovRep",
+        "CLatAbalonePlan"
+      ],
+      "text_metrics": []
+    },
+    {
+      "document": "tables/c_responses.tex",
+      "section": "table",
+      "context": "& Seq. CCD--GP & \\m{CRespAbaloneSeqQuadG} & \\m{CRespAbaloneSeqGpG} & \\m{CRespAbaloneSeqGpL} & \\m{CRespAbaloneSeqCovLat}\\% / \\m{CRespAbaloneSeqCovRep}\\% & \\m{CLatAbaloneSeq} \\\\",
+      "metrics": [
+        "CRespAbaloneSeqQuadG",
+        "CRespAbaloneSeqGpG",
+        "CRespAbaloneSeqGpL",
+        "CRespAbaloneSeqCovLat",
+        "CRespAbaloneSeqCovRep",
+        "CLatAbaloneSeq"
+      ],
+      "text_metrics": []
+    },
+    {
+      "document": "tables/c_responses.tex",
+      "section": "table",
+      "context": "Bike Sharing & Planned CCD & \\m{CRespBikeSharingPlanQuadG} & \\m{CRespBikeSharingPlanGpG} & \\m{CRespBikeSharingPlanGpL} & \\m{CRespBikeSharingPlanCovLat}\\% / \\m{CRespBikeSharingPlanCovRep}\\% & \\m{CLatBikeSharingPlan} \\\\",
+      "metrics": [
+        "CRespBikeSharingPlanQuadG",
+        "CRespBikeSharingPlanGpG",
+        "CRespBikeSharingPlanGpL",
+        "CRespBikeSharingPlanCovLat",
+        "CRespBikeSharingPlanCovRep",
+        "CLatBikeSharingPlan"
+      ],
+      "text_metrics": []
+    },
+    {
+      "document": "tables/c_responses.tex",
+      "section": "table",
+      "context": "& Seq. CCD--GP & \\m{CRespBikeSharingSeqQuadG} & \\m{CRespBikeSharingSeqGpG} & \\m{CRespBikeSharingSeqGpL} & \\m{CRespBikeSharingSeqCovLat}\\% / \\m{CRespBikeSharingSeqCovRep}\\% & \\m{CLatBikeSharingSeq} \\\\",
+      "metrics": [
+        "CRespBikeSharingSeqQuadG",
+        "CRespBikeSharingSeqGpG",
+        "CRespBikeSharingSeqGpL",
+        "CRespBikeSharingSeqCovLat",
+        "CRespBikeSharingSeqCovRep",
+        "CLatBikeSharingSeq"
+      ],
+      "text_metrics": []
+    },
+    {
+      "document": "tables/c_responses.tex",
+      "section": "table",
+      "context": "MAGIC Gamma & Planned CCD & \\m{CRespMagicPlanQuadG} & \\m{CRespMagicPlanGpG} & \\m{CRespMagicPlanGpL} & \\m{CRespMagicPlanCovLat}\\% / \\m{CRespMagicPlanCovRep}\\% & \\m{CLatMagicPlan} \\\\",
+      "metrics": [
+        "CRespMagicPlanQuadG",
+        "CRespMagicPlanGpG",
+        "CRespMagicPlanGpL",
+        "CRespMagicPlanCovLat",
+        "CRespMagicPlanCovRep",
+        "CLatMagicPlan"
+      ],
+      "text_metrics": []
+    },
+    {
+      "document": "tables/c_responses.tex",
+      "section": "table",
+      "context": "& Seq. CCD--GP & \\m{CRespMagicSeqQuadG} & \\m{CRespMagicSeqGpG} & \\m{CRespMagicSeqGpL} & \\m{CRespMagicSeqCovLat}\\% / \\m{CRespMagicSeqCovRep}\\% & \\m{CLatMagicSeq} \\\\",
+      "metrics": [
+        "CRespMagicSeqQuadG",
+        "CRespMagicSeqGpG",
+        "CRespMagicSeqGpL",
+        "CRespMagicSeqCovLat",
+        "CRespMagicSeqCovRep",
+        "CLatMagicSeq"
+      ],
+      "text_metrics": []
+    },
+    {
+      "document": "tables/c_responses.tex",
+      "section": "table",
+      "context": "QSAR Biodeg. & Planned CCD & \\m{CRespQsarPlanQuadG} & \\m{CRespQsarPlanGpG} & \\m{CRespQsarPlanGpL} & \\m{CRespQsarPlanCovLat}\\% / \\m{CRespQsarPlanCovRep}\\% & \\m{CLatQsarPlan} \\\\",
+      "metrics": [
+        "CRespQsarPlanQuadG",
+        "CRespQsarPlanGpG",
+        "CRespQsarPlanGpL",
+        "CRespQsarPlanCovLat",
+        "CRespQsarPlanCovRep",
+        "CLatQsarPlan"
+      ],
+      "text_metrics": []
+    },
+    {
+      "document": "tables/c_responses.tex",
+      "section": "table",
+      "context": "& Seq. CCD--GP & \\m{CRespQsarSeqQuadG} & \\m{CRespQsarSeqGpG} & \\m{CRespQsarSeqGpL} & \\m{CRespQsarSeqCovLat}\\% / \\m{CRespQsarSeqCovRep}\\% & \\m{CLatQsarSeq} \\\\",
+      "metrics": [
+        "CRespQsarSeqQuadG",
+        "CRespQsarSeqGpG",
+        "CRespQsarSeqGpL",
+        "CRespQsarSeqCovLat",
+        "CRespQsarSeqCovRep",
+        "CLatQsarSeq"
       ],
       "text_metrics": []
     }
@@ -1249,27 +2225,36 @@
     "phase_b_words.pdf",
     "phase_b_pareto.pdf",
     "phase_b_progress.pdf",
-    "phase_b_sensitivity.pdf"
+    "phase_b_sensitivity.pdf",
+    "phase_c_oracles.pdf",
+    "phase_c_forest.pdf",
+    "phase_c_checkpoints.pdf",
+    "phase_c_responses.pdf"
   ],
   "documents": [
     "report.tex",
-    "factors.tex",
-    "a_confirmation.tex",
-    "a_coordinates.tex",
-    "a_benchmark.tex",
-    "b_calibration.tex",
-    "b_design.tex",
-    "b_agreement.tex",
-    "b_anova.tex",
-    "b_same_model.tex",
-    "b_interaction_checks.tex",
-    "b_validation.tex",
-    "b_benchmark.tex",
-    "b_bootstrap.tex",
-    "b_selected.tex",
-    "b_operational.tex"
+    "tables/factors.tex",
+    "tables/a_confirmation.tex",
+    "tables/a_coordinates.tex",
+    "tables/a_benchmark.tex",
+    "tables/b_calibration.tex",
+    "tables/b_design.tex",
+    "tables/b_agreement.tex",
+    "tables/b_anova.tex",
+    "tables/b_same_model.tex",
+    "tables/b_interaction_checks.tex",
+    "tables/b_validation.tex",
+    "tables/b_benchmark.tex",
+    "tables/b_bootstrap.tex",
+    "tables/b_selected.tex",
+    "tables/b_operational.tex",
+    "tables/c_oracles.tex",
+    "tables/c_datasets.tex",
+    "tables/c_primary.tex",
+    "tables/c_methods.tex",
+    "tables/c_responses.tex"
   ],
-  "bibliography_sha256": "6760eab617018dd4790f29e1ba934fc6c616b8df7aaf4fdbaecc3b2670c5495f",
+  "bibliography_sha256": "455f670a5d54b70598609a989b3e4d45e46eb1370309f0b4ea34da853775217f",
   "exclusions": {
     "references.tex": "Bibliographic metadata; no project observations.",
     "numbers.tex": "Generated definitions checked against the source-backed metric registry.",

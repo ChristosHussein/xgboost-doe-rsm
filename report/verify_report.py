@@ -47,7 +47,7 @@ def claim_contexts(directory, registry):
     manuscript = (directory/'report.tex').read_text(encoding='utf-8')
     inputs = re.findall(r'\\input\{([^}]+)\}', manuscript)
     documents = ['report.tex'] + [p for p in inputs if p not in ['numbers.tex', 'references.tex']]
-    require(set(p.name for p in directory.glob('*.tex')) == set(documents+['numbers.tex', 'references.tex']),
+    require({p.relative_to(directory).as_posix() for p in directory.rglob('*.tex')} == set(documents+['numbers.tex', 'references.tex']),
             'Unregistered or missing publication source')
     require(not list(directory.glob('*.md')), 'Unregistered publication document')
     require({p.name for p in directory.glob('*.pdf')} == {'report.pdf'}, 'Unregistered or missing publication PDF')
@@ -128,7 +128,7 @@ def self_test(registry):
         target = Path(temporary)/'report'
         shutil.copytree(OUT, target, ignore=shutil.ignore_patterns('__pycache__'))
         verify_contexts(target, registry)
-        table = target/'b_validation.tex'
+        table = target/'tables/b_validation.tex'
         original = table.read_text()
         table.write_text(original.replace('PostConfirmA0RSMError', 'PostConfirmC0RSMError'))
         rejects('valid metric under wrong method', lambda: verify_contexts(target, registry))
@@ -137,6 +137,13 @@ def self_test(registry):
         table.write_text(original.replace('\\m{PostConfirmA0RSMError}', '0.54321'))
         rejects('unbound observation', lambda: verify_contexts(target, registry))
         table.write_text(original)
+        ctable = target/'tables/c_primary.tex'
+        corig = ctable.read_text()
+        ctable.write_text(corig.replace('CPrimAbaloneDiff', 'CPrimMagicDiff'))
+        rejects('valid Phase C metric swapped across datasets', lambda: verify_contexts(target, registry))
+        ctable.write_text(corig.replace('Inconclusive (precision)', 'Practically equivalent', 1))
+        rejects('Phase C statistical verdict altered', lambda: verify_contexts(target, registry))
+        ctable.write_text(corig)
         added = target/'additional_results.md'
         added.write_text('Additional experimental result: 0.54321')
         rejects('unregistered scientific artifact', lambda: verify_contexts(target, registry))
@@ -152,6 +159,9 @@ def self_test(registry):
     changed = copy.deepcopy(registry)
     changed['metrics']['ConfirmAvallossError']['value'] = registry['metrics']['ConfirmCvallossError']['value']
     rejects('incorrect registry value despite valid source hashes', lambda: audit(ROOT, changed))
+    changed_c = copy.deepcopy(registry)
+    changed_c['metrics']['CPrimAbaloneDiff']['value'] = registry['metrics']['CPrimMagicDiff']['value']
+    rejects('incorrect Phase C registry value despite valid source hashes', lambda: audit(ROOT, changed_c))
     return results
 
 
@@ -190,28 +200,33 @@ def main():
         unbound_empirical_literals=0, evidence_hashes_checked=len(registry['source_sha256']),
         metrics_by_occurrence=dict(counts), reconstruction=reconstruction, word_model_replay=word_replay,
         posthoc_verification=dict(status='POST_HOC',source_metrics_checked=posthoc_count,uncertainty='Paired document bootstrap conditions on frozen models; search replication remains unchanged.'),
-        limitations=['Historical evaluation-set exposure limits external generalization.',
-                     'Shared folds and few search repeats limit method-level inference.',
-                     'Single-input CPU timings do not estimate deployment latency.',
-                     'The calibration-derived threshold is not an application requirement.'])
+        limitations=['Historical Phase A and Phase B evaluation-set exposure limits external generalization.',
+                     'Phase B shared folds and few search repeats limit method-level inference.',
+                     'Single-input CPU timings do not estimate full end-to-end serving latency.',
+                     'Phase B calibration-derived threshold is not an application requirement.',
+                     'Phase C development partitions overlap within each dataset; crossed inference conditions on those partitions rather than independent dataset draws.',
+                     'Phase C final-sample bootstrap uncertainty is model-conditional (holds refitted models fixed), and qsar_biodegradation (n=212) remains underpowered for a 0.005 macro-F1 margin.',
+                     'Cumulative active-time accounting records 13 interrupted sessions with unmeasured pre-stop tails.'])
     if args.self_test:
         print('Negative tests rejected:', ', '.join(self_test(registry)))
     if args.write:
         (OUT/'verification.json').write_text(json.dumps(result, indent=2)+'\n', encoding='utf-8', newline='\n')
     if args.seal:
         require(args.write, '--seal requires --write')
-        manifest = dict(paper='report.pdf', revision_tag='paper-2026-10-r4', files=publication_files(),
+        manifest = dict(paper='report.pdf', revision_tag='paper-2026-12-r5', files=publication_files(),
                         evidence_archive_sha256=digest(ROOT/'evidence/phase_b.zip'),
+                        extension_evidence_archive_sha256=digest(ROOT/'evidence/research_extension.zip'),
                         reference_source_archive_sha256=digest(ROOT/'evidence/phase_a_sources.zip'),
-                        reference_environment_sha256=digest(ROOT/'requirements-reproduction.txt'))
+                        reference_environment_sha256=digest(ROOT/'requirements.txt'))
         (OUT/'publication.json').write_text(json.dumps(manifest, indent=2)+'\n', encoding='utf-8', newline='\n')
     if args.check:
         require(result == read(OUT/'verification.json'), 'Saved verification summary is stale')
         published = read(OUT/'publication.json')
         require(published['files'] == publication_files(), 'Publication files differ from the compiled, checked release')
         require(published['evidence_archive_sha256'] == digest(ROOT/'evidence/phase_b.zip'), 'Published archive differs')
+        require(published['extension_evidence_archive_sha256'] == digest(ROOT/'evidence/research_extension.zip'), 'Published research extension archive differs')
         require(published['reference_source_archive_sha256'] == digest(ROOT/'evidence/phase_a_sources.zip'), 'Historical source snapshot differs')
-        require(published['reference_environment_sha256'] == digest(ROOT/'requirements-reproduction.txt'), 'Reference environment differs')
+        require(published['reference_environment_sha256'] == digest(ROOT/'requirements.txt'), 'Reference environment differs')
     print(f"{result['verdict']}: {sum(counts.values())} bound occurrences; "
           f"{len(reconstruction['reconstructed_metrics'])} metrics independently reconstructed; "
           f"{len(reconstruction['source_traced_metrics'])} additional metrics source-traced.")

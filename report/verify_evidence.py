@@ -296,11 +296,294 @@ def audit(root: Path, registry):
                       ('BConfirm', 'confirmation_points'), ('BThreads', 'training_threads'),
                       ('BVocab', 'max_features'), ('BReferenceLoss', 'hv_ref_loss')]:
         compare(name, config[key])
+
+    ext_summary = _audit_extension(root, metrics, compare, read)
     return dict(reconstructed_metrics=sorted(reconstructed), development_and_confirmation_fits=len(rows),
                 final_models=len(final), word_documents=len(words),
+                extension_checks=ext_summary,
                 historical_source_checks=dict(runtime_files=len(provenance['runtime_source_sha256']),
                     baseline_inputs=len(provenance['baseline_input_sha256']), documentation_only_differences=documentation_only),
                 source_traced_metrics=sorted(set(metrics)-reconstructed),
                 limitations=['Historical figures retain their original graphics; underlying saved summaries are source-traced.',
                              'GP Shapley arrays are source-traced; their agreement statistics are independently recomputed.',
+                             'Phase C final-sample bootstrap SEs (model-conditional on row-level predictions) are source-traced to final_analysis.json; crossed search variance, combined CIs, and Holm p-values are independently reconstructed from final_results.json.',
                              'Independent reconstruction of saved evidence is not a new training experiment.'])
+
+
+def _holm_independent(raw_p):
+    """Independent step-down Holm-Bonferroni adjustment."""
+    m = len(raw_p)
+    order = np.argsort(raw_p, kind='mergesort')
+    adjusted = np.empty(m, dtype=float)
+    running = 0.0
+    for rank, idx in enumerate(order):
+        val = min(1.0, (m - rank) * float(raw_p[idx]))
+        running = max(running, val)
+        adjusted[idx] = running
+    return adjusted
+
+
+def _audit_extension(root: Path, metrics: dict, compare, read):
+    """Independently reconstruct Phase C oracle and 4-dataset confirmatory quantities."""
+    def sha256(rel):
+        return hashlib.sha256((root / rel).read_bytes()).hexdigest()
+
+    # 1. Experiment B known-oracle suites (1,500 raw trajectories)
+    oracle_specs = [
+        ('DevLeg', 'output/research_extension/oracle_mechanisms_dev/oracle_mechanism_results.json', 'development'),
+        ('DevStab', 'output/research_extension/oracle_mechanisms_dev_stabilized/oracle_mechanism_results.json', 'development'),
+        ('Confirm', 'output/research_extension/oracle_mechanisms_confirm/oracle_mechanism_results.json', 'confirmation'),
+    ]
+    oracle_methods = [
+        ('Random_Pool_CCD', 'RandPool'),
+        ('Planned_CCD', 'PlanCcd'),
+        ('Sequential_CCD_GP', 'SeqCcd'),
+        ('Planned_LHS', 'PlanLhs'),
+        ('Sequential_LHS_GP', 'SeqLhs'),
+    ]
+    total_oracle_recs = 0
+    max_all_discrep = 0.0
+    for stag, rel, expected_group in oracle_specs:
+        d = read(rel)
+        if (d.get('status') != 'ORACLE_MECHANISMS_COMPLETE' or d.get('synthetic_only') is not True
+                or d.get('final_outcomes_accessed') is not False or d.get('instance_group') != expected_group):
+            raise ValueError(f'Oracle suite provenance check failed: {rel}')
+        discrep = max(float(c['max_absolute_discrepancy']) for c in d['oracle_checks'])
+        if discrep > 1e-10:
+            raise ValueError(f'Oracle Shapley verification exceeded 1e-10: {rel}')
+        max_all_discrep = max(max_all_discrep, discrep)
+        recs = d['records']
+        total_oracle_recs += len(recs)
+        cases = sorted({r['case'] for r in recs})
+        regimes = sorted({r['noise_regime'] for r in recs})
+        for mid, mtag in oracle_methods:
+            strata = [
+                np.mean([float(s['true_regret']) for r in recs
+                         if r['case'] == c and r['noise_regime'] == reg and r['method'] == mid
+                         for s in r['checkpoint_selections'] if s['checkpoint'] == 112])
+                for c in cases for reg in regimes
+            ]
+            compare(f'COra{stag}{mtag}Regret', float(np.mean(strata)))
+        for fam, prefix_fields in [
+            ('gp', [('GpGlobal', ('regions', 'global', 'latent_rmse')),
+                    ('GpLocal', ('regions', 'local', 'latent_rmse')),
+                    ('GpShap', ('attribution', 'shap_value_rmse')),
+                    ('GpSobol', ('attribution', 'total_effect_rmse'))]),
+            ('quadratic', [('QuadGlobal', ('regions', 'global', 'latent_rmse'))]),
+        ]:
+            for rtag, path_keys in prefix_fields:
+                strata = []
+                for c in cases:
+                    for reg in regimes:
+                        vals = []
+                        for r in recs:
+                            if r['case'] == c and r['noise_regime'] == reg and r['method'] == 'Sequential_CCD_GP':
+                                for s in r['surrogates']:
+                                    if s['checkpoint'] == 112 and s['surrogate'] == fam and s['status'] == 'OBSERVED':
+                                        cur = s
+                                        for pk in path_keys:
+                                            cur = cur[pk]
+                                        vals.append(float(cur))
+                        strata.append(float(np.mean(vals)))
+                compare(f'COra{stag}{rtag}', float(np.mean(strata)))
+        gp_fits = [s for r in recs for s in r['surrogates']
+                   if s['checkpoint'] == 112 and s['surrogate'] == 'gp' and s['status'] == 'OBSERVED']
+        collapses = sum(1 for s in gp_fits if any('length_scale is close to the specified lower bound' in w for w in s.get('fit_warnings', [])))
+        compare(f'COra{stag}CollapsePct', 100.0 * collapses / len(gp_fits))
+        if stag == 'DevLeg':
+            compare('COracleLegacyCollapseCount', collapses)
+        if stag == 'Confirm':
+            compare('COracleConfirmCollapseCount', collapses)
+            compare('COracleTrajPerSuite', len(recs))
+            compare('COracleCases', len(cases))
+            compare('COracleNoiseRegimes', len(regimes))
+            compare('COracleStrata', len(cases) * len(regimes))
+            compare('COracleConfirmDiscrep', discrep, 1e-18)
+            q_g = metrics['COraConfirmQuadGlobal']['value']
+            gp_g = metrics['COraConfirmGpGlobal']['value']
+            compare('COracleConfirmGpOlsRatio', q_g / gp_g)
+            # Paired wins on confirmation suite
+            by_key = {}
+            for r in recs:
+                s112 = next(s for s in r['checkpoint_selections'] if s['checkpoint'] == 112)
+                by_key[(r['case'], r['noise_regime'], r['repeat'], r['method'])] = float(s112['true_regret'])
+            keys = sorted({(k[0], k[1], k[2]) for k in by_key})
+            d_sp = [by_key[(*k, 'Sequential_CCD_GP')] - by_key[(*k, 'Planned_CCD')] for k in keys]
+            d_sr = [by_key[(*k, 'Sequential_CCD_GP')] - by_key[(*k, 'Random_Pool_CCD')] for k in keys]
+            d_lh = [by_key[(*k, 'Sequential_LHS_GP')] - by_key[(*k, 'Planned_LHS')] for k in keys]
+            compare('COracleConfirmPairTotal', len(keys))
+            compare('COracleConfirmSeqPlanWins', sum(x < -1e-12 for x in d_sp))
+            compare('COracleConfirmSeqPlanTies', sum(abs(x) <= 1e-12 for x in d_sp))
+            compare('COracleConfirmSeqPlanLosses', sum(x > 1e-12 for x in d_sp))
+            compare('COracleConfirmSeqPlanDiff', float(np.mean(d_sp)))
+            compare('COracleConfirmSeqRandWins', sum(x < -1e-12 for x in d_sr))
+            compare('COracleConfirmLhsWins', sum(x < -1e-12 for x in d_lh))
+    compare('COracleTotalTraj', total_oracle_recs)
+    compare('COracleMaxDiscrep', max_all_discrep, 1e-18)
+
+    # 2. Cross-artifact cryptographic checks for main confirmatory campaign
+    camp = 'output/research_extension_main/run/campaign'
+    readiness = read(f'{camp}/readiness.json')
+    if readiness.get('status') != 'READY_FOR_FINAL_RELEASE':
+        raise ValueError('Main campaign readiness gate was not READY_FOR_FINAL_RELEASE')
+    for art_name, expected_h in readiness['verified_artifacts'].items():
+        art_rel = f'{camp}/{art_name}'
+        if (root / art_rel).exists() and sha256(art_rel) != expected_h:
+            raise ValueError(f'Readiness artifact hash mismatch: {art_name}')
+    fa = read(f'{camp}/final_analysis.json')
+    if sha256(f'{camp}/final_results.json') != fa['final_results_sha256']:
+        raise ValueError('final_results.json hash differs from final_analysis.json binding')
+
+    proto = read('output/research_extension_main/worker/frozen_protocol.json')
+    budget = read('output/research_extension_campaign/run/active_time_budget.json')
+    cal = read(f'{camp}/inference_calibration.json')
+    fr = read(f'{camp}/final_results.json')
+    ma = read(f'{camp}/main_assessment_results.json')
+    tf = read(f'{camp}/timed_freeze.json')
+    ra = read(f'{camp}/response_analysis.json')
+    ts = read(f'{camp}/timing_summary.json')
+
+    compare('CFinalRecords', len(fr['records']))
+    compare('CDistinctModels', fr['distinct_models'])
+    compare('CTimedRunsTotal', len(tf['records']))
+    compare('CActiveHours', budget['active_seconds'] / 3600.0)
+    compare('CInterruptedSessions', budget['uncertain_interrupted_sessions'])
+    compare('CCalNullCov', 100.0 * cal['scenarios']['null_zero']['ci95_empirical_coverage'])
+    compare('CCalNullRej', 100.0 * cal['scenarios']['null_zero']['diff_rejection_rate'])
+    compare('CCalNullTost', 100.0 * cal['scenarios']['null_zero']['tost_equivalence_rate'])
+    compare('CCalNonzeroCov', 100.0 * cal['scenarios']['nonzero_two_margins']['ci95_empirical_coverage'])
+    compare('CCalNonzeroRej', 100.0 * cal['scenarios']['nonzero_two_margins']['diff_rejection_rate'])
+
+    ds_specs = [
+        ('abalone', 'Abalone'),
+        ('bike_sharing', 'BikeSharing'),
+        ('magic_gamma_telescope', 'Magic'),
+        ('qsar_biodegradation', 'Qsar'),
+    ]
+    for ds_id, dtag in ds_specs:
+        sm = read(f'data/regression_suite/search/{ds_id}/manifest.json')
+        fm = read(f'data/regression_suite/sealed/{ds_id}/manifest.json')
+        compare(f'CDs{dtag}SearchRows', sm['development_rows'])
+        compare(f'CDs{dtag}AssessRows', sm['final_rows'])
+        compare(f'CDs{dtag}FinalRows', fm['final_rows'])
+        compare(f'CDs{dtag}Margin', proto['practical_margins_by_dataset'][ds_id])
+        trees = sorted({int(r['trees']) for r in fr['records'] if r['dataset'] == ds_id and r['budget_kind'] == 'fixed_fits'})
+        compare(f'CDs{dtag}TreesMin', trees[0])
+        if len(trees) > 1:
+            compare(f'CDs{dtag}TreesMax', trees[-1])
+
+    # 3. Independent reconstruction of all 52 method/timed/baseline final holdout means
+    by_final = defaultdict(list)
+    cell_loss = {}
+    for r in fr['records']:
+        by_final[(r['dataset'], r['budget_kind'], r['checkpoint'], r['method_id'])].append(float(r['test_loss']))
+        if r['budget_kind'] == 'fixed_fits' and r['checkpoint'] == 112 and r['method_id'] in ('Planned_CCD', 'Sequential_CCD_GP'):
+            cell_loss[(r['dataset'], r['method_id'], int(r['partition_id']), int(r['optimizer_id']), int(r['model_schedule_id']))] = float(r['test_loss'])
+
+    method_checks = [
+        ('fixed_fits', 112, 'Sequential_CCD_GP', 'SeqCcd'),
+        ('fixed_fits', 112, 'Planned_CCD', 'PlanCcd'),
+        ('fixed_fits', 112, 'Sequential_LHS_GP', 'SeqLhs'),
+        ('fixed_fits', 112, 'Planned_LHS', 'PlanLhs'),
+        ('fixed_fits', 112, 'Random_Pool_CCD', 'RandPool'),
+        ('fixed_fits', 112, 'Native_LHS', 'NatLhs'),
+        ('fixed_fits', 112, 'Random_Search', 'RandSearch'),
+        ('fixed_fits', 112, 'TPE_SingleObj', 'Tpe'),
+        ('wall_clock', None, 'Sequential_CCD_GP__timed', 'SeqCcdTimed'),
+        ('wall_clock', None, 'Planned_CCD__timed', 'PlanCcdTimed'),
+        ('untuned', None, 'Baseline_Default_XGB', 'BaseDef'),
+        ('untuned', None, 'Baseline_Calibrated_XGB', 'BaseCal'),
+        ('untuned', None, 'Baseline_Linear', 'BaseLin'),
+    ]
+    for ds_id, dtag in ds_specs:
+        for bk, cp, mid, mtag in method_checks:
+            compare(f'CMeth{dtag}{mtag}', float(np.mean(by_final[(ds_id, bk, cp, mid)])))
+
+    # 4. Independent crossed ANOVA + combined CI + Holm p-value reconstruction from final_results.json
+    p_count, o_count, m_count = 4, 20, 3
+    raw_diff_p, raw_tost_p, task_order = [], [], [d[0] for d in ds_specs]
+    for ds_id, dtag in ds_specs:
+        arr = np.empty((p_count, o_count, m_count), dtype=float)
+        for p in range(p_count):
+            for o in range(o_count):
+                for m in range(m_count):
+                    arr[p, o, m] = cell_loss[(ds_id, 'Sequential_CCD_GP', p, o, m)] - cell_loss[(ds_id, 'Planned_CCD', p, o, m)]
+        vo_list, vm_list, vi_list = [], [], []
+        mso_list, msm_list, msi_list = [], [], []
+        for p in range(p_count):
+            mat = arr[p]
+            g = float(mat.mean())
+            om = mat.mean(axis=1)
+            mm = mat.mean(axis=0)
+            mso = float(m_count * np.sum((om - g) ** 2)) / (o_count - 1)
+            msm = float(o_count * np.sum((mm - g) ** 2)) / (m_count - 1)
+            msi = float(np.sum((mat - om[:, None] - mm[None, :] + g) ** 2)) / ((o_count - 1) * (m_count - 1))
+            mso_list.append(mso); msm_list.append(msm); msi_list.append(msi)
+            vi_list.append(max(0.0, msi))
+            vo_list.append(max(0.0, (mso - msi) / m_count))
+            vm_list.append(max(0.0, (msm - msi) / o_count))
+        mean_diff = float(arr.mean())
+        se_search = float(np.sqrt(max(0.0, (np.mean(vo_list) / o_count + np.mean(vm_list) / m_count + np.mean(vi_list) / (o_count * m_count)) / p_count)))
+        df_opt, df_mod, df_int = p_count * (o_count - 1), p_count * (m_count - 1), p_count * (o_count - 1) * (m_count - 1)
+        mso_p, msm_p, msi_p = float(np.mean(mso_list)), float(np.mean(msm_list)), float(np.mean(msi_list))
+        df_search = max(1.0, min(((mso_p + msm_p) ** 2) / ((mso_p ** 2) / df_opt + (msm_p ** 2) / df_mod + (msi_p ** 2) / df_int), float(df_opt + df_mod + df_int)))
+        fs = fa['task_details'][ds_id]['final_sample_bootstrap']
+        se_final = float(fs['se_final_sample'])
+        df_final = float(max(1, fs['resampling_units'] - 1))
+        se_comb = float(np.sqrt(se_search ** 2 + se_final ** 2))
+        eff_df = max(1.0, ((se_search ** 2 + se_final ** 2) ** 2) / ((se_search ** 4) / df_search + (se_final ** 4) / df_final))
+        margin = float(proto['practical_margins_by_dataset'][ds_id])
+        t95 = float(t.ppf(0.975, eff_df))
+        hw = t95 * se_comb
+        dp = float(2.0 * t.sf(abs(mean_diff) / se_comb, eff_df))
+        tp = float(max(t.sf((mean_diff + margin) / se_comb, eff_df), t.cdf((mean_diff - margin) / se_comb, eff_df)))
+        raw_diff_p.append(dp); raw_tost_p.append(tp)
+        compare(f'CPrim{dtag}Diff', mean_diff)
+        compare(f'CPrim{dtag}SeSearch', se_search)
+        compare(f'CPrim{dtag}CiLo', mean_diff - hw)
+        compare(f'CPrim{dtag}CiHi', mean_diff + hw)
+        compare(f'CPrim{dtag}HalfW', hw)
+
+    holm_diff = _holm_independent(raw_diff_p)
+    holm_tost = _holm_independent(raw_tost_p)
+    for idx, (_, dtag) in enumerate(ds_specs):
+        compare(f'CPrim{dtag}PHolm', float(holm_diff[idx]), 1e-12)
+        compare(f'CPrim{dtag}PTost', float(holm_tost[idx]), 1e-12)
+
+    # 5. Tier-2 main assessment, equal-wall-clock timed arms, response panels, and CPU latencies
+    by_t2 = defaultdict(list)
+    for r in ma['records']:
+        if r['budget_kind'] == 'fixed_fits' and r['checkpoint'] == 112 and r['method_id'] in ('Planned_CCD', 'Sequential_CCD_GP'):
+            by_t2[(r['dataset'], r['method_id'])].append(float(r['loss']))
+    for ds_id, dtag in ds_specs:
+        compare(f'CTierTwo{dtag}Diff', float(np.mean(by_t2[(ds_id, 'Sequential_CCD_GP')]) - np.mean(by_t2[(ds_id, 'Planned_CCD')])))
+
+    by_tf = defaultdict(list)
+    for r in tf['records']:
+        by_tf[(r['dataset'], r['method_id'])].append(r)
+    for ds_id, dtag in ds_specs:
+        compare(f'CTimed{dtag}Limit', float(by_tf[(ds_id, 'Planned_CCD')][0]['time_limit_seconds']))
+        compare(f'CTimed{dtag}SeqElig', float(np.mean([r['eligible_evaluations'] for r in by_tf[(ds_id, 'Sequential_CCD_GP')]])))
+        compare(f'CTimed{dtag}PlanElig', float(np.mean([r['eligible_evaluations'] for r in by_tf[(ds_id, 'Planned_CCD')]])))
+
+    by_resp = defaultdict(list)
+    for panel in ra['panels']:
+        for a in panel['assessments']:
+            for reg, rv in a['regions'].items():
+                by_resp[(panel['dataset_id'], a['method_id'], a['surrogate'], reg)].append(rv)
+    lat_by_dm = defaultdict(list)
+    for r in fr['records']:
+        if r['budget_kind'] == 'fixed_fits' and r['checkpoint'] == 112 and r['method_id'] in ('Planned_CCD', 'Sequential_CCD_GP'):
+            lat_by_dm[(r['dataset'], r['method_id'])].append(float(np.median([x['median_us'] for x in ts['models'][r['model_key']]])))
+    for ds_id, dtag in ds_specs:
+        for mid, mtag in [('Planned_CCD', 'Plan'), ('Sequential_CCD_GP', 'Seq')]:
+            compare(f'CResp{dtag}{mtag}QuadG', float(np.mean([v['rmse'] for v in by_resp[(ds_id, mid, 'quadratic', 'global')]])))
+            compare(f'CResp{dtag}{mtag}GpG', float(np.mean([v['rmse'] for v in by_resp[(ds_id, mid, 'gp', 'global')]])))
+            compare(f'CResp{dtag}{mtag}GpL', float(np.mean([v['rmse'] for v in by_resp[(ds_id, mid, 'gp', 'local')]])))
+            compare(f'CResp{dtag}{mtag}CovLat', 100.0 * float(np.mean([v['coverage95_latent_mean'] for v in by_resp[(ds_id, mid, 'gp', 'global')]])))
+            compare(f'CResp{dtag}{mtag}CovRep', 100.0 * float(np.mean([v['coverage95_replicate_mean'] for v in by_resp[(ds_id, mid, 'gp', 'global')]])))
+            compare(f'CLat{dtag}{mtag}', float(np.mean(lat_by_dm[(ds_id, mid)])))
+
+    return dict(oracle_trajectories=total_oracle_recs, final_records=len(fr['records']),
+                main_assessment_records=len(ma['records']), timed_records=len(tf['records']),
+                response_panels=len(ra['panels']))
