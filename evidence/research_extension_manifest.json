@@ -1,0 +1,29 @@
+{
+  "archive": "evidence/research_extension.zip",
+  "archive_sha256": "d085ce1d1195ee2dfcc61f22b7b2bb7754c6bd81cbbdb11cb03a8a0351eddbb2",
+  "files": {
+    "data/regression_suite/sealed/abalone/manifest.json": "7bab2a114776d1ab9ebef513cd9a5feec8896ba6e41ec5e8fab0d97992c7d526",
+    "data/regression_suite/sealed/bike_sharing/manifest.json": "17da6f9acf9f50812973032f882c73d87b31793b85400989eca801808e24e41a",
+    "data/regression_suite/sealed/magic_gamma_telescope/manifest.json": "c46a91b281a91ce1cc4350d465fd10498be41d1e798dc1ff2d6559f1daeb18f5",
+    "data/regression_suite/sealed/qsar_biodegradation/manifest.json": "d9a7ec361b0efb6cf380ca98bcd2636cbb6626ea70eab72acafa35995f4779ae",
+    "data/regression_suite/search/abalone/manifest.json": "5127ea8eb0b0d284b7f7957de4dbc1293dc82a112d7dc8adaee16d00995b0b14",
+    "data/regression_suite/search/bike_sharing/manifest.json": "4511a30591f176b8a9da9808404772519fe3b0d90555e503d9ddc3199e0933e3",
+    "data/regression_suite/search/magic_gamma_telescope/manifest.json": "7ba1e9e35e47e2fbc51384bca4d36c2dd40c91a108e7f9a963552861537fca51",
+    "data/regression_suite/search/qsar_biodegradation/manifest.json": "8f9a2c2925af6598a701ad589b6683e90e8542ace25ea8bee499af9927c0edb2",
+    "output/research_extension/oracle_mechanisms_confirm/oracle_mechanism_results.json": "0f820027877130c1109a1ae2ce0277cd4a2dbdc6a2a60623350a81ead5ce8d94",
+    "output/research_extension/oracle_mechanisms_dev/oracle_mechanism_results.json": "3cff572d69b0d89e4bef7ca14d1c6aa2ed39adc926e7a45cbddd8435ab8fb107",
+    "output/research_extension/oracle_mechanisms_dev_stabilized/oracle_mechanism_results.json": "f68243a556f6c420dbede4f1bfe90214fe941ebdddd10ed3abac48eabfd7014e",
+    "output/research_extension_campaign/run/active_time_budget.json": "c12ad32381ecb688b51c940743d6620ec2ae5e21e4523e36ed5c61d021833b0c",
+    "output/research_extension_main/run/campaign/baselines_summary.json": "e6ba87dd67f1a36c5ef40302950336964e149c871d9fa131f709f650fad88f1c",
+    "output/research_extension_main/run/campaign/final_analysis.json": "eb163209cf325d044acf111937952c777aaf05ea5f55658d811a93235472488c",
+    "output/research_extension_main/run/campaign/final_results.json": "17672a9802f81ad058345fd515a90e300d61eba1c168829865ffe7c1c7c27cee",
+    "output/research_extension_main/run/campaign/inference_calibration.json": "e4489c4d4410cd0303d07e5ea49d5ac7e81d3620011364b81bbfba45752ca528",
+    "output/research_extension_main/run/campaign/main_assessment_results.json": "7401491a055da29b89e15fc39a92797041d741a80634a356694d945b7235a781",
+    "output/research_extension_main/run/campaign/prepare_receipt.json": "35593f5ff4e013969c71ffec1b0fdd73c9a3c10e53cf1179f0bca166d61b0cf0",
+    "output/research_extension_main/run/campaign/readiness.json": "6429dfe0be211259bfc85524cd303460c076e33335ece35a64f30566ed834e31",
+    "output/research_extension_main/run/campaign/response_analysis.json": "31aa6aa75c11bc5bf8f9d7c6a74e9164220d9b9b45c2b3eaca69935463311531",
+    "output/research_extension_main/run/campaign/timed_freeze.json": "41c9145d90991dd3157fc7d2aad0f17283e96079f9edc19b35491d1452e6fec3",
+    "output/research_extension_main/run/campaign/timing_summary.json": "aa7c5cf72c1954aaf95dffec0c62f0ab7029a60221d72d8cc8534caee5b5697e",
+    "output/research_extension_main/worker/frozen_protocol.json": "1e05ef9f86beca1b0f991b4a9227521d42c618926a2813b2c76c73c6941a17c1"
+  }
+}

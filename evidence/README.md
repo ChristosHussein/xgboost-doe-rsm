@@ -1,6 +1,6 @@
 # Published experimental evidence
 
-`phase_b.zip` is a lossless snapshot of the sentiment study and its development calibration. `manifest.json` records the archive checksum and each original file's checksum. Observation files retain their original bytes, including line endings.
+`phase_b.zip` is a lossless snapshot of the Phase B sentiment study and its development calibration (`manifest.json`). `research_extension.zip` is a lossless snapshot of the Phase C known-oracle mechanism suites, frozen confirmatory protocol, four-dataset main-campaign observations, response panels, equal-wall-clock timed records, separated CPU timing records, and split-metadata manifests (`research_extension_manifest.json`). Both manifests record archive checksums and per-file SHA-256 checksums, preserving exact bytes.
 
 From the repository root:
 
