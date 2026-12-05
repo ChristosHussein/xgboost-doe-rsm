@@ -1,0 +1,12 @@
+[project]
+name = "xgboost-doe-rsm"
+version = "0.1.0"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+pythonpath = ["phase_a_rsm_blocking", "phase_b_sequential_xai", "report"]
+testpaths = [
+    "phase_a_rsm_blocking/tests",
+    "phase_b_sequential_xai",
+    "report",
+]

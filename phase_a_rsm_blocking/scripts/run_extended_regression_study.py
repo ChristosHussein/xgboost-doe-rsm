@@ -26,19 +26,20 @@ from sklearn.linear_model import Ridge
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT/'phase_a_rsm_blocking'))
 from src.datasets_registry import load_dataset, DATASETS
-from extended_common import atomic_json, digest, exclusive_run, RunEvidence, seed_for,timed_cases
-from extended_models import (fccd, sequential_core, canonical, decode, development_evaluation,
+from extended.common import atomic_json, digest, exclusive_run, RunEvidence, seed_for,timed_cases
+from extended.models import (fccd, sequential_core, canonical, decode, development_evaluation,
                              gp_proposal, surface_candidates, fit_model, profile_booster, rmse,
                              space_filling, choose_observed,initial_design,replication_schedule)
-from extended_final import final_evaluation,prepare_models
-from extended_analysis import analyse
-from extended_session import configure, checkpoint_boundary, finish_session, SessionBudgetReached
-from extended_holdout import prepare_holdout, load_development, DevelopmentData,bind_access_policy,assert_development_unopened
-from extended_tasks import load_task, TASKS,group_ids
-from extended_responses import collect_response_checks
-from extended_timing import run_timing_sessions
-from extended_explanations import collect_simulations
-from extended_planning import assess_development
+from extended.final import final_evaluation,prepare_models
+from extended.analysis import analyse
+from extended.session import (configure, checkpoint_boundary, finish_session,
+                              SessionBudgetReached, OperatorPauseRequested, GlobalBudgetStopRequested)
+from extended.holdout import prepare_holdout, load_development, DevelopmentData,bind_access_policy,assert_development_unopened
+from extended.tasks import load_task, TASKS,group_ids
+from extended.responses import collect_response_checks
+from extended.timing import run_timing_sessions
+from extended.explanations import collect_simulations
+from extended.planning import assess_development
 
 METHODS = ['Planned_CCD', 'Sequential_CCD_GP', 'Maximin_LHS', 'TPE_SingleObj', 'MO_TPE', 'Constrained_TPE', 'Random_Search']
 
@@ -48,7 +49,7 @@ def read(path):
 
 
 def source_hashes():
-    paths = [Path(__file__), *list((ROOT/'phase_a_rsm_blocking').glob('extended_*.py')),
+    paths = [Path(__file__), *sorted((ROOT/'phase_a_rsm_blocking'/'extended').rglob('*.py')),
              ROOT/'phase_a_rsm_blocking/scripts/profile_extended_models.py',
              ROOT/'phase_a_rsm_blocking/scripts/run_followup_campaign.py',ROOT/'tasks/prospective-measurements.md',
              ROOT/'phase_a_rsm_blocking/src/datasets_registry.py',ROOT/'phase_a_rsm_blocking/src/__init__.py',
@@ -341,7 +342,7 @@ def timed_searches(arrays, protocol, destination, resume):
         for split in range(protocol['splits']):
             parts = partition(x, y, dataset, split, protocol['master_seed'],task=protocol['datasets'][dataset])
             cap_dir = destination/dataset/f'split_{split:02d}'/'calibration'
-            from extended_final import load_verified
+            from extended.final import load_verified
             cap_identity,cap_records=load_verified(cap_dir)
             if cap_identity['contract_sha256']!=digest(protocol):
                 raise ValueError('Timed-search calibration belongs to another campaign')
@@ -383,6 +384,8 @@ def main():
     parser.add_argument('--test-incumbent-curves',action='store_true',help='Additional post-freeze final refits for development incumbents; default final assessment covers policy selections')
     parser.add_argument('--run-hours', type=float, help='Pause safely after this execution-session duration; may change on resume')
     parser.add_argument('--shutdown-after-session', action='store_true', help='Windows only: request unforced shutdown after safe pause or normal completion')
+    parser.add_argument('--pause-file', type=Path, help='Supervisor-owned operator pause marker checked at safe evaluation boundaries')
+    parser.add_argument('--budget-stop-file', type=Path, help='Supervisor-owned global budget stop marker checked at safe evaluation boundaries')
     parser.add_argument('--n-splits', type=int)
     parser.add_argument('--n-seeds', type=int)
     parser.add_argument('--budget', type=int)
@@ -390,8 +393,16 @@ def main():
     parser.add_argument('--device', choices=['cpu', 'cuda'], default='cpu')
     args = parser.parse_args()
     if args.stage=='analyse':
+        try:
+            session = configure(args.run_hours, args.output_dir, args.shutdown_after_session, args.pause_file,
+                                args.budget_stop_file)
+        except ValueError as error:
+            parser.error(str(error))
+        session.activate()
+        checkpoint_boundary()
         analyse(args.output_dir)
-        print('Existing final observations independently reconstructed against their frozen source archive.')
+        checkpoint_boundary()
+        print('Existing saved observations independently reconstructed against their frozen source archive.')
         return
     args.planning_evidence=read(args.planning_report) if args.planning_report else None
     if args.mode=='full' and args.stage!='prepare':
@@ -402,7 +413,8 @@ def main():
     if args.stage == 'final' and (not args.release_final or args.mode == 'pilot'):
         parser.error('Final outcomes require --stage final --release-final and are forbidden in real-data pilots')
     try:
-        session = configure(args.run_hours, args.output_dir, args.shutdown_after_session)
+        session = configure(args.run_hours, args.output_dir, args.shutdown_after_session, args.pause_file,
+                            args.budget_stop_file)
     except ValueError as error:
         parser.error(str(error))
     smoke = args.mode == 'smoke'
@@ -529,7 +541,7 @@ def main():
         assess_development(args.output_dir,protocol,arrays,partition,resume=args.resume)
         return
     if args.stage=='readiness':
-        from extended_readiness import verify_readiness
+        from extended.readiness import verify_readiness
         verify_readiness(args.output_dir,protocol,arrays)
         return
     for dataset, bundle in arrays.items():
@@ -569,6 +581,14 @@ if __name__ == '__main__':
         finish_session('PAUSED_AT_SAFE_CHECKPOINT', request_shutdown=True)
         print('Session paused safely. Resume with the same command plus --resume.', flush=True)
         raise SystemExit(75)
+    except OperatorPauseRequested:
+        finish_session('PAUSED_BY_USER', request_shutdown=False)
+        print('Paused by user at a safe checkpoint. Resume through the supervisor with --resume-paused.', flush=True)
+        raise SystemExit(76)
+    except GlobalBudgetStopRequested:
+        finish_session('BUDGET_EXHAUSTED', request_shutdown=False)
+        print('Global active-time budget exhausted; stopped at a safe checkpoint.', flush=True)
+        raise SystemExit(77)
     except BaseException:
         finish_session('FAILED_OR_INTERRUPTED', request_shutdown=False)
         raise

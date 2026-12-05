@@ -39,6 +39,8 @@ Fix Plan*.md
 graphify-out/
 output/
 /archive/
+/Research Archive/
+/xgboost-workspace-archive-*/
 
 # Ephemeral experiment runs and raw data
 /results/

@@ -53,3 +53,34 @@ Acceptance: no final holdout accessed, no unsupported power/runtime promise, all
 - [ ] Bind all empirical numbers/plots to verified evidence and render/check the final PDF.
 
 Acceptance: no new findings written before evidence exists; study limitations and unsuccessful results are retained. Dependencies: readiness gate and actual collection.
+
+## Next extension — active implementation checklist
+
+Detailed design and acceptance criteria are in the local
+`specifications/Research extension implementation.md`. Historical items above
+are preserved and must not be used to infer the new extension's readiness.
+
+- [x] Draft a staged design under the researcher-approved runtime ceiling, with independent evaluation and explicit primary/secondary scope.
+- [x] Implement the read-only development diagnostic with negative evidence tests; lead-review and independently compare saved-output reconstruction.
+- [x] Add explicit operator pause/status/resume controls and verify synthetic forced-termination recovery without changing historical workers.
+- [x] Add a persistent overall recorded-active-time budget, safe exhaustion stop and explicit uncertainty for unclean interruption tails; verify with offline fixtures.
+- [x] Implement and verify the crossed seed/case-identity foundation; integration into collection and downstream stages remains pending.
+- [x] Integrate crossed seeds, shared initialization, nested planned points, calibration and internal assessment into a resumable development pilot.
+- [x] Prepare the new sources with separate sealed main-assessment/final pools; verify guarded search-only loading and preserve the exposure registry.
+- [x] Verify the complete synthetic CPU/CUDA pilot workflows, graceful pause and forced-termination resume; provide a frozen CUDA worker and launch controls at PREPARED.
+- [x] Complete and reconstruct the original crossed development pilot; retain MAIN_NOT_READY pending the subsequent gates.
+- [x] Add and test a separately frozen longer-search runtime probe with shared cumulative-budget ownership and profile-aware pause/resume controls.
+- [x] Reconstruct completed runtime-probe and crossed-pilot costs, crossed variance components, finite-sample bootstrap precision floors, and candidate primary allocations in `extended_extension_allocation.py` (`output/research_extension/combined_pilot_allocation_analysis.json`, status `MAIN_NOT_READY`).
+- [x] Implement full-rank mixed-integer `initial_lhs`, strictly nested `nested_space_filling_step`, and same-candidate-pool `random_pool_proposal` control in `extended_models.py` with bit-for-bit preservation tests.
+- [x] Implement the extended known-oracle mechanism suite (`extended_extension_oracles.py`) with `interior_shifted` vs. boundary optima, 4 noise regimes, matched CCD/LHS/random-pool arms, nested checkpoints `[28, 56, 112]`, and disjoint development/confirmation instance groups.
+- [x] Implement resumable per-arm equal-wall-clock timed search (`attempt_ledger.jsonl` + overrun exclusion), post-freeze crossed response-panel checks, and untuned reference baselines in `extended_extension_downstream.py` with offline pause/resume tests.
+- [x] Audit, prepare, and seal larger untouched UCI binary classification task `magic_gamma_telescope` (UCI ID 159, `n_final=3,811`, `main_assessment=3,040`, `search=12,169`; `source_exposure_audit_addendum_magic.json`) while retaining `qsar_biodegradation` as a documented small-sample classification contrast.
+- [x] Implement and verify the full 10-stage crossed main-campaign engine (`extended_extension_main.py`, `extended_extension_stats.py`, `run_research_extension_main.py`, `supervise_research_extension_main.py`, `Research extension main.ps1`) with strict 3-tier data separation, Holm-corrected crossed + paired-bootstrap inference, calibration check, and end-to-end offline/tamper/early-release tests (`147/147` tests passing).
+- [x] Add principled GP kernel stabilization (`gp_variant='stabilized'`) motivated by the development oracle length-scale collapse finding, keeping `gp_variant='legacy'` default for full backward compatibility, and document all provenance/hashes in `specifications/Extension allocation, GP stabilization, and source expansion.md`.
+- [x] Complete Experiment B development comparison (`legacy` vs. `stabilized` GP: `25.0% -> 0.0%` collapse, `5.95×` global RMSE & `12.01×` local RMSE improvement), freeze `gp_variant='stabilized'`, and confirm out-of-sample on the disjoint held-out `confirmation` suite (`oracle_mechanisms_full_report.json`: `0.0700` regret, `91/100` wins vs `Planned_CCD`, `0.4%` collapse).
+- [x] Complete development-only `magic_gamma_telescope` crossed pilot + 112-checkpoint runtime probe (`PILOT_VERIFIED`: `300` trees, final 95% half-width `0.00213 < 0.00500`) and all-4-dataset downstream stage-cost probe (`PROBE_COMPLETE`, `0` stabilized GP warnings) on an idle RTX 5080 sharing `active_time_budget.json`.
+- [x] Generate unified 4-dataset allocation (`unified_4dataset_allocation_analysis.json`) and complete 10-stage runtime forecast (`frozen_main_runtime_forecast.json`: `118.01 h` nominal / `236.03 h` 2× stress within `336 h` ceiling), freeze main protocol + worker snapshot (`output/research_extension_main/`), document everything in `specifications/Frozen main protocol and runtime forecast.md`, and launch main collection (`--through readiness`).
+- [x] Complete active main campaign through `READY_FOR_FINAL_RELEASE`, review readiness report, release outer final holdouts (`--through final_and_analyze`), independently reconstruct tables/figures, and update the manuscript (`report/report.tex` -> `report/report.pdf`) with verified bound evidence (`paper-2026-12-r5`, `760` bound occurrences, `424` independently reconstructed metrics, `10` negative mutation tests passing).
+
+Each unchecked item is pending, not silently included in the first diagnostic
+implementation. Every code slice requires focused tests and lead review.

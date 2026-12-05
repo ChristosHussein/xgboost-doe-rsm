@@ -1,13 +1,13 @@
-# Core scientific dependencies for xgboost-doe-rsm
-numpy>=2.0.0
-pandas>=2.2.0
-scipy>=1.13.0
-scikit-learn>=1.5.0
-statsmodels>=0.14.0
-xgboost>=2.0.0
-optuna>=4.0.0
-shap>=0.51.0
-matplotlib>=3.8.0
-pyyaml>=6.0.0
-pyarrow>=15.0.0
-jinja2>=3.1.0
+# Pinned scientific and reporting dependencies for xgboost-doe-rsm.
+numpy==2.4.4
+pandas==3.0.2
+scipy==1.17.1
+scikit-learn==1.8.0
+statsmodels==0.15.0
+xgboost==3.2.0
+optuna==5.0.0
+shap==0.51.0
+matplotlib==3.10.8
+pyyaml==6.0.3
+pyarrow==26.0.0
+jinja2==3.1.6

@@ -5,9 +5,9 @@ import json
 import sys
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-from extended_holdout import load_development
-from extended_session import configure,finish_session,SessionBudgetReached
-from extended_timing import profile_batch
+from extended.holdout import load_development
+from extended.session import configure,finish_session,SessionBudgetReached
+from extended.timing import profile_batch
 
 
 def main():
