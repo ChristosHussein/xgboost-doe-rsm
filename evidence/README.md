@@ -1,6 +1,6 @@
 # Published experimental evidence
 
-`phase_b.zip` is a lossless snapshot of the Phase B sentiment study and its development calibration (`manifest.json`). `research_extension.zip` is a lossless snapshot of the Phase C known-oracle mechanism suites, frozen confirmatory protocol, four-dataset main-campaign observations, response panels, equal-wall-clock timed records, separated CPU timing records, and split-metadata manifests (`research_extension_manifest.json`). Both manifests record archive checksums and per-file SHA-256 checksums, preserving exact bytes.
+`phase_b.zip` is a lossless snapshot of the Phase B sentiment study and its development calibration (`manifest.json`). `research_extension.zip` is a lossless snapshot of the Phase C known-oracle mechanism suites, the independently seeded 2x2 GP stabilization ablation (`gp_ablation_results.json`), the post-release 5,000-trial expanded statistical calibration (`expanded_statistical_calibration.json`), the archived post-hoc campaign diagnostics (`campaign_posthoc_diagnostics.json`), the frozen confirmatory protocol, four-dataset main-campaign observations, response panels, equal-wall-clock timed records, separated CPU timing records, and split-metadata manifests (`research_extension_manifest.json`). Both manifests record archive checksums and per-file SHA-256 checksums, preserving exact bytes.
 
 From the repository root:
 

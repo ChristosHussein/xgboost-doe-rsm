@@ -283,22 +283,30 @@ def _gp_candidate_pool(unique, *, seed, pool_size=2048):
 
 
 def make_gp_regressor(seed, gp_variant='legacy'):
-    """Construct the Matern-5/2 + WhiteKernel GP regressor for legacy or stabilized mode."""
+    """Construct the Matern-5/2 + WhiteKernel GP regressor for the 2x2 stabilization variants."""
+    legacy_kernel = ConstantKernel(1)*Matern(np.ones(4), nu=2.5)+WhiteKernel(1e-5)
+    stabilized_kernel = (
+        ConstantKernel(1.0, (1e-3, 1e3))
+        * Matern(np.ones(4), length_scale_bounds=(0.1, 1e3), nu=2.5)
+        + WhiteKernel(noise_level=1e-2, noise_level_bounds=(1e-8, 10.0))
+    )
     if gp_variant == 'legacy':
-        kernel = ConstantKernel(1)*Matern(np.ones(4), nu=2.5)+WhiteKernel(1e-5)
         return GaussianProcessRegressor(
-            kernel=kernel, normalize_y=True, random_state=seed, n_restarts_optimizer=0,
+            kernel=legacy_kernel, normalize_y=True, random_state=seed, n_restarts_optimizer=0,
+        )
+    if gp_variant == 'bounds_only':
+        return GaussianProcessRegressor(
+            kernel=stabilized_kernel, normalize_y=True, random_state=seed, n_restarts_optimizer=0,
+        )
+    if gp_variant == 'restarts_only':
+        return GaussianProcessRegressor(
+            kernel=legacy_kernel, normalize_y=True, random_state=seed, n_restarts_optimizer=2,
         )
     if gp_variant == 'stabilized':
         # Domain-bounded length scales on [-1, 1]^4, interior noise initialization,
         # and multi-start L-BFGS to prevent delta-spike collapse under clustered noisy evaluations.
-        kernel = (
-            ConstantKernel(1.0, (1e-3, 1e3))
-            * Matern(np.ones(4), length_scale_bounds=(0.1, 1e3), nu=2.5)
-            + WhiteKernel(noise_level=1e-2, noise_level_bounds=(1e-8, 10.0))
-        )
         return GaussianProcessRegressor(
-            kernel=kernel, normalize_y=True, random_state=seed, n_restarts_optimizer=2,
+            kernel=stabilized_kernel, normalize_y=True, random_state=seed, n_restarts_optimizer=2,
         )
     raise ValueError(f'Unknown gp_variant: {gp_variant}')
 

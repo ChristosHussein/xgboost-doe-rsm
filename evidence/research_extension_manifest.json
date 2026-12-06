@@ -1,6 +1,6 @@
 {
   "archive": "evidence/research_extension.zip",
-  "archive_sha256": "d085ce1d1195ee2dfcc61f22b7b2bb7754c6bd81cbbdb11cb03a8a0351eddbb2",
+  "archive_sha256": "cedd89fc5f29b6048a53b609d543ad3e5b5f1e17a5025f4ee7b21fda76e6911a",
   "files": {
     "data/regression_suite/sealed/abalone/manifest.json": "7bab2a114776d1ab9ebef513cd9a5feec8896ba6e41ec5e8fab0d97992c7d526",
     "data/regression_suite/sealed/bike_sharing/manifest.json": "17da6f9acf9f50812973032f882c73d87b31793b85400989eca801808e24e41a",
@@ -10,6 +10,9 @@
     "data/regression_suite/search/bike_sharing/manifest.json": "4511a30591f176b8a9da9808404772519fe3b0d90555e503d9ddc3199e0933e3",
     "data/regression_suite/search/magic_gamma_telescope/manifest.json": "7ba1e9e35e47e2fbc51384bca4d36c2dd40c91a108e7f9a963552861537fca51",
     "data/regression_suite/search/qsar_biodegradation/manifest.json": "8f9a2c2925af6598a701ad589b6683e90e8542ace25ea8bee499af9927c0edb2",
+    "output/research_extension/campaign_posthoc_diagnostics.json": "5cf375527e40572a73a9a2a49898a912f30e8b1a367cb968dc3c3d88276d8851",
+    "output/research_extension/expanded_statistical_calibration.json": "e747c6f1396014647e6b0c499d13aa57030d9112a2394b04753c84d77063af52",
+    "output/research_extension/gp_ablation_results.json": "9d768eea79112ea546b51c410bd5115980e94fc03021c9bb05be620a13a8ef57",
     "output/research_extension/oracle_mechanisms_confirm/oracle_mechanism_results.json": "0f820027877130c1109a1ae2ce0277cd4a2dbdc6a2a60623350a81ead5ce8d94",
     "output/research_extension/oracle_mechanisms_dev/oracle_mechanism_results.json": "3cff572d69b0d89e4bef7ca14d1c6aa2ed39adc926e7a45cbddd8435ab8fb107",
     "output/research_extension/oracle_mechanisms_dev_stabilized/oracle_mechanism_results.json": "f68243a556f6c420dbede4f1bfe90214fe941ebdddd10ed3abac48eabfd7014e",
