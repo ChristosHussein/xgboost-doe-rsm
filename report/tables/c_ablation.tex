@@ -1,0 +1,13 @@
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Arm / factorial effect & Regret & Global RMSE & Local RMSE & SHAP RMSE & Bound hit (\%) & Micro ($<\m{CAblMicroCut}$, \%) & Near ($\le\m{CAblNearCut}$, \%) & Prop. (s) \\
+\midrule
+Legacy GP (base) & \m{CAblLegRegret} & \m{CAblLegGlobal} & \m{CAblLegLocal} & \m{CAblLegShap} & \m{CAblLegHitPct} & \m{CAblLegMicroPct} & \m{CAblLegNearPct} & \m{CAblLegPropSec} \\
+Bounds-only GP & \m{CAblBndRegret} & \m{CAblBndGlobal} & \m{CAblBndLocal} & \m{CAblBndShap} & \m{CAblBndHitPct} & \m{CAblBndMicroPct} & \m{CAblBndNearPct} & \m{CAblBndPropSec} \\
+Restarts-only GP & \m{CAblRstRegret} & \m{CAblRstGlobal} & \m{CAblRstLocal} & \m{CAblRstShap} & \m{CAblRstHitPct} & \m{CAblRstMicroPct} & \m{CAblRstNearPct} & \m{CAblRstPropSec} \\
+Stabilized GP (both) & \m{CAblStabRegret} & \m{CAblStabGlobal} & \m{CAblStabLocal} & \m{CAblStabShap} & \m{CAblStabHitPct} & \m{CAblStabMicroPct} & \m{CAblStabNearPct} & \m{CAblStabPropSec} \\
+Main effect: Tight bounds & $\m{CAblEffBoundsRegret}$ & $\m{CAblEffBoundsGlobal}$ & $\m{CAblEffBoundsLocal}$ & $\m{CAblEffBoundsShap}$ & $\m{CAblEffBoundsHitPct}$ & $\m{CAblEffBoundsMicroPct}$ & $\m{CAblEffBoundsNearPct}$ & $\m{CAblEffBoundsPropSec}$ \\
+Main effect: Restarts & $\m{CAblEffRestartsRegret}$ & $\m{CAblEffRestartsGlobal}$ & $\m{CAblEffRestartsLocal}$ & $\m{CAblEffRestartsShap}$ & $\m{CAblEffRestartsHitPct}$ & $\m{CAblEffRestartsMicroPct}$ & $\m{CAblEffRestartsNearPct}$ & $\m{CAblEffRestartsPropSec}$ \\
+Interaction (bounds $\times$ restarts) & $\m{CAblEffInterRegret}$ & $\m{CAblEffInterGlobal}$ & $\m{CAblEffInterLocal}$ & $\m{CAblEffInterShap}$ & $\m{CAblEffInterHitPct}$ & $\m{CAblEffInterMicroPct}$ & $\m{CAblEffInterNearPct}$ & $\m{CAblEffInterPropSec}$ \\
+\bottomrule
+\end{tabular}

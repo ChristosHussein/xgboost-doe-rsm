@@ -144,6 +144,11 @@ def self_test(registry):
         ctable.write_text(corig.replace('Inconclusive (precision)', 'Practically equivalent', 1))
         rejects('Phase C statistical verdict altered', lambda: verify_contexts(target, registry))
         ctable.write_text(corig)
+        atable = target/'tables/c_ablation.tex'
+        aorig = atable.read_text()
+        atable.write_text(aorig.replace('CAblLegRegret', 'CAblStabRegret'))
+        rejects('valid Phase C ablation metric swapped across arms', lambda: verify_contexts(target, registry))
+        atable.write_text(aorig)
         added = target/'additional_results.md'
         added.write_text('Additional experimental result: 0.54321')
         rejects('unregistered scientific artifact', lambda: verify_contexts(target, registry))
@@ -162,6 +167,9 @@ def self_test(registry):
     changed_c = copy.deepcopy(registry)
     changed_c['metrics']['CPrimAbaloneDiff']['value'] = registry['metrics']['CPrimMagicDiff']['value']
     rejects('incorrect Phase C registry value despite valid source hashes', lambda: audit(ROOT, changed_c))
+    changed_abl = copy.deepcopy(registry)
+    changed_abl['metrics']['CAblLegGlobal']['value'] = registry['metrics']['CAblStabGlobal']['value']
+    rejects('incorrect Phase C ablation registry value despite valid source hashes', lambda: audit(ROOT, changed_abl))
     return results
 
 
@@ -213,7 +221,7 @@ def main():
         (OUT/'verification.json').write_text(json.dumps(result, indent=2)+'\n', encoding='utf-8', newline='\n')
     if args.seal:
         require(args.write, '--seal requires --write')
-        manifest = dict(paper='report.pdf', revision_tag='paper-2026-12-r5', files=publication_files(),
+        manifest = dict(paper='report.pdf', revision_tag='paper-2026-12-r6', files=publication_files(),
                         evidence_archive_sha256=digest(ROOT/'evidence/phase_b.zip'),
                         extension_evidence_archive_sha256=digest(ROOT/'evidence/research_extension.zip'),
                         reference_source_archive_sha256=digest(ROOT/'evidence/phase_a_sources.zip'),

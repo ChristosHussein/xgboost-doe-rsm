@@ -307,6 +307,7 @@ def audit(root: Path, registry):
                 limitations=['Historical figures retain their original graphics; underlying saved summaries are source-traced.',
                              'GP Shapley arrays are source-traced; their agreement statistics are independently recomputed.',
                              'Phase C final-sample bootstrap SEs (model-conditional on row-level predictions) are source-traced to final_analysis.json; crossed search variance, combined CIs, and Holm p-values are independently reconstructed from final_results.json.',
+                             'Phase C coded-space design geometry and per-evaluation timed GP proposal overhead are source-traced to campaign_posthoc_diagnostics.json (cross-hashed to frozen search, response, and timed ledgers); all paired surrogate, timed-loss, latency, oracle-breakdown, and 2x2 GP ablation statistics are independently reconstructed from raw records.',
                              'Independent reconstruction of saved evidence is not a new training experiment.'])
 
 
@@ -567,23 +568,282 @@ def _audit_extension(root: Path, metrics: dict, compare, read):
         compare(f'CTimed{dtag}PlanElig', float(np.mean([r['eligible_evaluations'] for r in by_tf[(ds_id, 'Planned_CCD')]])))
 
     by_resp = defaultdict(list)
+    by_resp_case = defaultdict(dict)
     for panel in ra['panels']:
         for a in panel['assessments']:
             for reg, rv in a['regions'].items():
                 by_resp[(panel['dataset_id'], a['method_id'], a['surrogate'], reg)].append(rv)
+                by_resp_case[(panel['dataset_id'], a['method_id'], reg, a['case_id'])][a['surrogate']] = rv
     lat_by_dm = defaultdict(list)
     for r in fr['records']:
         if r['budget_kind'] == 'fixed_fits' and r['checkpoint'] == 112 and r['method_id'] in ('Planned_CCD', 'Sequential_CCD_GP'):
             lat_by_dm[(r['dataset'], r['method_id'])].append(float(np.median([x['median_us'] for x in ts['models'][r['model_key']]])))
     for ds_id, dtag in ds_specs:
         for mid, mtag in [('Planned_CCD', 'Plan'), ('Sequential_CCD_GP', 'Seq')]:
-            compare(f'CResp{dtag}{mtag}QuadG', float(np.mean([v['rmse'] for v in by_resp[(ds_id, mid, 'quadratic', 'global')]])))
-            compare(f'CResp{dtag}{mtag}GpG', float(np.mean([v['rmse'] for v in by_resp[(ds_id, mid, 'gp', 'global')]])))
-            compare(f'CResp{dtag}{mtag}GpL', float(np.mean([v['rmse'] for v in by_resp[(ds_id, mid, 'gp', 'local')]])))
+            qg = float(np.mean([v['rmse'] for v in by_resp[(ds_id, mid, 'quadratic', 'global')]]))
+            ql = float(np.mean([v['rmse'] for v in by_resp[(ds_id, mid, 'quadratic', 'local')]]))
+            gg = float(np.mean([v['rmse'] for v in by_resp[(ds_id, mid, 'gp', 'global')]]))
+            gl = float(np.mean([v['rmse'] for v in by_resp[(ds_id, mid, 'gp', 'local')]]))
+            compare(f'CResp{dtag}{mtag}QuadG', qg)
+            compare(f'CResp{dtag}{mtag}QuadL', ql)
+            compare(f'CResp{dtag}{mtag}GpG', gg)
+            compare(f'CResp{dtag}{mtag}GpL', gl)
             compare(f'CResp{dtag}{mtag}CovLat', 100.0 * float(np.mean([v['coverage95_latent_mean'] for v in by_resp[(ds_id, mid, 'gp', 'global')]])))
             compare(f'CResp{dtag}{mtag}CovRep', 100.0 * float(np.mean([v['coverage95_replicate_mean'] for v in by_resp[(ds_id, mid, 'gp', 'global')]])))
+            compare(f'CResp{dtag}{mtag}QuadCovRep', 100.0 * float(np.mean([v['coverage95_replicate_mean'] for v in by_resp[(ds_id, mid, 'quadratic', 'global')]])))
+            compare(f'CResp{dtag}{mtag}GpWLat', float(np.mean([v['mean_width95_latent_mean'] for v in by_resp[(ds_id, mid, 'gp', 'global')]])))
+            compare(f'CResp{dtag}{mtag}GpWRep', float(np.mean([v['mean_width95_replicate_mean'] for v in by_resp[(ds_id, mid, 'gp', 'global')]])))
+            compare(f'CResp{dtag}{mtag}QuadWRep', float(np.mean([v['mean_width95_replicate_mean'] for v in by_resp[(ds_id, mid, 'quadratic', 'global')]])))
+            g_diffs = [v['gp']['rmse'] - v['quadratic']['rmse'] for (d_, m_, reg_, _), v in by_resp_case.items() if d_ == ds_id and m_ == mid and reg_ == 'global' and 'gp' in v and 'quadratic' in v]
+            l_diffs = [v['gp']['rmse'] - v['quadratic']['rmse'] for (d_, m_, reg_, _), v in by_resp_case.items() if d_ == ds_id and m_ == mid and reg_ == 'local' and 'gp' in v and 'quadratic' in v]
+            compare(f'CResp{dtag}{mtag}GpQuadGPct', 100.0 * float(np.mean(g_diffs)) / qg)
+            compare(f'CResp{dtag}{mtag}GpQuadGWins', sum(x < 0 for x in g_diffs))
+            compare(f'CResp{dtag}{mtag}GpQuadLPct', 100.0 * float(np.mean(l_diffs)) / ql)
+            compare(f'CResp{dtag}{mtag}GpQuadLWins', sum(x < 0 for x in l_diffs))
             compare(f'CLat{dtag}{mtag}', float(np.mean(lat_by_dm[(ds_id, mid)])))
 
-    return dict(oracle_trajectories=total_oracle_recs, final_records=len(fr['records']),
+    # 6. Independent reconstruction of QSAR generalization gaps, equal-wall-clock crossed CIs, and paired 3-session CPU latency
+    def _crossed_se_df(arr):
+        p_c, o_c, m_c = arr.shape
+        vo_l, vm_l, vi_l, mso_l, msm_l, msi_l = [], [], [], [], [], []
+        for p_i in range(p_c):
+            mat = arr[p_i]
+            g = float(mat.mean())
+            om = mat.mean(axis=1); mm = mat.mean(axis=0)
+            mso = float(m_c * np.sum((om - g) ** 2)) / (o_c - 1)
+            msm = float(o_c * np.sum((mm - g) ** 2)) / (m_c - 1)
+            msi = float(np.sum((mat - om[:, None] - mm[None, :] + g) ** 2)) / ((o_c - 1) * (m_c - 1))
+            mso_l.append(mso); msm_l.append(msm); msi_l.append(msi)
+            vi_l.append(max(0.0, msi)); vo_l.append(max(0.0, (mso - msi) / m_c)); vm_l.append(max(0.0, (msm - msi) / o_c))
+        se_c = float(np.sqrt(max(0.0, (np.mean(vo_l) / o_c + np.mean(vm_l) / m_c + np.mean(vi_l) / (o_c * m_c)) / p_c)))
+        dfo, dfm, dfi = p_c * (o_c - 1), p_c * (m_c - 1), p_c * (o_c - 1) * (m_c - 1)
+        mp_o, mp_m, mp_i = float(np.mean(mso_l)), float(np.mean(msm_l)), float(np.mean(msi_l))
+        denom = (mp_o ** 2) / dfo + (mp_m ** 2) / dfm + (mp_i ** 2) / dfi
+        df_c = max(1.0, min(((mp_o + mp_m) ** 2) / denom, float(dfo + dfm + dfi))) if denom > 0 and (mp_o + mp_m) > 0 else float(max(1, min(dfo, dfm)))
+        return float(arr.mean()), se_c, df_c
+
+    by_val = defaultdict(list)
+    timed_loss_cell = {}
+    lat_cell = {}
+    sess_sd_cell = {}
+    depth_cell = {}
+    for r in fr['records']:
+        if r.get('selected_val_loss') is not None:
+            by_val[(r['dataset'], r['budget_kind'], r['checkpoint'], r['method_id'])].append(float(r['selected_val_loss']))
+        if r['budget_kind'] == 'wall_clock':
+            timed_loss_cell[(r['dataset'], r['method_id'], int(r['partition_id']), int(r['optimizer_id']), int(r['model_schedule_id']))] = float(r['test_loss'])
+        if r['budget_kind'] == 'fixed_fits' and r['checkpoint'] == 112 and r['method_id'] in ('Planned_CCD', 'Sequential_CCD_GP'):
+            k_c = (r['dataset'], r['method_id'], int(r['partition_id']), int(r['optimizer_id']), int(r['model_schedule_id']))
+            smeds = [float(x['median_us']) for x in ts['models'][r['model_key']]]
+            lat_cell[k_c] = float(np.median(smeds))
+            sess_sd_cell[k_c] = float(np.std(smeds, ddof=1)) if len(smeds) > 1 else 0.0
+            depth_cell[k_c] = int(round(6.0 + 3.0 * float(r['coded'][1])))
+
+    for mid, mtag in [('Planned_CCD', 'Plan'), ('Sequential_CCD_GP', 'Seq'), ('Planned_LHS', 'PlanLhs'), ('Sequential_LHS_GP', 'SeqLhs')]:
+        for cp, cptag in [(28, 'Init'), (56, 'Mid'), (112, 'Max')]:
+            compare(f'CGenQsar{mtag}Val{cptag}', float(np.mean(by_val[('qsar_biodegradation', 'fixed_fits', cp, mid)])))
+            compare(f'CGenQsar{mtag}Test{cptag}', float(np.mean(by_final[('qsar_biodegradation', 'fixed_fits', cp, mid)])))
+    q_lin = float(np.mean(by_final[('qsar_biodegradation', 'untuned', None, 'Baseline_Linear')]))
+    compare('CGenQsarPlanLinDiff', float(np.mean(by_final[('qsar_biodegradation', 'fixed_fits', 112, 'Planned_CCD')])) - q_lin)
+    compare('CGenQsarSeqLinDiff', float(np.mean(by_final[('qsar_biodegradation', 'fixed_fits', 112, 'Sequential_CCD_GP')])) - q_lin)
+
+    tf_cell = {(r['dataset'], r['method_id'], int(r['partition_id']), int(r['optimizer_id']), int(r['model_schedule_id'])): int(r['eligible_evaluations']) for r in tf['records']}
+    for ds_id, dtag in ds_specs:
+        t_arr = np.empty((4, 10, 2), dtype=float)
+        e_diffs = []
+        for p_i in range(4):
+            for o_i in range(10):
+                for m_i in range(2):
+                    t_arr[p_i, o_i, m_i] = timed_loss_cell[(ds_id, 'Sequential_CCD_GP__timed', p_i, o_i, m_i)] - timed_loss_cell[(ds_id, 'Planned_CCD__timed', p_i, o_i, m_i)]
+                    e_diffs.append(tf_cell[(ds_id, 'Sequential_CCD_GP', p_i, o_i, m_i)] - tf_cell[(ds_id, 'Planned_CCD', p_i, o_i, m_i)])
+        td, tse, tdf = _crossed_se_df(t_arr)
+        tcrit = float(t.ppf(0.975, tdf))
+        compare(f'CTimed{dtag}Diff', td)
+        compare(f'CTimed{dtag}CiLo', td - tcrit * tse)
+        compare(f'CTimed{dtag}CiHi', td + tcrit * tse)
+        compare(f'CTimed{dtag}PVal', float(2.0 * t.sf(abs(td) / tse, tdf)), 1e-8)
+        compare(f'CTimed{dtag}EvalDiff', float(np.mean(e_diffs)))
+
+        l_arr = np.empty((4, 20, 3), dtype=float)
+        p_ls, s_ls, p_sds, s_sds, d_diffs = [], [], [], [], []
+        for p_i in range(4):
+            for o_i in range(20):
+                for m_i in range(3):
+                    kp = (ds_id, 'Planned_CCD', p_i, o_i, m_i)
+                    ks = (ds_id, 'Sequential_CCD_GP', p_i, o_i, m_i)
+                    l_arr[p_i, o_i, m_i] = lat_cell[ks] - lat_cell[kp]
+                    p_ls.append(lat_cell[kp]); s_ls.append(lat_cell[ks])
+                    p_sds.append(sess_sd_cell[kp]); s_sds.append(sess_sd_cell[ks])
+                    d_diffs.append(depth_cell[ks] - depth_cell[kp])
+        ld, lse, ldf = _crossed_se_df(l_arr)
+        lcrit = float(t.ppf(0.975, ldf))
+        compare(f'CLat{dtag}PlanMed', float(np.median(p_ls)))
+        compare(f'CLat{dtag}SeqMed', float(np.median(s_ls)))
+        compare(f'CLat{dtag}PlanPnf', float(np.quantile(p_ls, 0.95)))
+        compare(f'CLat{dtag}SeqPnf', float(np.quantile(s_ls, 0.95)))
+        compare(f'CLat{dtag}Diff', ld)
+        compare(f'CLat{dtag}DiffLo', ld - lcrit * lse)
+        compare(f'CLat{dtag}DiffHi', ld + lcrit * lse)
+        compare(f'CLat{dtag}DiffPct', 100.0 * ld / float(np.mean(p_ls)))
+        compare(f'CLat{dtag}SessSdPlan', float(np.mean(p_sds)))
+        compare(f'CLat{dtag}SessSdSeq', float(np.mean(s_sds)))
+        compare(f'CLat{dtag}SessSdMean', 0.5 * (float(np.mean(p_sds)) + float(np.mean(s_sds))))
+        compare(f'CLat{dtag}DepthDiff', float(np.mean(d_diffs)))
+
+    # 7. Independent reconstruction of disaggregated Experiment B confirmation oracle breakdown (Point 16)
+    conf_ora = read('output/research_extension/oracle_mechanisms_confirm/oracle_mechanism_results.json')['records']
+    smooth_w = 0
+    for cid, ctag in [('additive', 'Add'), ('interaction', 'Int'), ('interior_shifted', 'Shift'), ('nonlinear', 'Nonlin'), ('threshold', 'Thresh')]:
+        sub = [r for r in conf_ora if r['case'] == cid]
+        for mid, mtag in [('Planned_CCD', 'Plan'), ('Sequential_CCD_GP', 'Seq'), ('Sequential_LHS_GP', 'Lhs')]:
+            compare(f'COraCase{ctag}{mtag}', float(np.mean([float(s['true_regret']) for r in sub if r['method'] == mid for s in r['checkpoint_selections'] if s['checkpoint'] == 112])))
+        pairs = defaultdict(dict)
+        for r in sub:
+            s112 = next(s for s in r['checkpoint_selections'] if s['checkpoint'] == 112)
+            pairs[(r['noise_regime'], r['repeat'])][r['method']] = float(s112['true_regret'])
+        diffs = [v['Sequential_CCD_GP'] - v['Planned_CCD'] for v in pairs.values()]
+        w_cnt = sum(x < -1e-12 for x in diffs)
+        if cid != 'threshold':
+            smooth_w += w_cnt
+        compare(f'COraCase{ctag}Diff', float(np.mean(diffs)))
+        compare(f'COraCase{ctag}Wins', w_cnt)
+    compare('COraSmoothWins', smooth_w)
+    for rid, rtag in [('noiseless', 'Noiseless'), ('low', 'Low'), ('high', 'High'), ('heteroscedastic', 'Hetero')]:
+        sub = [r for r in conf_ora if r['noise_regime'] == rid]
+        for mid, mtag in [('Planned_CCD', 'Plan'), ('Sequential_CCD_GP', 'Seq'), ('Sequential_LHS_GP', 'Lhs')]:
+            compare(f'COraReg{rtag}{mtag}', float(np.mean([float(s['true_regret']) for r in sub if r['method'] == mid for s in r['checkpoint_selections'] if s['checkpoint'] == 112])))
+        pairs = defaultdict(dict)
+        for r in sub:
+            s112 = next(s for s in r['checkpoint_selections'] if s['checkpoint'] == 112)
+            pairs[(r['case'], r['repeat'])][r['method']] = float(s112['true_regret'])
+        diffs = [v['Sequential_CCD_GP'] - v['Planned_CCD'] for v in pairs.values()]
+        compare(f'COraReg{rtag}Diff', float(np.mean(diffs)))
+        compare(f'COraReg{rtag}Wins', sum(x < -1e-12 for x in diffs))
+
+    # 8. Independent reconstruction of fresh 2x2 GP stabilization ablation from raw records_by_arm (Points 2 & 3)
+    abl = read('output/research_extension/gp_ablation_results.json')
+    if abl.get('status') != 'GP_ABLATION_COMPLETE' or abl.get('synthetic_only') is not True or abl.get('final_outcomes_accessed') is not False:
+        raise ValueError('GP ablation provenance check failed')
+    if abl['max_oracle_shap_discrepancy'] > 1e-10:
+        raise ValueError('GP ablation oracle Shapley check exceeded 1e-10')
+    rba = abl['records_by_arm']
+    n_abl = len(rba['legacy'])
+    compare('CAblInstances', n_abl)
+    compare('CAblTotalTraj', n_abl * len(rba))
+    compare('CAblMaxDiscrep', abl['max_oracle_shap_discrepancy'], 1e-18)
+    for aid, atag in [('legacy', 'Leg'), ('bounds_only', 'Bnd'), ('restarts_only', 'Rst'), ('stabilized', 'Stab')]:
+        recs = rba[aid]
+        for mk, mt, sc in [
+            ('true_regret', 'Regret', 1.0), ('global_latent_rmse', 'Global', 1.0), ('local_latent_rmse', 'Local', 1.0),
+            ('shap_value_rmse', 'Shap', 1.0), ('sobol_total_rmse', 'Sobol', 1.0),
+            ('bound_hit_lower', 'HitPct', 100.0), ('common_micro_lt_0_05', 'MicroPct', 100.0),
+            ('common_near_floor_le_0_105', 'NearPct', 100.0), ('total_proposal_seconds', 'PropSec', 1.0),
+            ('final_gp_fit_seconds', 'FitSec', 1.0), ('global_latent_cov95', 'LatCov', 100.0),
+            ('global_noisy_cov95', 'NoisyCov', 100.0), ('convergence_failure', 'FailPct', 100.0),
+        ]:
+            compare(f'CAbl{atag}{mt}', sc * float(np.mean([float(r[mk]) for r in recs])))
+        sob_arr = np.asarray([float(r['sobol_total_rmse']) for r in recs], dtype=float)
+        compare(f'CAbl{atag}SobolMed', float(np.median(sob_arr)))
+        compare(f'CAbl{atag}SobolBlowups', int(np.sum(sob_arr > 1.0)))
+        mins = np.asarray([float(r['min_length_scale']) for r in recs], dtype=float)
+        compare(f'CAbl{atag}LsMed', float(np.median(mins)))
+        compare(f'CAbl{atag}LsQten', float(np.quantile(mins, 0.10)))
+    rst_ls = np.asarray([r['fitted_length_scales'] for r in rba['restarts_only']], dtype=float)
+    compare('CAblRstDepthMicroPct', 100.0 * float(np.mean(rst_ls[:, 1] < 0.05)))
+    compare('CAblRstSobolMax', float(np.max([float(r['sobol_total_rmse']) for r in rba['restarts_only']])))
+    leg_mins = np.asarray([float(r['min_length_scale']) for r in rba['legacy']], dtype=float)
+    leg_grmse = np.asarray([float(r['global_latent_rmse']) for r in rba['legacy']], dtype=float)
+    stb_mins = np.asarray([float(r['min_length_scale']) for r in rba['stabilized']], dtype=float)
+    stb_grmse = np.asarray([float(r['global_latent_rmse']) for r in rba['stabilized']], dtype=float)
+    if 'CAblLegRmseMicro' in metrics:
+        compare('CAblLegRmseMicro', float(np.mean(leg_grmse[leg_mins < 0.05])))
+    if 'CAblLegRmseNonMicro' in metrics:
+        compare('CAblLegRmseNonMicro', float(np.mean(leg_grmse[leg_mins >= 0.05])))
+    if 'CAblLegLsRho' in metrics:
+        compare('CAblLegLsRho', float(spearmanr(leg_mins, leg_grmse).statistic))
+    if 'CAblStabLsRho' in metrics:
+        compare('CAblStabLsRho', float(spearmanr(stb_mins, stb_grmse).statistic))
+
+    crit_abl = float(t.ppf(0.975, n_abl - 1))
+    for mk, mt, sc in [
+        ('true_regret', 'Regret', 1.0), ('global_latent_rmse', 'Global', 1.0),
+        ('local_latent_rmse', 'Local', 1.0), ('shap_value_rmse', 'Shap', 1.0),
+        ('bound_hit_lower', 'HitPct', 100.0), ('common_micro_lt_0_05', 'MicroPct', 100.0),
+        ('common_near_floor_le_0_105', 'NearPct', 100.0), ('total_proposal_seconds', 'PropSec', 1.0),
+    ]:
+        leg_v = np.asarray([float(r[mk]) for r in rba['legacy']])
+        bnd_v = np.asarray([float(r[mk]) for r in rba['bounds_only']])
+        rst_v = np.asarray([float(r[mk]) for r in rba['restarts_only']])
+        stb_v = np.asarray([float(r[mk]) for r in rba['stabilized']])
+        for etag, vec in [
+            ('Bounds', 0.5 * ((bnd_v - leg_v) + (stb_v - rst_v))),
+            ('Restarts', 0.5 * ((rst_v - leg_v) + (stb_v - bnd_v))),
+            ('Inter', (stb_v - bnd_v) - (rst_v - leg_v)),
+        ]:
+            mu = float(np.mean(vec))
+            se_v = float(np.std(vec, ddof=1) / np.sqrt(n_abl))
+            compare(f'CAblEff{etag}{mt}', sc * mu)
+            if mk in ('true_regret', 'global_latent_rmse', 'local_latent_rmse', 'shap_value_rmse'):
+                compare(f'CAblEff{etag}{mt}Lo', sc * (mu - crit_abl * se_v))
+                compare(f'CAblEff{etag}{mt}Hi', sc * (mu + crit_abl * se_v))
+        if mk in ('true_regret', 'global_latent_rmse', 'shap_value_rmse'):
+            sl_v = stb_v - leg_v
+            mu = float(np.mean(sl_v)); se_v = float(np.std(sl_v, ddof=1) / np.sqrt(n_abl))
+            compare(f'CAblStabLeg{mt}Diff', mu)
+            compare(f'CAblStabLeg{mt}Lo', mu - crit_abl * se_v)
+            compare(f'CAblStabLeg{mt}Hi', mu + crit_abl * se_v)
+    plan_reg = np.asarray([float(r['true_regret']) for r in rba['Planned_CCD']])
+    stb_reg = np.asarray([float(r['true_regret']) for r in rba['stabilized']])
+    sp_diff = stb_reg - plan_reg
+    sp_mu = float(np.mean(sp_diff)); sp_se = float(np.std(sp_diff, ddof=1) / np.sqrt(n_abl))
+    compare('CAblPlanRegret', float(np.mean(plan_reg)))
+    compare('CAblStabPlanDiff', sp_mu)
+    compare('CAblStabPlanLo', sp_mu - crit_abl * sp_se)
+    compare('CAblStabPlanHi', sp_mu + crit_abl * sp_se)
+    compare('CAblStabPlanWins', int(np.sum(sp_diff < -1e-12)))
+    compare('CAblStabPlanTies', int(np.sum(np.abs(sp_diff) <= 1e-12)))
+    compare('CAblStabPlanLosses', int(np.sum(sp_diff > 1e-12)))
+
+    # 9. Post-release 5,000-trial expanded calibration provenance & integrity checks (Point 6)
+    exp_cal = read('output/research_extension/expanded_statistical_calibration.json')
+    if (exp_cal.get('status') != 'POST_RELEASE_METHODOLOGICAL_VALIDATION'
+            or exp_cal.get('replaces_prerelease_calibration') is not False
+            or exp_cal.get('synthetic_only') is not True):
+        raise ValueError('Expanded calibration provenance check failed')
+    compare('CExpCalTrials', exp_cal['trials_per_scenario'])
+    compare('CExpCalHolmNullFwer', 100.0 * exp_cal['holm_4task_family']['global_null_diff_fwer']['rate'])
+    compare('CExpCalHolmTostFwer', 100.0 * exp_cal['holm_4task_family']['boundary_tost_fwer']['rate'])
+    compare('CExpCalHolmMixedFwer', 100.0 * exp_cal['holm_4task_family']['mixed_null_tasks_diff_fwer']['rate'])
+    compare('CExpCalHolmMixedPower', 100.0 * exp_cal['holm_4task_family']['mixed_active_task_power']['rate'])
+    for sc_id, stag in [
+        ('null_zero', 'Null'), ('margin_boundary', 'Bnd'), ('nonzero_two_margins', 'TwoM'),
+        ('model_schedule_dominated', 'ModDom'), ('heavy_tailed_t3', 'Heavy'),
+        ('heteroscedastic_cells', 'Hetero'), ('temporal_ar1_block24', 'Temp'),
+        ('small_sample_qsar_like', 'Small'), ('partition_overlap_shift', 'PartShift'),
+    ]:
+        sc = exp_cal['scenarios'][sc_id]
+        compare(f'CExpCal{stag}CondCov', 100.0 * sc['ci95_coverage_conditional_on_partitions']['rate'])
+        compare(f'CExpCal{stag}UncondCov', 100.0 * sc['ci95_coverage_unconditional']['rate'])
+        compare(f'CExpCal{stag}DiffRej', 100.0 * sc['diff_rejection']['rate'])
+        compare(f'CExpCal{stag}Tost', 100.0 * sc['tost_equivalence']['rate'])
+        compare(f'CExpCal{stag}Prec', 100.0 * sc['precision_adequate']['rate'])
+
+    # 10. Cross-hash check of archived post-hoc diagnostics JSON
+    ph = read('output/research_extension/campaign_posthoc_diagnostics.json')
+    if ph.get('retraining_performed') is not False:
+        raise ValueError('Post-hoc diagnostics flagged unexpected retraining')
+    for art_key, art_rel in [
+        ('final_results.json', f'{camp}/final_results.json'),
+        ('timed_freeze.json', f'{camp}/timed_freeze.json'),
+        ('response_analysis.json', f'{camp}/response_analysis.json'),
+        ('timing_summary.json', f'{camp}/timing_summary.json'),
+        ('oracle_mechanisms_confirm', 'output/research_extension/oracle_mechanisms_confirm/oracle_mechanism_results.json'),
+    ]:
+        if ph['source_sha256'].get(art_key) != sha256(art_rel):
+            raise ValueError(f'Post-hoc diagnostics cross-hash mismatch: {art_key}')
+
+    return dict(oracle_trajectories=total_oracle_recs, ablation_trajectories=n_abl * len(rba),
+                expanded_calibration_trials=exp_cal['trials_per_scenario'],
+                final_records=len(fr['records']),
                 main_assessment_records=len(ma['records']), timed_records=len(tf['records']),
                 response_panels=len(ra['panels']))

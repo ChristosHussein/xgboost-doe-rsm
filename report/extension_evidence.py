@@ -5,6 +5,7 @@ from pathlib import Path
 
 import matplotlib.pyplot as plt
 import numpy as np
+from scipy.stats import t as student_t
 
 
 DATASETS = [
@@ -40,6 +41,40 @@ VERDICT_TEXT = {
     'PRACTICALLY_SIGNIFICANT': 'Practically significant',
 }
 
+ABLATION_ARMS = [
+    ('legacy', 'Leg', 'Legacy GP (base)'),
+    ('bounds_only', 'Bnd', 'Bounds-only GP'),
+    ('restarts_only', 'Rst', 'Restarts-only GP'),
+    ('stabilized', 'Stab', 'Stabilized GP (both)'),
+]
+
+ORACLE_CASES = [
+    ('additive', 'Add', 'Additive (smooth)'),
+    ('interaction', 'Int', 'Interaction (smooth)'),
+    ('interior_shifted', 'Shift', 'Interior shifted (smooth)'),
+    ('nonlinear', 'Nonlin', 'Nonlinear (smooth)'),
+    ('threshold', 'Thresh', 'Threshold (discontinuous)'),
+]
+
+ORACLE_REGIMES = [
+    ('noiseless', 'Noiseless', 'Noiseless regime'),
+    ('low', 'Low', 'Low-noise regime'),
+    ('high', 'High', 'High-noise regime'),
+    ('heteroscedastic', 'Hetero', 'Heteroscedastic regime'),
+]
+
+EXP_CAL_SCENARIOS = [
+    ('null_zero', 'Null', 'Null (zero effect)'),
+    ('margin_boundary', 'Bnd', 'Margin boundary'),
+    ('nonzero_two_margins', 'TwoM', 'Nonzero (two margins)'),
+    ('model_schedule_dominated', 'ModDom', 'Model-schedule dominated'),
+    ('heavy_tailed_t3', 'Heavy', 'Heavy-tailed (df three)'),
+    ('heteroscedastic_cells', 'Hetero', 'Heteroscedastic cells'),
+    ('temporal_ar1_block24', 'Temp', 'Temporal AR-one (daily blocks)'),
+    ('small_sample_qsar_like', 'Small', 'Small-sample QSAR-like'),
+    ('partition_overlap_shift', 'PartShift', 'Partition-overlap shift'),
+]
+
 
 def _display(values):
     rounded = np.round(np.asarray(values, dtype=float), 8)
@@ -48,6 +83,16 @@ def _display(values):
 
 def _read(path: Path):
     return json.loads(path.read_text(encoding='utf-8'))
+
+
+def _paired_t_ci(diffs):
+    arr = np.asarray(diffs, dtype=float)
+    n = len(arr)
+    mean = float(np.mean(arr))
+    sd = float(np.std(arr, ddof=1)) if n > 1 else 0.0
+    se = sd / np.sqrt(n) if n > 1 else 0.0
+    crit = float(student_t.ppf(0.975, n - 1)) if n > 1 else 0.0
+    return mean, mean - crit * se, mean + crit * se
 
 
 def _summarize_oracle_raw(data: dict) -> dict:
@@ -143,6 +188,7 @@ def _summarize_oracle_raw(data: dict) -> dict:
         seq_vs_plan=_paired_wins('Sequential_CCD_GP', 'Planned_CCD'),
         seq_vs_rand=_paired_wins('Sequential_CCD_GP', 'Random_Pool_CCD'),
         lhs_seq_vs_plan=_paired_wins('Sequential_LHS_GP', 'Planned_LHS'),
+        records=recs,
     )
 
 
@@ -160,7 +206,7 @@ def emit_extension(root: Path, out: Path, metric, table, save_figure):
     }
     oracle_stats = {tag: _summarize_oracle_raw(_read(path)) for tag, path in oracle_paths.items()}
 
-    # 1. Experiment B: Known-oracle mechanism suite metrics and table
+    # 1. Experiment B: Known-oracle mechanism suite metrics, summary table, and disaggregated breakdown
     c_conf = oracle_stats['Confirm']
     metric('COracleTrajPerSuite', c_conf['trajectories'], oracle_paths['Confirm'], 'len(records)', '.0f', 'protocol')
     metric('COracleTotalTraj', sum(s['trajectories'] for s in oracle_stats.values()), oracle_paths['Confirm'], '3 * len(records) across dev legacy, dev stabilized, confirmation', '.0f', 'protocol')
@@ -205,7 +251,183 @@ def emit_extension(root: Path, out: Path, metric, table, save_figure):
     oracle_rows.append(collapse_row)
     table('c_oracles', ['Outcome (budget \\m{CCkptMax})', 'Dev (legacy GP)', 'Dev (stabilized GP)', 'Held-out confirm.'], oracle_rows)
 
-    # 2. Protocol constants & active compute ledger
+    # Disaggregated Experiment B confirmation breakdown by structure & noise regime (Point 16)
+    conf_recs = c_conf['records']
+    brk_rows = []
+    smooth_wins = 0
+    smooth_total = 0
+    case_regrets = {}
+    for cid, ctag, clabel in ORACLE_CASES:
+        sub = [r for r in conf_recs if r['case'] == cid]
+        mvals = {}
+        for mid in ('Planned_CCD', 'Sequential_CCD_GP', 'Sequential_LHS_GP'):
+            mvals[mid] = float(np.mean([
+                float(s['true_regret']) for r in sub if r['method'] == mid
+                for s in r['checkpoint_selections'] if s['checkpoint'] == 112
+            ]))
+        pairs = defaultdict(dict)
+        for r in sub:
+            s112 = next(s for s in r['checkpoint_selections'] if s['checkpoint'] == 112)
+            pairs[(r['noise_regime'], r['repeat'])][r['method']] = float(s112['true_regret'])
+        diffs = [v['Sequential_CCD_GP'] - v['Planned_CCD'] for v in pairs.values()]
+        wins = int(sum(d < -1e-12 for d in diffs))
+        tot = len(diffs)
+        if cid != 'threshold':
+            smooth_wins += wins
+            smooth_total += tot
+        case_regrets[cid] = mvals
+        brk_rows.append([
+            clabel,
+            metric(f'COraCase{ctag}Plan', mvals['Planned_CCD'], oracle_paths['Confirm'], f'confirm case {cid}: Planned_CCD regret', '.4f'),
+            metric(f'COraCase{ctag}Seq', mvals['Sequential_CCD_GP'], oracle_paths['Confirm'], f'confirm case {cid}: Sequential_CCD_GP regret', '.4f'),
+            metric(f'COraCase{ctag}Lhs', mvals['Sequential_LHS_GP'], oracle_paths['Confirm'], f'confirm case {cid}: Sequential_LHS_GP regret', '.4f'),
+            '$' + metric(f'COraCase{ctag}Diff', float(np.mean(diffs)), oracle_paths['Confirm'], f'confirm case {cid}: Seq minus Plan regret', '+.4f') + '$',
+            metric(f'COraCase{ctag}Wins', wins, oracle_paths['Confirm'], f'confirm case {cid}: Seq wins vs Plan', '.0f') + '/'
+            + metric(f'COraCase{ctag}Total', tot, oracle_paths['Confirm'], f'confirm case {cid}: pair total', '.0f', 'protocol'),
+        ])
+    metric('COraSmoothWins', smooth_wins, oracle_paths['Confirm'], 'confirm smooth cases combined Seq wins vs Plan', '.0f')
+    metric('COraSmoothTotal', smooth_total, oracle_paths['Confirm'], 'confirm smooth cases combined pair total', '.0f', 'protocol')
+
+    regime_regrets = {}
+    for rid, rtag, rlabel in ORACLE_REGIMES:
+        sub = [r for r in conf_recs if r['noise_regime'] == rid]
+        mvals = {}
+        for mid in ('Planned_CCD', 'Sequential_CCD_GP', 'Sequential_LHS_GP'):
+            mvals[mid] = float(np.mean([
+                float(s['true_regret']) for r in sub if r['method'] == mid
+                for s in r['checkpoint_selections'] if s['checkpoint'] == 112
+            ]))
+        pairs = defaultdict(dict)
+        for r in sub:
+            s112 = next(s for s in r['checkpoint_selections'] if s['checkpoint'] == 112)
+            pairs[(r['case'], r['repeat'])][r['method']] = float(s112['true_regret'])
+        diffs = [v['Sequential_CCD_GP'] - v['Planned_CCD'] for v in pairs.values()]
+        wins = int(sum(d < -1e-12 for d in diffs))
+        tot = len(diffs)
+        regime_regrets[rid] = mvals
+        brk_rows.append([
+            rlabel,
+            metric(f'COraReg{rtag}Plan', mvals['Planned_CCD'], oracle_paths['Confirm'], f'confirm regime {rid}: Planned_CCD regret', '.4f'),
+            metric(f'COraReg{rtag}Seq', mvals['Sequential_CCD_GP'], oracle_paths['Confirm'], f'confirm regime {rid}: Sequential_CCD_GP regret', '.4f'),
+            metric(f'COraReg{rtag}Lhs', mvals['Sequential_LHS_GP'], oracle_paths['Confirm'], f'confirm regime {rid}: Sequential_LHS_GP regret', '.4f'),
+            '$' + metric(f'COraReg{rtag}Diff', float(np.mean(diffs)), oracle_paths['Confirm'], f'confirm regime {rid}: Seq minus Plan regret', '+.4f') + '$',
+            metric(f'COraReg{rtag}Wins', wins, oracle_paths['Confirm'], f'confirm regime {rid}: Seq wins vs Plan', '.0f') + '/'
+            + metric(f'COraReg{rtag}Total', tot, oracle_paths['Confirm'], f'confirm regime {rid}: pair total', '.0f', 'protocol'),
+        ])
+    table('c_oracle_breakdown', ['Stratum (structure or noise)', 'Planned CCD', 'Seq. CCD--GP', 'Seq. LHS--GP', 'Seq. $-$ Plan.', 'Seq. wins'], brk_rows)
+
+    # 1b. Fresh 2x2 GP Stabilization Factorial Ablation & Bound-Independent Collapse Diagnostics (Points 2 & 3)
+    abl_path = ext_root / 'gp_ablation_results.json'
+    abl = _read(abl_path)
+    assert abl['status'] == 'GP_ABLATION_COMPLETE'
+    fs_abl = abl['factorial_summary']
+    ls_diag = abl['length_scale_diagnostics']
+    pvs = abl['planned_vs_stabilized']
+
+    metric('CAblInstances', abl['instance_count'], abl_path, 'instance_count per arm', '.0f', 'protocol')
+    metric('CAblTotalTraj', abl['instance_count'] * len(abl['records_by_arm']), abl_path, 'total matched trajectories in fresh ablation suite', '.0f', 'protocol')
+    metric('CAblMaxDiscrep', abl['max_oracle_shap_discrepancy'], abl_path, 'max_oracle_shap_discrepancy', '.2e')
+    metric('CAblMicroCut', 0.05, abl_path, 'bound-independent micro length-scale cutoff', '.2f', 'protocol')
+    metric('CAblNearCut', 0.105, abl_path, 'common near-stabilized-floor cutoff', '.3f', 'protocol')
+
+    abl_rows = []
+    sobol_meds = {}
+    for arm_id, atag, alabel in ABLATION_ARMS:
+        recs_a = abl['records_by_arm'][arm_id]
+        m_reg = fs_abl['true_regret']['arm_means'][arm_id]
+        m_glob = fs_abl['global_latent_rmse']['arm_means'][arm_id]
+        m_loc = fs_abl['local_latent_rmse']['arm_means'][arm_id]
+        m_shap = fs_abl['shap_value_rmse']['arm_means'][arm_id]
+        m_sobol = fs_abl['sobol_total_rmse']['arm_means'][arm_id]
+        sob_arr = np.asarray([float(r['sobol_total_rmse']) for r in recs_a], dtype=float)
+        sobol_meds[arm_id] = float(np.median(sob_arr))
+        m_hit = 100.0 * fs_abl['bound_hit_lower']['arm_means'][arm_id]
+        m_mic = 100.0 * fs_abl['common_micro_lt_0_05']['arm_means'][arm_id]
+        m_near = 100.0 * fs_abl['common_near_floor_le_0_105']['arm_means'][arm_id]
+        m_prop = fs_abl['total_proposal_seconds']['arm_means'][arm_id]
+        m_fit = fs_abl['final_gp_fit_seconds']['arm_means'][arm_id]
+        m_lcov = 100.0 * fs_abl['global_latent_cov95']['arm_means'][arm_id]
+        m_ncov = 100.0 * fs_abl['global_noisy_cov95']['arm_means'][arm_id]
+        m_fail = 100.0 * fs_abl['convergence_failure']['arm_means'][arm_id]
+        metric(f'CAbl{atag}Sobol', m_sobol, abl_path, f'{arm_id}: sobol_total_rmse mean', '.4f' if m_sobol < 10.0 else '.2e')
+        metric(f'CAbl{atag}SobolMed', sobol_meds[arm_id], abl_path, f'{arm_id}: sobol_total_rmse median', '.4f')
+        metric(f'CAbl{atag}SobolBlowups', int(np.sum(sob_arr > 1.0)), abl_path, f'{arm_id}: count of sobol_total_rmse > 1.0', '.0f')
+        metric(f'CAbl{atag}FitSec', m_fit, abl_path, f'{arm_id}: final_gp_fit_seconds mean', '.3f')
+        metric(f'CAbl{atag}LatCov', m_lcov, abl_path, f'{arm_id}: global_latent_cov95 pct', '.1f')
+        metric(f'CAbl{atag}NoisyCov', m_ncov, abl_path, f'{arm_id}: global_noisy_cov95 pct', '.1f')
+        metric(f'CAbl{atag}FailPct', m_fail, abl_path, f'{arm_id}: convergence_failure pct', '.1f')
+        metric(f'CAbl{atag}LsMed', ls_diag[arm_id]['min_ls_quantiles']['median'], abl_path, f'{arm_id}: median min_length_scale', '.3f')
+        metric(f'CAbl{atag}LsQten', ls_diag[arm_id]['min_ls_quantiles']['q10'], abl_path, f'{arm_id}: q10 min_length_scale', '.4f')
+        abl_rows.append([
+            alabel,
+            metric(f'CAbl{atag}Regret', m_reg, abl_path, f'{arm_id}: true_regret mean', '.4f'),
+            metric(f'CAbl{atag}Global', m_glob, abl_path, f'{arm_id}: global_latent_rmse mean', '.4f'),
+            metric(f'CAbl{atag}Local', m_loc, abl_path, f'{arm_id}: local_latent_rmse mean', '.4f'),
+            metric(f'CAbl{atag}Shap', m_shap, abl_path, f'{arm_id}: shap_value_rmse mean', '.4f'),
+            metric(f'CAbl{atag}HitPct', m_hit, abl_path, f'{arm_id}: bound_hit_lower pct', '.1f'),
+            metric(f'CAbl{atag}MicroPct', m_mic, abl_path, f'{arm_id}: common_micro_lt_0_05 pct', '.1f'),
+            metric(f'CAbl{atag}NearPct', m_near, abl_path, f'{arm_id}: common_near_floor_le_0_105 pct', '.1f'),
+            metric(f'CAbl{atag}PropSec', m_prop, abl_path, f'{arm_id}: total_proposal_seconds mean', '.2f'),
+        ])
+    rst_ls = np.asarray([r['fitted_length_scales'] for r in abl['records_by_arm']['restarts_only']], dtype=float)
+    metric('CAblRstDepthMicroPct', 100.0 * float(np.mean(rst_ls[:, 1] < 0.05)), abl_path, 'restarts_only: pct with x2 (depth) length_scale < 0.05', '.1f')
+    metric('CAblRstSobolMax', float(np.max([r['sobol_total_rmse'] for r in abl['records_by_arm']['restarts_only']])), abl_path, 'restarts_only: max catastrophic sobol_total_rmse', '.2e')
+
+    for eff_key, etag, elabel in [
+        ('main_effect_bounds', 'Bounds', 'Main effect: Tight bounds'),
+        ('main_effect_restarts', 'Restarts', 'Main effect: Restarts'),
+        ('interaction_bounds_x_restarts', 'Inter', 'Interaction (bounds $\\times$ restarts)'),
+    ]:
+        row = [elabel]
+        for mkey, mtag, scale, fmt in [
+            ('true_regret', 'Regret', 1.0, '+.4f'),
+            ('global_latent_rmse', 'Global', 1.0, '+.4f'),
+            ('local_latent_rmse', 'Local', 1.0, '+.4f'),
+            ('shap_value_rmse', 'Shap', 1.0, '+.4f'),
+            ('bound_hit_lower', 'HitPct', 100.0, '+.1f'),
+            ('common_micro_lt_0_05', 'MicroPct', 100.0, '+.1f'),
+            ('common_near_floor_le_0_105', 'NearPct', 100.0, '+.1f'),
+            ('total_proposal_seconds', 'PropSec', 1.0, '+.2f'),
+        ]:
+            ev = fs_abl[mkey][eff_key]
+            row.append('$' + metric(f'CAblEff{etag}{mtag}', scale * ev['mean'], abl_path, f'{mkey}.{eff_key}.mean', fmt) + '$')
+            if mkey in ('true_regret', 'global_latent_rmse', 'local_latent_rmse', 'shap_value_rmse'):
+                metric(f'CAblEff{etag}{mtag}Lo', scale * ev['ci95'][0], abl_path, f'{mkey}.{eff_key}.ci95[0]', fmt)
+                metric(f'CAblEff{etag}{mtag}Hi', scale * ev['ci95'][1], abl_path, f'{mkey}.{eff_key}.ci95[1]', fmt)
+        abl_rows.append(row)
+
+    table(
+        'c_ablation',
+        [
+            'Arm / factorial effect', 'Regret', 'Global RMSE', 'Local RMSE', 'SHAP RMSE',
+            'Bound hit (\\%)', 'Micro ($<\\m{CAblMicroCut}$, \\%)', 'Near ($\\le\\m{CAblNearCut}$, \\%)', 'Prop. (s)',
+        ],
+        abl_rows,
+    )
+
+    # Extra bound-independent collapse-to-RMSE link and fresh Planned_CCD replication macros
+    for mkey, mtag in [('true_regret', 'Regret'), ('global_latent_rmse', 'Global'), ('shap_value_rmse', 'Shap')]:
+        sl = fs_abl[mkey]['stabilized_minus_legacy']
+        metric(f'CAblStabLeg{mtag}Diff', sl['mean'], abl_path, f'{mkey}.stabilized_minus_legacy.mean', '+.4f')
+        metric(f'CAblStabLeg{mtag}Lo', sl['ci95'][0], abl_path, f'{mkey}.stabilized_minus_legacy.ci95[0]', '+.4f')
+        metric(f'CAblStabLeg{mtag}Hi', sl['ci95'][1], abl_path, f'{mkey}.stabilized_minus_legacy.ci95[1]', '+.4f')
+    if ls_diag['legacy']['mean_global_rmse_when_micro'] is not None:
+        metric('CAblLegRmseMicro', ls_diag['legacy']['mean_global_rmse_when_micro'], abl_path, 'legacy mean_global_rmse_when_micro', '.4f')
+    if ls_diag['legacy']['mean_global_rmse_when_nonmicro'] is not None:
+        metric('CAblLegRmseNonMicro', ls_diag['legacy']['mean_global_rmse_when_nonmicro'], abl_path, 'legacy mean_global_rmse_when_nonmicro', '.4f')
+    if ls_diag['legacy']['spearman_min_ls_vs_global_rmse'] is not None:
+        metric('CAblLegLsRho', ls_diag['legacy']['spearman_min_ls_vs_global_rmse'], abl_path, 'legacy spearman_min_ls_vs_global_rmse', '+.3f')
+    if ls_diag['stabilized']['spearman_min_ls_vs_global_rmse'] is not None:
+        metric('CAblStabLsRho', ls_diag['stabilized']['spearman_min_ls_vs_global_rmse'], abl_path, 'stabilized spearman_min_ls_vs_global_rmse', '+.3f')
+    metric('CAblPlanRegret', pvs['mean_regret_planned_ccd'], abl_path, 'planned_vs_stabilized.mean_regret_planned_ccd', '.4f')
+    metric('CAblStabPlanDiff', pvs['mean_diff'], abl_path, 'planned_vs_stabilized.mean_diff', '+.4f')
+    metric('CAblStabPlanLo', pvs['ci95'][0], abl_path, 'planned_vs_stabilized.ci95[0]', '+.4f')
+    metric('CAblStabPlanHi', pvs['ci95'][1], abl_path, 'planned_vs_stabilized.ci95[1]', '+.4f')
+    metric('CAblStabPlanWins', pvs['wins_stabilized'], abl_path, 'planned_vs_stabilized.wins_stabilized', '.0f')
+    metric('CAblStabPlanTies', pvs['ties'], abl_path, 'planned_vs_stabilized.ties', '.0f')
+    metric('CAblStabPlanLosses', pvs['losses_stabilized'], abl_path, 'planned_vs_stabilized.losses_stabilized', '.0f')
+
+    # 2. Protocol constants, active compute ledger, pre-release & post-release expanded calibration
     proto = _read(proto_path)
     budget = _read(budget_path)
     cal = _read(camp_root / 'inference_calibration.json')
@@ -223,14 +445,17 @@ def emit_extension(root: Path, out: Path, metric, table, save_figure):
     metric('CCkptMid', proto['checkpoints'][1], proto_path, 'checkpoints[1]', '.0f', 'protocol')
     metric('CCkptMax', proto['checkpoints'][2], proto_path, 'checkpoints[2]', '.0f', 'protocol')
     metric('CFolds', proto['folds'], proto_path, 'folds', '.0f', 'protocol')
+    metric('CFitThreads', proto['fit_threads'], proto_path, 'fit_threads', '.0f', 'protocol')
     metric('CCapGridLow', proto['capacity_grid'][0], proto_path, 'capacity_grid[0]', '.0f', 'protocol')
     metric('CCapGridMid', proto['capacity_grid'][1], proto_path, 'capacity_grid[1]', '.0f', 'protocol')
     metric('CCapGridHigh', proto['capacity_grid'][2], proto_path, 'capacity_grid[2]', '.0f', 'protocol')
     metric('CBootstrapResamples', proto['bootstrap_resamples'], proto_path, 'bootstrap_resamples', '.0f', 'protocol')
+    metric('CGpPoolSize', proto['gp_proposal_kwargs']['pool_size'], proto_path, 'gp_proposal_kwargs.pool_size', '.0f', 'protocol')
     metric('CRespGlobalPts', proto['response_checks']['global_points'], proto_path, 'response_checks.global_points', '.0f', 'protocol')
     metric('CRespLocalPts', proto['response_checks']['local_points'], proto_path, 'response_checks.local_points', '.0f', 'protocol')
     metric('CRespReplicates', proto['response_checks']['replicates'], proto_path, 'response_checks.replicates', '.0f', 'protocol')
     metric('CRespPanels', len(proto['datasets']) * len(proto['response_checks']['partition_ids']), proto_path, 'total post-freeze unseen response panels', '.0f', 'protocol')
+    metric('CRespCellsPerTask', len(proto['response_checks']['partition_ids']) * len(proto['response_checks']['optimizer_ids']) * len(proto['response_checks']['model_schedule_ids']), proto_path, 'paired response-surface cells per arm per dataset', '.0f', 'protocol')
     metric('CTimingSessions', proto['inference_timing']['sessions'], proto_path, 'inference_timing.sessions', '.0f', 'protocol')
     metric('CTimingWarmups', proto['inference_timing']['warmups'], proto_path, 'inference_timing.warmups', '.0f', 'protocol')
     metric('CTimingCalls', proto['inference_timing']['calls'], proto_path, 'inference_timing.calls', '.0f', 'protocol')
@@ -246,13 +471,39 @@ def emit_extension(root: Path, out: Path, metric, table, save_figure):
     metric('CCalNonzeroCov', 100.0 * cal['scenarios']['nonzero_two_margins']['ci95_empirical_coverage'], camp_root / 'inference_calibration.json', '100 * scenarios.nonzero_two_margins.ci95_empirical_coverage', '.0f')
     metric('CCalNonzeroRej', 100.0 * cal['scenarios']['nonzero_two_margins']['diff_rejection_rate'], camp_root / 'inference_calibration.json', '100 * scenarios.nonzero_two_margins.diff_rejection_rate', '.0f')
 
-    # 3. Load campaign records
+    # Post-release 5,000-trial expanded calibration table (Point 6)
+    exp_cal_path = ext_root / 'expanded_statistical_calibration.json'
+    exp_cal = _read(exp_cal_path)
+    assert exp_cal['status'] == 'POST_RELEASE_METHODOLOGICAL_VALIDATION'
+    assert exp_cal['replaces_prerelease_calibration'] is False
+    metric('CExpCalTrials', exp_cal['trials_per_scenario'], exp_cal_path, 'trials_per_scenario', '.0f', 'protocol')
+    hf = exp_cal['holm_4task_family']
+    metric('CExpCalHolmNullFwer', 100.0 * hf['global_null_diff_fwer']['rate'], exp_cal_path, '100 * holm_4task_family.global_null_diff_fwer.rate', '.2f')
+    metric('CExpCalHolmTostFwer', 100.0 * hf['boundary_tost_fwer']['rate'], exp_cal_path, '100 * holm_4task_family.boundary_tost_fwer.rate', '.2f')
+    metric('CExpCalHolmMixedFwer', 100.0 * hf['mixed_null_tasks_diff_fwer']['rate'], exp_cal_path, '100 * holm_4task_family.mixed_null_tasks_diff_fwer.rate', '.2f')
+    metric('CExpCalHolmMixedPower', 100.0 * hf['mixed_active_task_power']['rate'], exp_cal_path, '100 * holm_4task_family.mixed_active_task_power.rate', '.1f')
+
+    cal_rows = []
+    for sc_id, stag, slabel in EXP_CAL_SCENARIOS:
+        sc = exp_cal['scenarios'][sc_id]
+        cal_rows.append([
+            slabel,
+            metric(f'CExpCal{stag}CondCov', 100.0 * sc['ci95_coverage_conditional_on_partitions']['rate'], exp_cal_path, f'{sc_id}: conditional ci95 coverage pct', '.1f'),
+            metric(f'CExpCal{stag}UncondCov', 100.0 * sc['ci95_coverage_unconditional']['rate'], exp_cal_path, f'{sc_id}: unconditional ci95 coverage pct', '.1f'),
+            metric(f'CExpCal{stag}DiffRej', 100.0 * sc['diff_rejection']['rate'], exp_cal_path, f'{sc_id}: diff rejection pct', '.1f'),
+            metric(f'CExpCal{stag}Tost', 100.0 * sc['tost_equivalence']['rate'], exp_cal_path, f'{sc_id}: tost equivalence pct', '.1f'),
+            metric(f'CExpCal{stag}Prec', 100.0 * sc['precision_adequate']['rate'], exp_cal_path, f'{sc_id}: precision adequate pct', '.1f'),
+        ])
+    table('c_calibration', ['Scenario (\\m{CExpCalTrials} trials)', 'Cond. cov. (\\%)', 'Uncond. cov. (\\%)', 'Diff. rej. (\\%)', 'TOST equiv. (\\%)', 'Prec. ok (\\%)'], cal_rows)
+
+    # 3. Load main campaign records + archived post-hoc diagnostics
     fa_path = camp_root / 'final_analysis.json'
     fr_path = camp_root / 'final_results.json'
     ma_path = camp_root / 'main_assessment_results.json'
     tf_path = camp_root / 'timed_freeze.json'
     ra_path = camp_root / 'response_analysis.json'
     ts_path = camp_root / 'timing_summary.json'
+    ph_path = ext_root / 'campaign_posthoc_diagnostics.json'
 
     fa = _read(fa_path)
     fr = _read(fr_path)
@@ -260,6 +511,8 @@ def emit_extension(root: Path, out: Path, metric, table, save_figure):
     tf = _read(tf_path)
     ra = _read(ra_path)
     ts = _read(ts_path)
+    ph = _read(ph_path)
+    assert ph['retraining_performed'] is False
 
     metric('CFinalRecords', len(fr['records']), fr_path, 'len(records) in final_results.json', '.0f')
     metric('CDistinctModels', fr['distinct_models'], fr_path, 'distinct_models in final_results.json', '.0f')
@@ -291,7 +544,6 @@ def emit_extension(root: Path, out: Path, metric, table, save_figure):
         ds_rows.append([dlabel, task_str, n_search, n_assess, n_final, trees_cell, margin])
     table('c_datasets', ['Dataset', 'Task (loss)', 'Search', 'Assess.', 'Final', 'Trees', 'Margin'], ds_rows)
 
-    # Bike block units & hours for prose
     metric('CBikeBlockUnits', fa['task_details']['bike_sharing']['final_sample_bootstrap']['resampling_units'], fa_path, 'bike_sharing: 24-hour contiguous bootstrap blocks', '.0f', 'protocol')
     metric('CBikeBlockHours', 24.0, fa_path, 'bike_sharing: contiguous_blocks_24 block length in hours', '.0f', 'protocol')
 
@@ -319,10 +571,13 @@ def emit_extension(root: Path, out: Path, metric, table, save_figure):
         ])
     table('c_primary', ['Dataset', 'Mean diff.', 'Search SE', 'Final SE', '\\m{CIntervalLevel}\\% combined CI', '$p_{\\mathrm{Holm}}$', '$p_{\\mathrm{TOST}}$', 'Verdict'], prim_rows)
 
-    # 5. Secondary comparators, equal-wall-clock timed arms, baselines, and Tier-2 check (c_methods.tex)
+    # 5. Secondary comparators, equal-wall-clock timed arms, baselines, generalization gaps (c_methods.tex)
     by_final = defaultdict(list)
+    by_val = defaultdict(list)
     for r in fr['records']:
         by_final[(r['dataset'], r['budget_kind'], r['checkpoint'], r['method_id'])].append(float(r['test_loss']))
+        if r.get('selected_val_loss') is not None:
+            by_val[(r['dataset'], r['budget_kind'], r['checkpoint'], r['method_id'])].append(float(r['selected_val_loss']))
 
     by_tier2 = defaultdict(list)
     for r in ma['records']:
@@ -331,6 +586,15 @@ def emit_extension(root: Path, out: Path, metric, table, save_figure):
     for ds_id, dtag, _, _, fmt, _ in DATASETS:
         t2_diff = float(np.mean(by_tier2[(ds_id, 'fixed_fits', 112, 'Sequential_CCD_GP')]) - np.mean(by_tier2[(ds_id, 'fixed_fits', 112, 'Planned_CCD')]))
         metric(f'CTierTwo{dtag}Diff', t2_diff, ma_path, f'{ds_id}: Tier-2 main_assessment Sequential_CCD_GP minus Planned_CCD at cp=112', fmt)
+
+    # QSAR generalization gap macros reconstructed directly from final_results.json (Point 9)
+    for mid, mtag in [('Planned_CCD', 'Plan'), ('Sequential_CCD_GP', 'Seq'), ('Planned_LHS', 'PlanLhs'), ('Sequential_LHS_GP', 'SeqLhs')]:
+        for cp, cptag in [(28, 'Init'), (56, 'Mid'), (112, 'Max')]:
+            metric(f'CGenQsar{mtag}Val{cptag}', float(np.mean(by_val[('qsar_biodegradation', 'fixed_fits', cp, mid)])), fr_path, f'qsar {mid} cp={cp} mean selected_val_loss', '.5f')
+            metric(f'CGenQsar{mtag}Test{cptag}', float(np.mean(by_final[('qsar_biodegradation', 'fixed_fits', cp, mid)])), fr_path, f'qsar {mid} cp={cp} mean test_loss', '.5f')
+    qsar_lin = float(np.mean(by_final[('qsar_biodegradation', 'untuned', None, 'Baseline_Linear')]))
+    metric('CGenQsarPlanLinDiff', float(np.mean(by_final[('qsar_biodegradation', 'fixed_fits', 112, 'Planned_CCD')])) - qsar_lin, fr_path, 'qsar Planned_CCD minus Baseline_Linear test_loss', '+.5f')
+    metric('CGenQsarSeqLinDiff', float(np.mean(by_final[('qsar_biodegradation', 'fixed_fits', 112, 'Sequential_CCD_GP')])) - qsar_lin, fr_path, 'qsar Sequential_CCD_GP minus Baseline_Linear test_loss', '+.5f')
 
     timed_by_dm = defaultdict(list)
     for r in tf['records']:
@@ -372,42 +636,141 @@ def emit_extension(root: Path, out: Path, metric, table, save_figure):
 
     table('c_methods', ['Arm / baseline', 'Abalone (RMSE)', 'Bike (RMSE)', 'MAGIC (F1 loss)', 'QSAR (F1 loss)'], meth_rows)
 
-    # 6. Post-freeze response-surface fidelity + separated CPU timing (c_responses.tex)
+    # 6. Full post-freeze response-surface fidelity (Quad vs GP global+local + widths + paired wins) (Points 10 & 12)
     resp_by_dmsr = defaultdict(list)
+    resp_by_case = defaultdict(dict)
     for panel in ra['panels']:
         ds_id = panel['dataset_id']
         for a in panel['assessments']:
             for reg, rv in a['regions'].items():
                 resp_by_dmsr[(ds_id, a['method_id'], a['surrogate'], reg)].append(rv)
+                resp_by_case[(ds_id, a['method_id'], reg, a['case_id'])][a['surrogate']] = rv
 
+    resp_rows = []
+    for ds_id, dtag, dlabel, _, fmt, _ in DATASETS:
+        for i, (method_id, mtag, mlabel) in enumerate([('Planned_CCD', 'Plan', 'Planned CCD'), ('Sequential_CCD_GP', 'Seq', 'Seq. CCD--GP')]):
+            qg = float(np.mean([v['rmse'] for v in resp_by_dmsr[(ds_id, method_id, 'quadratic', 'global')]]))
+            ql = float(np.mean([v['rmse'] for v in resp_by_dmsr[(ds_id, method_id, 'quadratic', 'local')]]))
+            gg = float(np.mean([v['rmse'] for v in resp_by_dmsr[(ds_id, method_id, 'gp', 'global')]]))
+            gl = float(np.mean([v['rmse'] for v in resp_by_dmsr[(ds_id, method_id, 'gp', 'local')]]))
+            clat = 100.0 * float(np.mean([v['coverage95_latent_mean'] for v in resp_by_dmsr[(ds_id, method_id, 'gp', 'global')]]))
+            crep = 100.0 * float(np.mean([v['coverage95_replicate_mean'] for v in resp_by_dmsr[(ds_id, method_id, 'gp', 'global')]]))
+            qcrep = 100.0 * float(np.mean([v['coverage95_replicate_mean'] for v in resp_by_dmsr[(ds_id, method_id, 'quadratic', 'global')]]))
+            gw_lat = float(np.mean([v['mean_width95_latent_mean'] for v in resp_by_dmsr[(ds_id, method_id, 'gp', 'global')]]))
+            gw_rep = float(np.mean([v['mean_width95_replicate_mean'] for v in resp_by_dmsr[(ds_id, method_id, 'gp', 'global')]]))
+            qw_rep = float(np.mean([v['mean_width95_replicate_mean'] for v in resp_by_dmsr[(ds_id, method_id, 'quadratic', 'global')]]))
+
+            # Paired GP minus Quad RMSE differences
+            g_diffs = [
+                v['gp']['rmse'] - v['quadratic']['rmse']
+                for (d_, m_, reg_, _), v in resp_by_case.items()
+                if d_ == ds_id and m_ == method_id and reg_ == 'global' and 'gp' in v and 'quadratic' in v
+            ]
+            l_diffs = [
+                v['gp']['rmse'] - v['quadratic']['rmse']
+                for (d_, m_, reg_, _), v in resp_by_case.items()
+                if d_ == ds_id and m_ == method_id and reg_ == 'local' and 'gp' in v and 'quadratic' in v
+            ]
+            metric(f'CResp{dtag}{mtag}QuadCovRep', qcrep, ra_path, f'{ds_id} {method_id} quadratic global 95% replicate coverage', '.1f')
+            metric(f'CResp{dtag}{mtag}QuadWRep', qw_rep, ra_path, f'{ds_id} {method_id} quadratic global 95% replicate width', fmt)
+            metric(f'CResp{dtag}{mtag}GpQuadGPct', 100.0 * float(np.mean(g_diffs)) / qg, ra_path, f'{ds_id} {method_id} GP vs Quad global RMSE pct change', '+.1f')
+            metric(f'CResp{dtag}{mtag}GpQuadGWins', sum(x < 0 for x in g_diffs), ra_path, f'{ds_id} {method_id} GP wins vs Quad global', '.0f')
+            metric(f'CResp{dtag}{mtag}GpQuadLPct', 100.0 * float(np.mean(l_diffs)) / ql, ra_path, f'{ds_id} {method_id} GP vs Quad local RMSE pct change', '+.1f')
+            metric(f'CResp{dtag}{mtag}GpQuadLWins', sum(x < 0 for x in l_diffs), ra_path, f'{ds_id} {method_id} GP wins vs Quad local', '.0f')
+
+            resp_rows.append([
+                dlabel if i == 0 else '',
+                mlabel,
+                metric(f'CResp{dtag}{mtag}QuadG', qg, ra_path, f'{ds_id} {method_id} quadratic global RMSE', fmt),
+                metric(f'CResp{dtag}{mtag}QuadL', ql, ra_path, f'{ds_id} {method_id} quadratic local RMSE', fmt),
+                metric(f'CResp{dtag}{mtag}GpG', gg, ra_path, f'{ds_id} {method_id} GP global RMSE', fmt),
+                metric(f'CResp{dtag}{mtag}GpL', gl, ra_path, f'{ds_id} {method_id} GP local RMSE', fmt),
+                metric(f'CResp{dtag}{mtag}CovLat', clat, ra_path, f'{ds_id} {method_id} GP global 95% latent coverage', '.1f') + '\\% / '
+                + metric(f'CResp{dtag}{mtag}CovRep', crep, ra_path, f'{ds_id} {method_id} GP global 95% replicate coverage', '.1f') + '\\%',
+                metric(f'CResp{dtag}{mtag}GpWLat', gw_lat, ra_path, f'{ds_id} {method_id} GP global 95% latent width', fmt) + ' / '
+                + metric(f'CResp{dtag}{mtag}GpWRep', gw_rep, ra_path, f'{ds_id} {method_id} GP global 95% replicate width', fmt),
+            ])
+        sc_ps = ph['surrogate_comparison'][ds_id]['planned_minus_seq_gp_global']
+        metric(f'CResp{dtag}PlanSeqGpGWins', sc_ps['planned_wins'], ph_path, f'{ds_id}: Planned_CCD wins over Sequential_CCD_GP on GP global RMSE (of 32)', '.0f')
+
+    table('c_responses', ['Dataset', 'Arm', 'Quad. glob.', 'Quad. loc.', 'GP glob.', 'GP loc.', 'GP cov. (lat./rep.)', 'GP width (lat./rep.)'], resp_rows)
+
+    # 6b. Coded-space design-geometry table (Point 11)
+    metric('CGeomRadHalf', 0.5, ph_path, 'coded-space concentration radius 0.5', '.1f', 'protocol')
+    metric('CGeomRadOne', 1.0, ph_path, 'coded-space concentration radius 1.0', '.1f', 'protocol')
+    geom_rows = []
+    for ds_id, dtag, dlabel, _, _, _ in DATASETS:
+        gd = ph['design_geometry'][ds_id]
+        rho_f = metric(f'CGeom{dtag}RhoFill', gd['spearman_fill_vs_gp_global_rmse'], ph_path, f'{ds_id}: spearman(fill_distance, gp_global_rmse)', '+.3f')
+        metric(f'CGeom{dtag}RhoPanel', gd['spearman_panel_dist_vs_gp_global_rmse'], ph_path, f'{ds_id}: spearman(panel_dist, gp_global_rmse)', '+.3f')
+        for i, (method_id, mtag, mlabel) in enumerate([('Planned_CCD', 'Plan', 'Planned CCD'), ('Sequential_CCD_GP', 'Seq', 'Seq. CCD--GP')]):
+            ga = gd['arms'][method_id]
+            geom_rows.append([
+                dlabel if i == 0 else '',
+                mlabel,
+                metric(f'CGeom{dtag}{mtag}Fill', ga['fill_distance'], ph_path, f'{ds_id} {method_id} fill_distance', '.3f'),
+                metric(f'CGeom{dtag}{mtag}GlobDist', ga['mean_dist_global_panel'], ph_path, f'{ds_id} {method_id} mean_dist_global_panel', '.3f'),
+                metric(f'CGeom{dtag}{mtag}LocDist', ga['mean_dist_local_panel'], ph_path, f'{ds_id} {method_id} mean_dist_local_panel', '.3f'),
+                metric(f'CGeom{dtag}{mtag}ConcHalf', 100.0 * ga['infill_frac_within_0_5'], ph_path, f'{ds_id} {method_id} infill pct within 0.5', '.1f'),
+                metric(f'CGeom{dtag}{mtag}ConcOne', 100.0 * ga['infill_frac_within_1_0'], ph_path, f'{ds_id} {method_id} infill pct within 1.0', '.1f'),
+                metric(f'CGeom{dtag}{mtag}Bnd', 100.0 * ga['infill_boundary_frac'], ph_path, f'{ds_id} {method_id} infill boundary pct', '.1f'),
+                ('$' + rho_f + '$') if i == 0 else '',
+            ])
+    table(
+        'c_geometry',
+        ['Dataset', 'Arm', 'Fill dist.', 'Glob. dist.', 'Loc. dist.', 'Infill $\\le\\m{CGeomRadHalf}$ (\\%)', 'Infill $\\le\\m{CGeomRadOne}$ (\\%)', 'Bnd. (\\%)', '$\\rho_{\\mathrm{fill}}$'],
+        geom_rows,
+    )
+
+    # 6c. Equal-wall-clock paired inference, throughput/overhead & separated CPU latency table (Points 8 & 13)
     lat_by_dm = defaultdict(list)
     for r in fr['records']:
         if r['budget_kind'] == 'fixed_fits' and r['checkpoint'] == 112 and r['method_id'] in ('Planned_CCD', 'Sequential_CCD_GP'):
             sess = ts['models'][r['model_key']]
             lat_by_dm[(r['dataset'], r['method_id'])].append(float(np.median([x['median_us'] for x in sess])))
 
-    resp_rows = []
+    tl_rows = []
     for ds_id, dtag, dlabel, _, fmt, _ in DATASETS:
-        for i, (method_id, mtag, mlabel) in enumerate([('Planned_CCD', 'Plan', 'Planned CCD'), ('Sequential_CCD_GP', 'Seq', 'Seq. CCD--GP')]):
-            qg = float(np.mean([v['rmse'] for v in resp_by_dmsr[(ds_id, method_id, 'quadratic', 'global')]]))
-            gg = float(np.mean([v['rmse'] for v in resp_by_dmsr[(ds_id, method_id, 'gp', 'global')]]))
-            gl = float(np.mean([v['rmse'] for v in resp_by_dmsr[(ds_id, method_id, 'gp', 'local')]]))
-            clat = 100.0 * float(np.mean([v['coverage95_latent_mean'] for v in resp_by_dmsr[(ds_id, method_id, 'gp', 'global')]]))
-            crep = 100.0 * float(np.mean([v['coverage95_replicate_mean'] for v in resp_by_dmsr[(ds_id, method_id, 'gp', 'global')]]))
-            lat_mean = float(np.mean(lat_by_dm[(ds_id, method_id)]))
-            resp_rows.append([
-                dlabel if i == 0 else '',
-                mlabel,
-                metric(f'CResp{dtag}{mtag}QuadG', qg, ra_path, f'{ds_id} {method_id} quadratic global RMSE', fmt),
-                metric(f'CResp{dtag}{mtag}GpG', gg, ra_path, f'{ds_id} {method_id} GP global RMSE', fmt),
-                metric(f'CResp{dtag}{mtag}GpL', gl, ra_path, f'{ds_id} {method_id} GP local RMSE', fmt),
-                metric(f'CResp{dtag}{mtag}CovLat', clat, ra_path, f'{ds_id} {method_id} GP global 95% latent coverage', '.1f') + '\\% / '
-                + metric(f'CResp{dtag}{mtag}CovRep', crep, ra_path, f'{ds_id} {method_id} GP global 95% replicate coverage', '.1f') + '\\%',
-                metric(f'CLat{dtag}{mtag}', lat_mean, ts_path, f'{ds_id} {method_id} mean 3-session CPU median latency us', '.1f'),
-            ])
-    table('c_responses', ['Dataset', 'Arm', 'Quad. global', 'GP global', 'GP local', 'GP cov. (lat./rep.)', 'CPU ($\\mu$s)'], resp_rows)
+        ta = ph['timed_analysis'][ds_id]
+        la = ph['latency_analysis'][ds_id]
+        metric(f'CLat{dtag}Plan', float(np.mean(lat_by_dm[(ds_id, 'Planned_CCD')])), ts_path, f'{ds_id} Planned_CCD mean 3-session CPU median latency us', '.1f')
+        metric(f'CLat{dtag}Seq', float(np.mean(lat_by_dm[(ds_id, 'Sequential_CCD_GP')])), ts_path, f'{ds_id} Sequential_CCD_GP mean 3-session CPU median latency us', '.1f')
+        metric(f'CLat{dtag}PlanMed', la['planned']['median_us'], ts_path, f'{ds_id} Planned_CCD median latency us', '.1f')
+        metric(f'CLat{dtag}SeqMed', la['sequential']['median_us'], ts_path, f'{ds_id} Sequential_CCD_GP median latency us', '.1f')
+        metric(f'CLat{dtag}PlanPnf', la['planned']['p95_us'], ts_path, f'{ds_id} Planned_CCD p95 latency us', '.1f')
+        metric(f'CLat{dtag}SeqPnf', la['sequential']['p95_us'], ts_path, f'{ds_id} Sequential_CCD_GP p95 latency us', '.1f')
+        metric(f'CLat{dtag}DiffPct', la['seq_minus_planned_us']['pct_change'], ts_path, f'{ds_id} Seq minus Plan CPU latency pct change', '+.2f')
+        metric(f'CLat{dtag}SessSdPlan', la['planned']['mean_session_sd_us'], ts_path, f'{ds_id} Planned_CCD session repeatability SD us', '.1f')
+        metric(f'CLat{dtag}SessSdSeq', la['sequential']['mean_session_sd_us'], ts_path, f'{ds_id} Sequential_CCD_GP session repeatability SD us', '.1f')
+        metric(f'CTimed{dtag}PVal', ta['p_raw_search_only'], ph_path, f'{ds_id} timed search-conditional p-value', '.4f')
+        metric(f'CTimed{dtag}PropSec', ta['mean_total_proposal_s_seq'], ph_path, f'{ds_id} timed mean total GP proposal seconds', '.2f')
+        metric(f'CTimed{dtag}EvalDepthPlan', ta['mean_evaluated_depth_plan'], ph_path, f'{ds_id} timed Planned_CCD mean evaluated depth', '.2f')
+        metric(f'CTimed{dtag}EvalDepthSeq', ta['mean_evaluated_depth_seq'], ph_path, f'{ds_id} timed Sequential_CCD_GP mean evaluated depth', '.2f')
 
-    # 7. Deterministic vector figures (all rounded to 1e-8 for cross-platform byte equality)
+        t_diff = metric(f'CTimed{dtag}Diff', ta['mean_diff'], fr_path, f'{ds_id} timed Seq minus Plan mean test_loss', '+' + fmt)
+        t_lo = metric(f'CTimed{dtag}CiLo', ta['ci95_search_only'][0], fr_path, f'{ds_id} timed search-conditional CI95 low', '+' + fmt)
+        t_hi = metric(f'CTimed{dtag}CiHi', ta['ci95_search_only'][1], fr_path, f'{ds_id} timed search-conditional CI95 high', '+' + fmt)
+        l_diff = metric(f'CLat{dtag}Diff', la['seq_minus_planned_us']['mean'], ts_path, f'{ds_id} paired Seq minus Plan CPU latency us', '+.2f')
+        l_lo = metric(f'CLat{dtag}DiffLo', la['seq_minus_planned_us']['ci95_search_only'][0], ts_path, f'{ds_id} paired CPU latency CI95 low us', '+.2f')
+        l_hi = metric(f'CLat{dtag}DiffHi', la['seq_minus_planned_us']['ci95_search_only'][1], ts_path, f'{ds_id} paired CPU latency CI95 high us', '+.2f')
+
+        tl_rows.append([
+            dlabel,
+            f'${t_diff}$ $[{t_lo},\\,{t_hi}]$',
+            '$' + metric(f'CTimed{dtag}EvalDiff', ta['eligible_evals_diff']['mean'], tf_path, f'{ds_id} timed eligible eval diff Seq minus Plan', '+.2f') + '$',
+            metric(f'CTimed{dtag}PropPct', ta['proposal_share_pct_seq'], ph_path, f'{ds_id} timed GP proposal share pct', '.2f'),
+            '$' + metric(f'CTimed{dtag}DepthRho', ta['spearman_eval_depth_vs_eligible_evals'], ph_path, f'{ds_id} timed Spearman(eval_depth, eligible_evals)', '+.3f') + '$',
+            f'${l_diff}$ $[{l_lo},\\,{l_hi}]$',
+            metric(f'CLat{dtag}SessSdMean', 0.5 * (la['planned']['mean_session_sd_us'] + la['sequential']['mean_session_sd_us']), ts_path, f'{ds_id} mean session repeatability SD us', '.1f'),
+            '$' + metric(f'CLat{dtag}DepthDiff', la['seq_minus_planned_depth_mean'], fr_path, f'{ds_id} selected max_depth Seq minus Plan', '+.2f') + '$',
+        ])
+    table(
+        'c_timed_latency',
+        ['Dataset', 'Timed diff. (\\m{CIntervalLevel}\\% CI)', 'Eval. $\\Delta$', 'GP prop. (\\%)', 'Depth $\\rho$', 'CPU lat. $\\Delta$ (\\m{CIntervalLevel}\\% CI, $\\mu$s)', 'Sess. SD', 'Depth $\\Delta$'],
+        tl_rows,
+    )
+
+    # 7. Deterministic vector figures (all rounded to 1e-8, explicit loc=, rational markers ONLY)
     rc = {'font.size': 9.5, 'axes.spines.top': False, 'axes.spines.right': False, 'savefig.bbox': 'tight', 'pdf.compression': 0}
 
     # Figure C1: Experiment B Oracle Mechanisms
@@ -455,9 +818,85 @@ def emit_extension(root: Path, out: Path, metric, table, save_figure):
         ax2.legend(loc='upper right', fontsize=8, frameon=False)
         save_figure(fig, 'phase_c_oracles.pdf', list(oracle_paths.values()))
 
-    # Figure C2: Margin-Normalized Primary Confirmatory Forest Plot
+    # Figure C1b: Fresh 2x2 GP Stabilization Factorial Ablation & Length-Scale Diagnostics (Points 2 & 3)
     with plt.rc_context(rc):
-        fig, ax = plt.subplots(figsize=(9.8, 3.8))
+        fig, axes = plt.subplots(1, 2, figsize=(10.6, 3.9))
+        ax = axes[0]
+        m_specs = [
+            ('true_regret', 'Regret'),
+            ('global_latent_rmse', 'Global\nRMSE'),
+            ('local_latent_rmse', 'Local\nRMSE'),
+            ('shap_value_rmse', 'SHAP\nRMSE'),
+            ('sobol_median', 'Sobol\n(median)'),
+        ]
+        arm_cols = [
+            ('legacy', 'Legacy', '#b5523b'),
+            ('bounds_only', 'Bounds only', '#e08b3c'),
+            ('restarts_only', 'Restarts only', '#7b61a8'),
+            ('stabilized', 'Stabilized (both)', '#27856c'),
+        ]
+        x = np.arange(len(m_specs))
+        w = 0.2
+        for idx, (aid, alabel, col) in enumerate(arm_cols):
+            vals = _display([sobol_meds[aid] if mk == 'sobol_median' else fs_abl[mk]['arm_means'][aid] for mk, _ in m_specs])
+            ax.bar(x + (idx - 1.5) * w, vals, width=w, color=col, label=alabel)
+        ax.set_xticks(x, [lbl for _, lbl in m_specs], fontsize=8.5)
+        ax.set_ylabel('Mean error across 100 fresh instances')
+        ax.set_title('2x2 factorial GP stabilization ablation')
+        ax.legend(loc='upper right', fontsize=7.8, frameon=False)
+
+        ax2 = axes[1]
+        y_pos = np.arange(len(arm_cols))[::-1]
+        for idx, (aid, alabel, col) in enumerate(arm_cols):
+            q = ls_diag[aid]['min_ls_quantiles']
+            y = float(y_pos[idx])
+            q10, q25, q50, q75, q90 = _display([q['q10'], q['q25'], q['median'], q['q75'], q['q90']])
+            ax2.plot([q10, q90], [y, y], color=col, linewidth=1.6, zorder=2)
+            ax2.plot([q25, q75], [y, y], color=col, linewidth=5.5, solid_capstyle='butt', zorder=3)
+            ax2.scatter([q50], [y], color='#111111', marker='o', s=32, zorder=4)
+        ax2.axvline(0.05, color='#b5523b', linestyle=':', linewidth=1.2, label='Micro cutoff (0.05)')
+        ax2.axvline(0.10, color='#3566a1', linestyle='--', linewidth=1.2, label='Stabilized bound (0.10)')
+        ax2.set_xscale('log')
+        ax2.set_yticks(y_pos, [lbl for _, lbl, _ in arm_cols])
+        ax2.set_xlabel('Learned min ARD length scale (log; q10-q90, IQR, median)')
+        ax2.set_title('Bound-independent length-scale distribution')
+        ax2.legend(loc='lower left', fontsize=7.8, frameon=True, facecolor='white', framealpha=0.9)
+        save_figure(fig, 'phase_c_ablation.pdf', [abl_path])
+
+    # Figure C1c: Disaggregated Experiment B Confirmation Regret by Structure and Noise Regime (Point 16)
+    with plt.rc_context(rc):
+        fig, axes = plt.subplots(1, 2, figsize=(10.6, 3.8))
+        w = 0.25
+        m_bars = [
+            ('Planned_CCD', 'Planned CCD', '#3566a1'),
+            ('Sequential_CCD_GP', 'Seq. CCD-GP', '#d47b26'),
+            ('Sequential_LHS_GP', 'Seq. LHS-GP', '#27856c'),
+        ]
+        ax = axes[0]
+        x1 = np.arange(len(ORACLE_CASES))
+        for idx, (mid, mlabel, col) in enumerate(m_bars):
+            vals = _display([case_regrets[cid][mid] for cid, _, _ in ORACLE_CASES])
+            ax.bar(x1 + (idx - 1) * w, vals, width=w, color=col, label=mlabel)
+        ax.set_xticks(x1, ['Additive', 'Interaction', 'Interior\nshifted', 'Nonlinear', 'Threshold\n(discont.)'], fontsize=8.3)
+        ax.set_ylabel('Mean true regret (budget 112)')
+        ax.set_title('Oracle regret by response structure')
+        ax.legend(loc='upper right', fontsize=8, frameon=False)
+
+        ax2 = axes[1]
+        x2 = np.arange(len(ORACLE_REGIMES))
+        for idx, (mid, mlabel, col) in enumerate(m_bars):
+            vals = _display([regime_regrets[rid][mid] for rid, _, _ in ORACLE_REGIMES])
+            ax2.bar(x2 + (idx - 1) * w, vals, width=w, color=col, label=mlabel)
+        ax2.set_xticks(x2, ['Noiseless', 'Low\nnoise', 'High\nnoise', 'Hetero-\nscedastic'], fontsize=8.5)
+        ax2.set_ylim(0, 0.46)
+        ax2.set_ylabel('Mean true regret (budget 112)')
+        ax2.set_title('Oracle regret by evaluation noise regime')
+        ax2.legend(loc='upper center', ncol=3, fontsize=7.6, frameon=False)
+        save_figure(fig, 'phase_c_oracle_regimes.pdf', [oracle_paths['Confirm']])
+
+    # Figure C2: Margin-Normalized Primary Confirmatory Forest Plot (fixed-fit + equal-wall-clock CI, rational markers)
+    with plt.rc_context(rc):
+        fig, ax = plt.subplots(figsize=(9.8, 4.0))
         ax.axvspan(-1.0, 1.0, color='#e6f0fa', alpha=0.85, zorder=0, label='Frozen practical margin ($\\pm 1$ margin)')
         ax.axvline(0.0, color='#222222', linestyle='--', linewidth=1.0, zorder=1)
         ax.axvline(-1.0, color='#6c8ebf', linestyle=':', linewidth=0.9, zorder=1)
@@ -467,27 +906,30 @@ def emit_extension(root: Path, out: Path, metric, table, save_figure):
         for idx, (ds_id, _, dlabel, _, _, _) in enumerate(DATASETS):
             y = float(ypos[idx])
             pf = fa['primary_family_holm'][ds_id]
+            ta = ph['timed_analysis'][ds_id]
             margin = float(pf['practical_margin'])
             mean_n = float(_display(pf['mean_difference'] / margin))
             c_lo, c_hi = _display([pf['ci95_combined'][0] / margin, pf['ci95_combined'][1] / margin])
             s_lo, s_hi = _display([pf['ci95_search_only'][0] / margin, pf['ci95_search_only'][1] / margin])
             f_lo, f_hi = _display([pf['ci95_final_sample_only'][0] / margin, pf['ci95_final_sample_only'][1] / margin])
+            tm_n = float(_display(ta['mean_diff'] / margin))
+            tm_lo, tm_hi = _display([ta['ci95_search_only'][0] / margin, ta['ci95_search_only'][1] / margin])
             t2_n = float(_display((np.mean(by_tier2[(ds_id, 'fixed_fits', 112, 'Sequential_CCD_GP')]) - np.mean(by_tier2[(ds_id, 'fixed_fits', 112, 'Planned_CCD')])) / margin))
-            tm_n = float(_display((np.mean(by_final[(ds_id, 'wall_clock', None, 'Sequential_CCD_GP__timed')]) - np.mean(by_final[(ds_id, 'wall_clock', None, 'Planned_CCD__timed')])) / margin))
 
-            ax.plot([c_lo, c_hi], [y, y], color='#1f4e79', linewidth=3.0, solid_capstyle='round', zorder=3, label='Combined 95% CI' if idx == 0 else None)
-            ax.plot([s_lo, s_hi], [y + 0.17, y + 0.17], color='#d47b26', linewidth=1.5, zorder=2, label='Search-only 95% CI' if idx == 0 else None)
-            ax.plot([f_lo, f_hi], [y - 0.17, y - 0.17], color='#27856c', linewidth=1.5, zorder=2, label='Final-sample 95% CI' if idx == 0 else None)
-            ax.scatter([mean_n], [y], color='#1f4e79', s=46, zorder=4)
-            ax.scatter([t2_n], [y + 0.17], color='#7b61a8', marker='D', s=24, zorder=4, label='Tier-2 assessment mean' if idx == 0 else None)
-            ax.scatter([tm_n], [y - 0.17], color='#b5523b', marker='s', s=24, zorder=4, label='Equal wall-clock mean' if idx == 0 else None)
+            ax.plot([c_lo, c_hi], [y, y], color='#1f4e79', linewidth=3.0, solid_capstyle='round', zorder=3, label='Combined 95% CI (fixed-fit)' if idx == 0 else None)
+            ax.plot([s_lo, s_hi], [y + 0.16, y + 0.16], color='#d47b26', linewidth=1.5, zorder=2, label='Search-only 95% CI' if idx == 0 else None)
+            ax.plot([f_lo, f_hi], [y - 0.16, y - 0.16], color='#27856c', linewidth=1.5, zorder=2, label='Final-sample 95% CI' if idx == 0 else None)
+            ax.plot([tm_lo, tm_hi], [y - 0.30, y - 0.30], color='#b5523b', linewidth=1.3, linestyle='--', zorder=2, label='Equal wall-clock 95% CI (search-only)' if idx == 0 else None)
+            ax.scatter([mean_n], [y], color='#1f4e79', marker='o', s=44, zorder=4)
+            ax.scatter([t2_n], [y + 0.16], color='#7b61a8', marker='^', s=32, zorder=4, label='Tier-2 assessment mean' if idx == 0 else None)
+            ax.scatter([tm_n], [y - 0.30], color='#b5523b', marker='s', s=26, zorder=4)
 
         ax.set_yticks(ypos, [d[2] for d in DATASETS])
-        ax.set_xlim(-1.6, 3.6)
+        ax.set_xlim(-3.45, 3.8)
         ax.set_xlabel('Normalized difference: (Sequential CCD-GP minus Planned CCD) / frozen margin   [negative favors GP]')
         ax.set_title('Confirmatory primary family: margin-normalized contrasts and uncertainty decomposition')
-        ax.legend(loc='upper right', fontsize=8, ncol=1, frameon=True, facecolor='white', framealpha=0.95)
-        save_figure(fig, 'phase_c_forest.pdf', [fa_path, fr_path, ma_path])
+        ax.legend(loc='upper right', fontsize=7.6, ncol=1, frameon=True, facecolor='white', framealpha=0.95)
+        save_figure(fig, 'phase_c_forest.pdf', [fa_path, fr_path, ma_path, ph_path])
 
     # Figure C3: Nested Checkpoint Trajectories across the 4 Real Datasets
     with plt.rc_context(rc):
@@ -520,17 +962,18 @@ def emit_extension(root: Path, out: Path, metric, table, save_figure):
         axes[0, 0].legend(fontsize=7.5, loc='upper right', frameon=True, facecolor='white', framealpha=0.85)
         save_figure(fig, 'phase_c_checkpoints.pdf', [fr_path])
 
-    # Figure C4: Post-Freeze Response-Surface Fidelity and Dual 95% Coverage
+    # Figure C4: Post-Freeze Response-Surface Fidelity (Quad & GP global+local) and Dual Coverage
     with plt.rc_context(rc):
-        fig, axes = plt.subplots(1, 2, figsize=(10.4, 3.8))
+        fig, axes = plt.subplots(1, 2, figsize=(10.6, 3.9))
         x = np.arange(len(DATASETS))
-        w = 0.2
+        w = 0.16
         ax = axes[0]
         bars = [
-            ('Planned_CCD', 'quadratic', 'global', 'Planned CCD (Quad. global)', '#9ecae1'),
-            ('Planned_CCD', 'gp', 'global', 'Planned CCD (GP global)', '#3566a1'),
-            ('Sequential_CCD_GP', 'gp', 'global', 'Seq. CCD-GP (GP global)', '#f4a582'),
-            ('Sequential_CCD_GP', 'gp', 'local', 'Seq. CCD-GP (GP local)', '#d47b26'),
+            ('Planned_CCD', 'quadratic', 'global', 'Planned Quad. global', '#9ecae1'),
+            ('Planned_CCD', 'gp', 'global', 'Planned GP global', '#3566a1'),
+            ('Sequential_CCD_GP', 'quadratic', 'local', 'Seq. Quad. local', '#fdae6b'),
+            ('Sequential_CCD_GP', 'gp', 'global', 'Seq. GP global', '#e6550d'),
+            ('Sequential_CCD_GP', 'gp', 'local', 'Seq. GP local', '#27856c'),
         ]
         for idx, (mid, surr, reg, blabel, col) in enumerate(bars):
             vals = []
@@ -538,27 +981,28 @@ def emit_extension(root: Path, out: Path, metric, table, save_figure):
                 denom = float(np.mean([v['rmse'] for v in resp_by_dmsr[(ds_id, 'Planned_CCD', 'quadratic', 'global')]]))
                 num = float(np.mean([v['rmse'] for v in resp_by_dmsr[(ds_id, mid, surr, reg)]]))
                 vals.append(num / denom)
-            ax.bar(x + (idx - 1.5) * w, _display(vals), width=w, color=col, label=blabel)
+            ax.bar(x + (idx - 2.0) * w, _display(vals), width=w, color=col, label=blabel)
         ax.axhline(1.0, color='#333333', linestyle='--', linewidth=0.9)
-        ax.set_ylim(0, 1.56)
+        ax.set_ylim(0, 1.62)
         ax.set_xticks(x, [d[2] for d in DATASETS], fontsize=8.5)
         ax.set_ylabel('RMSE / Planned-CCD quadratic global RMSE')
-        ax.set_title('Post-freeze surrogate error (relative scale)')
-        ax.legend(fontsize=7.3, loc='upper center', ncol=2, frameon=False)
+        ax.set_title('Post-freeze surrogate error (global and local)')
+        ax.legend(fontsize=7.1, loc='upper center', ncol=2, frameon=False)
 
         ax2 = axes[1]
+        w2 = 0.2
         cov_bars = [
-            ('Planned_CCD', 'coverage95_latent_mean', 'Planned CCD (latent mean)', '#6baed6'),
-            ('Planned_CCD', 'coverage95_replicate_mean', 'Planned CCD (future replicate)', '#2171b5'),
-            ('Sequential_CCD_GP', 'coverage95_latent_mean', 'Seq. CCD-GP (latent mean)', '#fdae6b'),
-            ('Sequential_CCD_GP', 'coverage95_replicate_mean', 'Seq. CCD-GP (future replicate)', '#d94801'),
+            ('Planned_CCD', 'coverage95_latent_mean', 'Planned GP (latent)', '#6baed6'),
+            ('Planned_CCD', 'coverage95_replicate_mean', 'Planned GP (3-rep.)', '#2171b5'),
+            ('Sequential_CCD_GP', 'coverage95_latent_mean', 'Seq. GP (latent)', '#fdae6b'),
+            ('Sequential_CCD_GP', 'coverage95_replicate_mean', 'Seq. GP (3-rep.)', '#d94801'),
         ]
         for idx, (mid, ckey, clabel, col) in enumerate(cov_bars):
             vals = [
                 100.0 * float(np.mean([v[ckey] for v in resp_by_dmsr[(ds_id, mid, 'gp', 'global')]]))
                 for ds_id, _, _, _, _, _ in DATASETS
             ]
-            ax2.bar(x + (idx - 1.5) * w, _display(vals), width=w, color=col, label=clabel)
+            ax2.bar(x + (idx - 1.5) * w2, _display(vals), width=w2, color=col, label=clabel)
         ax2.axhline(95.0, color='#222222', linestyle='--', linewidth=1.0)
         ax2.set_ylim(0, 128)
         ax2.set_xticks(x, [d[2] for d in DATASETS], fontsize=8.5)
@@ -566,3 +1010,45 @@ def emit_extension(root: Path, out: Path, metric, table, save_figure):
         ax2.set_title('Stabilized GP global dual interval coverage')
         ax2.legend(fontsize=7.3, loc='upper center', ncol=2, frameon=False)
         save_figure(fig, 'phase_c_responses.pdf', [ra_path])
+
+    # Figure C5: Design Geometry and Optimization vs Global Response-Modeling Trade-Off (Point 11)
+    with plt.rc_context(rc):
+        fig, axes = plt.subplots(1, 2, figsize=(10.6, 3.8))
+        ax = axes[0]
+        x = np.arange(len(DATASETS))
+        w = 0.2
+        g_bars = [
+            ('Planned_CCD', 'fill_distance', 'Planned: fill dist.', '#3566a1'),
+            ('Sequential_CCD_GP', 'fill_distance', 'Seq.: fill dist.', '#d47b26'),
+            ('Planned_CCD', 'mean_dist_global_panel', 'Planned: panel dist.', '#9ecae1'),
+            ('Sequential_CCD_GP', 'mean_dist_global_panel', 'Seq.: panel dist.', '#fdae6b'),
+        ]
+        for idx, (mid, gkey, glabel, col) in enumerate(g_bars):
+            vals = _display([ph['design_geometry'][ds_id]['arms'][mid][gkey] for ds_id, _, _, _, _, _ in DATASETS])
+            ax.bar(x + (idx - 1.5) * w, vals, width=w, color=col, label=glabel)
+        ax.set_xticks(x, [d[2] for d in DATASETS], fontsize=8.5)
+        ax.set_ylim(0, 1.42)
+        ax.set_ylabel('Coded-space Euclidean distance')
+        ax.set_title('Sampling geometry: coverage vs. adaptive concentration')
+        ax.legend(loc='upper center', ncol=2, fontsize=7.5, frameon=False)
+
+        ax2 = axes[1]
+        ax2.axvline(0.0, color='#222222', linestyle='--', linewidth=0.9)
+        ax2.axhline(1.0, color='#222222', linestyle='--', linewidth=0.9)
+        ds_markers = [('o', '#3566a1'), ('s', '#d47b26'), ('^', '#27856c'), ('P', '#b5523b')]
+        offsets = [(-0.10, 0.06), (0.06, -0.09), (0.06, 0.05), (-0.42, 0.08)]
+        for (ds_id, _, dlabel, _, _, _), (mk, col), (dx, dy) in zip(DATASETS, ds_markers, offsets):
+            pf = fa['primary_family_holm'][ds_id]
+            opt_norm = float(_display(pf['mean_difference'] / float(pf['practical_margin'])))
+            gg_plan = float(np.mean([v['rmse'] for v in resp_by_dmsr[(ds_id, 'Planned_CCD', 'gp', 'global')]]))
+            gg_seq = float(np.mean([v['rmse'] for v in resp_by_dmsr[(ds_id, 'Sequential_CCD_GP', 'gp', 'global')]]))
+            rmse_ratio = float(_display(gg_seq / gg_plan))
+            ax2.scatter([opt_norm], [rmse_ratio], color=col, marker=mk, s=75, zorder=4, label=dlabel)
+            ax2.annotate(dlabel, (opt_norm, rmse_ratio), xytext=(opt_norm + dx, rmse_ratio + dy), fontsize=8.2, color='#222222')
+        ax2.set_xlim(-1.15, 1.85)
+        ax2.set_ylim(0.92, 2.40)
+        ax2.set_xlabel('Optimization diff. (Seq. - Plan.) / margin  [left favors Seq.]')
+        ax2.set_ylabel('Global GP RMSE ratio (Seq. / Plan.)  [>1 favors Plan.]')
+        ax2.set_title('Optimization vs. global response-modeling trade-off')
+        ax2.legend(loc='upper right', fontsize=7.8, frameon=True, facecolor='white', framealpha=0.9)
+        save_figure(fig, 'phase_c_tradeoff.pdf', [fa_path, ra_path, ph_path])

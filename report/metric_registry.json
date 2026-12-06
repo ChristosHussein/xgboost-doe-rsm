@@ -3388,6 +3388,1399 @@
       "format": ".1f",
       "kind": "empirical"
     },
+    "COraCaseAddPlan": {
+      "value": 0.2642445231775805,
+      "source": "output/research_extension/oracle_mechanisms_confirm/oracle_mechanism_results.json",
+      "selector": "confirm case additive: Planned_CCD regret",
+      "format": ".4f",
+      "kind": "empirical"
+    },
+    "COraCaseAddSeq": {
+      "value": 0.04510763314173891,
+      "source": "output/research_extension/oracle_mechanisms_confirm/oracle_mechanism_results.json",
+      "selector": "confirm case additive: Sequential_CCD_GP regret",
+      "format": ".4f",
+      "kind": "empirical"
+    },
+    "COraCaseAddLhs": {
+      "value": 0.04034069220181946,
+      "source": "output/research_extension/oracle_mechanisms_confirm/oracle_mechanism_results.json",
+      "selector": "confirm case additive: Sequential_LHS_GP regret",
+      "format": ".4f",
+      "kind": "empirical"
+    },
+    "COraCaseAddDiff": {
+      "value": -0.2191368900358416,
+      "source": "output/research_extension/oracle_mechanisms_confirm/oracle_mechanism_results.json",
+      "selector": "confirm case additive: Seq minus Plan regret",
+      "format": "+.4f",
+      "kind": "empirical"
+    },
+    "COraCaseAddWins": {
+      "value": 20.0,
+      "source": "output/research_extension/oracle_mechanisms_confirm/oracle_mechanism_results.json",
+      "selector": "confirm case additive: Seq wins vs Plan",
+      "format": ".0f",
+      "kind": "empirical"
+    },
+    "COraCaseAddTotal": {
+      "value": 20.0,
+      "source": "output/research_extension/oracle_mechanisms_confirm/oracle_mechanism_results.json",
+      "selector": "confirm case additive: pair total",
+      "format": ".0f",
+      "kind": "protocol"
+    },
+    "COraCaseIntPlan": {
+      "value": 0.935565639306841,
+      "source": "output/research_extension/oracle_mechanisms_confirm/oracle_mechanism_results.json",
+      "selector": "confirm case interaction: Planned_CCD regret",
+      "format": ".4f",
+      "kind": "empirical"
+    },
+    "COraCaseIntSeq": {
+      "value": 0.2290469873162439,
+      "source": "output/research_extension/oracle_mechanisms_confirm/oracle_mechanism_results.json",
+      "selector": "confirm case interaction: Sequential_CCD_GP regret",
+      "format": ".4f",
+      "kind": "empirical"
+    },
+    "COraCaseIntLhs": {
+      "value": 0.24869842373972206,
+      "source": "output/research_extension/oracle_mechanisms_confirm/oracle_mechanism_results.json",
+      "selector": "confirm case interaction: Sequential_LHS_GP regret",
+      "format": ".4f",
+      "kind": "empirical"
+    },
+    "COraCaseIntDiff": {
+      "value": -0.7065186519905969,
+      "source": "output/research_extension/oracle_mechanisms_confirm/oracle_mechanism_results.json",
+      "selector": "confirm case interaction: Seq minus Plan regret",
+      "format": "+.4f",
+      "kind": "empirical"
+    },
+    "COraCaseIntWins": {
+      "value": 20.0,
+      "source": "output/research_extension/oracle_mechanisms_confirm/oracle_mechanism_results.json",
+      "selector": "confirm case interaction: Seq wins vs Plan",
+      "format": ".0f",
+      "kind": "empirical"
+    },
+    "COraCaseIntTotal": {
+      "value": 20.0,
+      "source": "output/research_extension/oracle_mechanisms_confirm/oracle_mechanism_results.json",
+      "selector": "confirm case interaction: pair total",
+      "format": ".0f",
+      "kind": "protocol"
+    },
+    "COraCaseShiftPlan": {
+      "value": 0.2191664603422287,
+      "source": "output/research_extension/oracle_mechanisms_confirm/oracle_mechanism_results.json",
+      "selector": "confirm case interior_shifted: Planned_CCD regret",
+      "format": ".4f",
+      "kind": "empirical"
+    },
+    "COraCaseShiftSeq": {
+      "value": 0.01264130073392078,
+      "source": "output/research_extension/oracle_mechanisms_confirm/oracle_mechanism_results.json",
+      "selector": "confirm case interior_shifted: Sequential_CCD_GP regret",
+      "format": ".4f",
+      "kind": "empirical"
+    },
+    "COraCaseShiftLhs": {
+      "value": 0.01296986164025391,
+      "source": "output/research_extension/oracle_mechanisms_confirm/oracle_mechanism_results.json",
+      "selector": "confirm case interior_shifted: Sequential_LHS_GP regret",
+      "format": ".4f",
+      "kind": "empirical"
+    },
+    "COraCaseShiftDiff": {
+      "value": -0.20652515960830792,
+      "source": "output/research_extension/oracle_mechanisms_confirm/oracle_mechanism_results.json",
+      "selector": "confirm case interior_shifted: Seq minus Plan regret",
+      "format": "+.4f",
+      "kind": "empirical"
+    },
+    "COraCaseShiftWins": {
+      "value": 20.0,
+      "source": "output/research_extension/oracle_mechanisms_confirm/oracle_mechanism_results.json",
+      "selector": "confirm case interior_shifted: Seq wins vs Plan",
+      "format": ".0f",
+      "kind": "empirical"
+    },
+    "COraCaseShiftTotal": {
+      "value": 20.0,
+      "source": "output/research_extension/oracle_mechanisms_confirm/oracle_mechanism_results.json",
+      "selector": "confirm case interior_shifted: pair total",
+      "format": ".0f",
+      "kind": "protocol"
+    },
+    "COraCaseNonlinPlan": {
+      "value": 0.3384086652921357,
+      "source": "output/research_extension/oracle_mechanisms_confirm/oracle_mechanism_results.json",
+      "selector": "confirm case nonlinear: Planned_CCD regret",
+      "format": ".4f",
+      "kind": "empirical"
+    },
+    "COraCaseNonlinSeq": {
+      "value": 0.05439244707324897,
+      "source": "output/research_extension/oracle_mechanisms_confirm/oracle_mechanism_results.json",
+      "selector": "confirm case nonlinear: Sequential_CCD_GP regret",
+      "format": ".4f",
+      "kind": "empirical"
+    },
+    "COraCaseNonlinLhs": {
+      "value": 0.06687069377995372,
+      "source": "output/research_extension/oracle_mechanisms_confirm/oracle_mechanism_results.json",
+      "selector": "confirm case nonlinear: Sequential_LHS_GP regret",
+      "format": ".4f",
+      "kind": "empirical"
+    },
+    "COraCaseNonlinDiff": {
+      "value": -0.2840162182188867,
+      "source": "output/research_extension/oracle_mechanisms_confirm/oracle_mechanism_results.json",
+      "selector": "confirm case nonlinear: Seq minus Plan regret",
+      "format": "+.4f",
+      "kind": "empirical"
+    },
+    "COraCaseNonlinWins": {
+      "value": 20.0,
+      "source": "output/research_extension/oracle_mechanisms_confirm/oracle_mechanism_results.json",
+      "selector": "confirm case nonlinear: Seq wins vs Plan",
+      "format": ".0f",
+      "kind": "empirical"
+    },
+    "COraCaseNonlinTotal": {
+      "value": 20.0,
+      "source": "output/research_extension/oracle_mechanisms_confirm/oracle_mechanism_results.json",
+      "selector": "confirm case nonlinear: pair total",
+      "format": ".0f",
+      "kind": "protocol"
+    },
+    "COraCaseThreshPlan": {
+      "value": 0.03741264042307672,
+      "source": "output/research_extension/oracle_mechanisms_confirm/oracle_mechanism_results.json",
+      "selector": "confirm case threshold: Planned_CCD regret",
+      "format": ".4f",
+      "kind": "empirical"
+    },
+    "COraCaseThreshSeq": {
+      "value": 0.009033584208597845,
+      "source": "output/research_extension/oracle_mechanisms_confirm/oracle_mechanism_results.json",
+      "selector": "confirm case threshold: Sequential_CCD_GP regret",
+      "format": ".4f",
+      "kind": "empirical"
+    },
+    "COraCaseThreshLhs": {
+      "value": 0.031868514087681196,
+      "source": "output/research_extension/oracle_mechanisms_confirm/oracle_mechanism_results.json",
+      "selector": "confirm case threshold: Sequential_LHS_GP regret",
+      "format": ".4f",
+      "kind": "empirical"
+    },
+    "COraCaseThreshDiff": {
+      "value": -0.028379056214478882,
+      "source": "output/research_extension/oracle_mechanisms_confirm/oracle_mechanism_results.json",
+      "selector": "confirm case threshold: Seq minus Plan regret",
+      "format": "+.4f",
+      "kind": "empirical"
+    },
+    "COraCaseThreshWins": {
+      "value": 11.0,
+      "source": "output/research_extension/oracle_mechanisms_confirm/oracle_mechanism_results.json",
+      "selector": "confirm case threshold: Seq wins vs Plan",
+      "format": ".0f",
+      "kind": "empirical"
+    },
+    "COraCaseThreshTotal": {
+      "value": 20.0,
+      "source": "output/research_extension/oracle_mechanisms_confirm/oracle_mechanism_results.json",
+      "selector": "confirm case threshold: pair total",
+      "format": ".0f",
+      "kind": "protocol"
+    },
+    "COraSmoothWins": {
+      "value": 80.0,
+      "source": "output/research_extension/oracle_mechanisms_confirm/oracle_mechanism_results.json",
+      "selector": "confirm smooth cases combined Seq wins vs Plan",
+      "format": ".0f",
+      "kind": "empirical"
+    },
+    "COraSmoothTotal": {
+      "value": 80.0,
+      "source": "output/research_extension/oracle_mechanisms_confirm/oracle_mechanism_results.json",
+      "selector": "confirm smooth cases combined pair total",
+      "format": ".0f",
+      "kind": "protocol"
+    },
+    "COraRegNoiselessPlan": {
+      "value": 0.3684449106714127,
+      "source": "output/research_extension/oracle_mechanisms_confirm/oracle_mechanism_results.json",
+      "selector": "confirm regime noiseless: Planned_CCD regret",
+      "format": ".4f",
+      "kind": "empirical"
+    },
+    "COraRegNoiselessSeq": {
+      "value": 0.042910776145882325,
+      "source": "output/research_extension/oracle_mechanisms_confirm/oracle_mechanism_results.json",
+      "selector": "confirm regime noiseless: Sequential_CCD_GP regret",
+      "format": ".4f",
+      "kind": "empirical"
+    },
+    "COraRegNoiselessLhs": {
+      "value": 0.04027024461589429,
+      "source": "output/research_extension/oracle_mechanisms_confirm/oracle_mechanism_results.json",
+      "selector": "confirm regime noiseless: Sequential_LHS_GP regret",
+      "format": ".4f",
+      "kind": "empirical"
+    },
+    "COraRegNoiselessDiff": {
+      "value": -0.3255341345255304,
+      "source": "output/research_extension/oracle_mechanisms_confirm/oracle_mechanism_results.json",
+      "selector": "confirm regime noiseless: Seq minus Plan regret",
+      "format": "+.4f",
+      "kind": "empirical"
+    },
+    "COraRegNoiselessWins": {
+      "value": 20.0,
+      "source": "output/research_extension/oracle_mechanisms_confirm/oracle_mechanism_results.json",
+      "selector": "confirm regime noiseless: Seq wins vs Plan",
+      "format": ".0f",
+      "kind": "empirical"
+    },
+    "COraRegNoiselessTotal": {
+      "value": 25.0,
+      "source": "output/research_extension/oracle_mechanisms_confirm/oracle_mechanism_results.json",
+      "selector": "confirm regime noiseless: pair total",
+      "format": ".0f",
+      "kind": "protocol"
+    },
+    "COraRegLowPlan": {
+      "value": 0.33857986948948493,
+      "source": "output/research_extension/oracle_mechanisms_confirm/oracle_mechanism_results.json",
+      "selector": "confirm regime low: Planned_CCD regret",
+      "format": ".4f",
+      "kind": "empirical"
+    },
+    "COraRegLowSeq": {
+      "value": 0.052746080158012916,
+      "source": "output/research_extension/oracle_mechanisms_confirm/oracle_mechanism_results.json",
+      "selector": "confirm regime low: Sequential_CCD_GP regret",
+      "format": ".4f",
+      "kind": "empirical"
+    },
+    "COraRegLowLhs": {
+      "value": 0.04991930818252687,
+      "source": "output/research_extension/oracle_mechanisms_confirm/oracle_mechanism_results.json",
+      "selector": "confirm regime low: Sequential_LHS_GP regret",
+      "format": ".4f",
+      "kind": "empirical"
+    },
+    "COraRegLowDiff": {
+      "value": -0.285833789331472,
+      "source": "output/research_extension/oracle_mechanisms_confirm/oracle_mechanism_results.json",
+      "selector": "confirm regime low: Seq minus Plan regret",
+      "format": "+.4f",
+      "kind": "empirical"
+    },
+    "COraRegLowWins": {
+      "value": 22.0,
+      "source": "output/research_extension/oracle_mechanisms_confirm/oracle_mechanism_results.json",
+      "selector": "confirm regime low: Seq wins vs Plan",
+      "format": ".0f",
+      "kind": "empirical"
+    },
+    "COraRegLowTotal": {
+      "value": 25.0,
+      "source": "output/research_extension/oracle_mechanisms_confirm/oracle_mechanism_results.json",
+      "selector": "confirm regime low: pair total",
+      "format": ".0f",
+      "kind": "protocol"
+    },
+    "COraRegHighPlan": {
+      "value": 0.3824811218309805,
+      "source": "output/research_extension/oracle_mechanisms_confirm/oracle_mechanism_results.json",
+      "selector": "confirm regime high: Planned_CCD regret",
+      "format": ".4f",
+      "kind": "empirical"
+    },
+    "COraRegHighSeq": {
+      "value": 0.11000826075991846,
+      "source": "output/research_extension/oracle_mechanisms_confirm/oracle_mechanism_results.json",
+      "selector": "confirm regime high: Sequential_CCD_GP regret",
+      "format": ".4f",
+      "kind": "empirical"
+    },
+    "COraRegHighLhs": {
+      "value": 0.1506648887292696,
+      "source": "output/research_extension/oracle_mechanisms_confirm/oracle_mechanism_results.json",
+      "selector": "confirm regime high: Sequential_LHS_GP regret",
+      "format": ".4f",
+      "kind": "empirical"
+    },
+    "COraRegHighDiff": {
+      "value": -0.27247286107106206,
+      "source": "output/research_extension/oracle_mechanisms_confirm/oracle_mechanism_results.json",
+      "selector": "confirm regime high: Seq minus Plan regret",
+      "format": "+.4f",
+      "kind": "empirical"
+    },
+    "COraRegHighWins": {
+      "value": 24.0,
+      "source": "output/research_extension/oracle_mechanisms_confirm/oracle_mechanism_results.json",
+      "selector": "confirm regime high: Seq wins vs Plan",
+      "format": ".0f",
+      "kind": "empirical"
+    },
+    "COraRegHighTotal": {
+      "value": 25.0,
+      "source": "output/research_extension/oracle_mechanisms_confirm/oracle_mechanism_results.json",
+      "selector": "confirm regime high: pair total",
+      "format": ".0f",
+      "kind": "protocol"
+    },
+    "COraRegHeteroPlan": {
+      "value": 0.3463324408416119,
+      "source": "output/research_extension/oracle_mechanisms_confirm/oracle_mechanism_results.json",
+      "selector": "confirm regime heteroscedastic: Planned_CCD regret",
+      "format": ".4f",
+      "kind": "empirical"
+    },
+    "COraRegHeteroSeq": {
+      "value": 0.07451244491518662,
+      "source": "output/research_extension/oracle_mechanisms_confirm/oracle_mechanism_results.json",
+      "selector": "confirm regime heteroscedastic: Sequential_CCD_GP regret",
+      "format": ".4f",
+      "kind": "empirical"
+    },
+    "COraRegHeteroLhs": {
+      "value": 0.07974410683185357,
+      "source": "output/research_extension/oracle_mechanisms_confirm/oracle_mechanism_results.json",
+      "selector": "confirm regime heteroscedastic: Sequential_LHS_GP regret",
+      "format": ".4f",
+      "kind": "empirical"
+    },
+    "COraRegHeteroDiff": {
+      "value": -0.2718199959264253,
+      "source": "output/research_extension/oracle_mechanisms_confirm/oracle_mechanism_results.json",
+      "selector": "confirm regime heteroscedastic: Seq minus Plan regret",
+      "format": "+.4f",
+      "kind": "empirical"
+    },
+    "COraRegHeteroWins": {
+      "value": 25.0,
+      "source": "output/research_extension/oracle_mechanisms_confirm/oracle_mechanism_results.json",
+      "selector": "confirm regime heteroscedastic: Seq wins vs Plan",
+      "format": ".0f",
+      "kind": "empirical"
+    },
+    "COraRegHeteroTotal": {
+      "value": 25.0,
+      "source": "output/research_extension/oracle_mechanisms_confirm/oracle_mechanism_results.json",
+      "selector": "confirm regime heteroscedastic: pair total",
+      "format": ".0f",
+      "kind": "protocol"
+    },
+    "CAblInstances": {
+      "value": 100.0,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "instance_count per arm",
+      "format": ".0f",
+      "kind": "protocol"
+    },
+    "CAblTotalTraj": {
+      "value": 500.0,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "total matched trajectories in fresh ablation suite",
+      "format": ".0f",
+      "kind": "protocol"
+    },
+    "CAblMaxDiscrep": {
+      "value": 1.5543122344752192e-15,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "max_oracle_shap_discrepancy",
+      "format": ".2e",
+      "kind": "empirical"
+    },
+    "CAblMicroCut": {
+      "value": 0.05,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "bound-independent micro length-scale cutoff",
+      "format": ".2f",
+      "kind": "protocol"
+    },
+    "CAblNearCut": {
+      "value": 0.105,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "common near-stabilized-floor cutoff",
+      "format": ".3f",
+      "kind": "protocol"
+    },
+    "CAblLegSobol": {
+      "value": 0.18956080105424497,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "legacy: sobol_total_rmse mean",
+      "format": ".4f",
+      "kind": "empirical"
+    },
+    "CAblLegSobolMed": {
+      "value": 0.13002698542661623,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "legacy: sobol_total_rmse median",
+      "format": ".4f",
+      "kind": "empirical"
+    },
+    "CAblLegSobolBlowups": {
+      "value": 0.0,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "legacy: count of sobol_total_rmse > 1.0",
+      "format": ".0f",
+      "kind": "empirical"
+    },
+    "CAblLegFitSec": {
+      "value": 0.23801785600004222,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "legacy: final_gp_fit_seconds mean",
+      "format": ".3f",
+      "kind": "empirical"
+    },
+    "CAblLegLatCov": {
+      "value": 97.96875,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "legacy: global_latent_cov95 pct",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CAblLegNoisyCov": {
+      "value": 98.125,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "legacy: global_noisy_cov95 pct",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CAblLegFailPct": {
+      "value": 31.0,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "legacy: convergence_failure pct",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CAblLegLsMed": {
+      "value": 0.18961882690819726,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "legacy: median min_length_scale",
+      "format": ".3f",
+      "kind": "empirical"
+    },
+    "CAblLegLsQten": {
+      "value": 9.999999999999997e-06,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "legacy: q10 min_length_scale",
+      "format": ".4f",
+      "kind": "empirical"
+    },
+    "CAblLegRegret": {
+      "value": 0.08815935908030768,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "legacy: true_regret mean",
+      "format": ".4f",
+      "kind": "empirical"
+    },
+    "CAblLegGlobal": {
+      "value": 0.37294797958348525,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "legacy: global_latent_rmse mean",
+      "format": ".4f",
+      "kind": "empirical"
+    },
+    "CAblLegLocal": {
+      "value": 0.46555421194106267,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "legacy: local_latent_rmse mean",
+      "format": ".4f",
+      "kind": "empirical"
+    },
+    "CAblLegShap": {
+      "value": 0.14514404578369114,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "legacy: shap_value_rmse mean",
+      "format": ".4f",
+      "kind": "empirical"
+    },
+    "CAblLegHitPct": {
+      "value": 48.0,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "legacy: bound_hit_lower pct",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CAblLegMicroPct": {
+      "value": 49.0,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "legacy: common_micro_lt_0_05 pct",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CAblLegNearPct": {
+      "value": 49.0,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "legacy: common_near_floor_le_0_105 pct",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CAblLegPropSec": {
+      "value": 16.43763751800121,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "legacy: total_proposal_seconds mean",
+      "format": ".2f",
+      "kind": "empirical"
+    },
+    "CAblBndSobol": {
+      "value": 0.03956172254299847,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "bounds_only: sobol_total_rmse mean",
+      "format": ".4f",
+      "kind": "empirical"
+    },
+    "CAblBndSobolMed": {
+      "value": 0.012130308877102279,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "bounds_only: sobol_total_rmse median",
+      "format": ".4f",
+      "kind": "empirical"
+    },
+    "CAblBndSobolBlowups": {
+      "value": 0.0,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "bounds_only: count of sobol_total_rmse > 1.0",
+      "format": ".0f",
+      "kind": "empirical"
+    },
+    "CAblBndFitSec": {
+      "value": 0.17078328100002182,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "bounds_only: final_gp_fit_seconds mean",
+      "format": ".3f",
+      "kind": "empirical"
+    },
+    "CAblBndLatCov": {
+      "value": 94.125,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "bounds_only: global_latent_cov95 pct",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CAblBndNoisyCov": {
+      "value": 94.71875,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "bounds_only: global_noisy_cov95 pct",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CAblBndFailPct": {
+      "value": 16.0,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "bounds_only: convergence_failure pct",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CAblBndLsMed": {
+      "value": 10.27659471709117,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "bounds_only: median min_length_scale",
+      "format": ".3f",
+      "kind": "empirical"
+    },
+    "CAblBndLsQten": {
+      "value": 0.819741857217599,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "bounds_only: q10 min_length_scale",
+      "format": ".4f",
+      "kind": "empirical"
+    },
+    "CAblBndRegret": {
+      "value": 0.07086708343845383,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "bounds_only: true_regret mean",
+      "format": ".4f",
+      "kind": "empirical"
+    },
+    "CAblBndGlobal": {
+      "value": 0.0612331284017596,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "bounds_only: global_latent_rmse mean",
+      "format": ".4f",
+      "kind": "empirical"
+    },
+    "CAblBndLocal": {
+      "value": 0.03043674057596747,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "bounds_only: local_latent_rmse mean",
+      "format": ".4f",
+      "kind": "empirical"
+    },
+    "CAblBndShap": {
+      "value": 0.024808016926728505,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "bounds_only: shap_value_rmse mean",
+      "format": ".4f",
+      "kind": "empirical"
+    },
+    "CAblBndHitPct": {
+      "value": 0.0,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "bounds_only: bound_hit_lower pct",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CAblBndMicroPct": {
+      "value": 0.0,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "bounds_only: common_micro_lt_0_05 pct",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CAblBndNearPct": {
+      "value": 0.0,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "bounds_only: common_near_floor_le_0_105 pct",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CAblBndPropSec": {
+      "value": 13.278481131000035,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "bounds_only: total_proposal_seconds mean",
+      "format": ".2f",
+      "kind": "empirical"
+    },
+    "CAblRstSobol": {
+      "value": 125558384.76647964,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "restarts_only: sobol_total_rmse mean",
+      "format": ".2e",
+      "kind": "empirical"
+    },
+    "CAblRstSobolMed": {
+      "value": 0.016082264876427377,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "restarts_only: sobol_total_rmse median",
+      "format": ".4f",
+      "kind": "empirical"
+    },
+    "CAblRstSobolBlowups": {
+      "value": 5.0,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "restarts_only: count of sobol_total_rmse > 1.0",
+      "format": ".0f",
+      "kind": "empirical"
+    },
+    "CAblRstFitSec": {
+      "value": 0.6666276109999307,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "restarts_only: final_gp_fit_seconds mean",
+      "format": ".3f",
+      "kind": "empirical"
+    },
+    "CAblRstLatCov": {
+      "value": 87.78125,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "restarts_only: global_latent_cov95 pct",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CAblRstNoisyCov": {
+      "value": 95.34375,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "restarts_only: global_noisy_cov95 pct",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CAblRstFailPct": {
+      "value": 31.0,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "restarts_only: convergence_failure pct",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CAblRstLsMed": {
+      "value": 6.950394963571881,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "restarts_only: median min_length_scale",
+      "format": ".3f",
+      "kind": "empirical"
+    },
+    "CAblRstLsQten": {
+      "value": 4.18342176004944e-05,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "restarts_only: q10 min_length_scale",
+      "format": ".4f",
+      "kind": "empirical"
+    },
+    "CAblRstRegret": {
+      "value": 0.07525888254475921,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "restarts_only: true_regret mean",
+      "format": ".4f",
+      "kind": "empirical"
+    },
+    "CAblRstGlobal": {
+      "value": 0.24726651122113444,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "restarts_only: global_latent_rmse mean",
+      "format": ".4f",
+      "kind": "empirical"
+    },
+    "CAblRstLocal": {
+      "value": 0.16546905559436886,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "restarts_only: local_latent_rmse mean",
+      "format": ".4f",
+      "kind": "empirical"
+    },
+    "CAblRstShap": {
+      "value": 0.09240314069105639,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "restarts_only: shap_value_rmse mean",
+      "format": ".4f",
+      "kind": "empirical"
+    },
+    "CAblRstHitPct": {
+      "value": 4.0,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "restarts_only: bound_hit_lower pct",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CAblRstMicroPct": {
+      "value": 33.0,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "restarts_only: common_micro_lt_0_05 pct",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CAblRstNearPct": {
+      "value": 34.0,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "restarts_only: common_near_floor_le_0_105 pct",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CAblRstPropSec": {
+      "value": 39.24590064300033,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "restarts_only: total_proposal_seconds mean",
+      "format": ".2f",
+      "kind": "empirical"
+    },
+    "CAblStabSobol": {
+      "value": 0.0376630120598454,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "stabilized: sobol_total_rmse mean",
+      "format": ".4f",
+      "kind": "empirical"
+    },
+    "CAblStabSobolMed": {
+      "value": 0.011572538439888584,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "stabilized: sobol_total_rmse median",
+      "format": ".4f",
+      "kind": "empirical"
+    },
+    "CAblStabSobolBlowups": {
+      "value": 0.0,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "stabilized: count of sobol_total_rmse > 1.0",
+      "format": ".0f",
+      "kind": "empirical"
+    },
+    "CAblStabFitSec": {
+      "value": 0.6980999649999922,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "stabilized: final_gp_fit_seconds mean",
+      "format": ".3f",
+      "kind": "empirical"
+    },
+    "CAblStabLatCov": {
+      "value": 93.625,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "stabilized: global_latent_cov95 pct",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CAblStabNoisyCov": {
+      "value": 94.5,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "stabilized: global_noisy_cov95 pct",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CAblStabFailPct": {
+      "value": 24.0,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "stabilized: convergence_failure pct",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CAblStabLsMed": {
+      "value": 10.276402848557574,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "stabilized: median min_length_scale",
+      "format": ".3f",
+      "kind": "empirical"
+    },
+    "CAblStabLsQten": {
+      "value": 0.9887517089065725,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "stabilized: q10 min_length_scale",
+      "format": ".4f",
+      "kind": "empirical"
+    },
+    "CAblStabRegret": {
+      "value": 0.07050045658716403,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "stabilized: true_regret mean",
+      "format": ".4f",
+      "kind": "empirical"
+    },
+    "CAblStabGlobal": {
+      "value": 0.06226026725810074,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "stabilized: global_latent_rmse mean",
+      "format": ".4f",
+      "kind": "empirical"
+    },
+    "CAblStabLocal": {
+      "value": 0.031168084589150533,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "stabilized: local_latent_rmse mean",
+      "format": ".4f",
+      "kind": "empirical"
+    },
+    "CAblStabShap": {
+      "value": 0.025067437908658206,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "stabilized: shap_value_rmse mean",
+      "format": ".4f",
+      "kind": "empirical"
+    },
+    "CAblStabHitPct": {
+      "value": 1.0,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "stabilized: bound_hit_lower pct",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CAblStabMicroPct": {
+      "value": 0.0,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "stabilized: common_micro_lt_0_05 pct",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CAblStabNearPct": {
+      "value": 1.0,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "stabilized: common_near_floor_le_0_105 pct",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CAblStabPropSec": {
+      "value": 42.749635722999635,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "stabilized: total_proposal_seconds mean",
+      "format": ".2f",
+      "kind": "empirical"
+    },
+    "CAblRstDepthMicroPct": {
+      "value": 28.000000000000004,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "restarts_only: pct with x2 (depth) length_scale < 0.05",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CAblRstSobolMax": {
+      "value": 12547106027.372532,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "restarts_only: max catastrophic sobol_total_rmse",
+      "format": ".2e",
+      "kind": "empirical"
+    },
+    "CAblEffBoundsRegret": {
+      "value": -0.011025350799724524,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "true_regret.main_effect_bounds.mean",
+      "format": "+.4f",
+      "kind": "empirical"
+    },
+    "CAblEffBoundsRegretLo": {
+      "value": -0.021389412607439248,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "true_regret.main_effect_bounds.ci95[0]",
+      "format": "+.4f",
+      "kind": "empirical"
+    },
+    "CAblEffBoundsRegretHi": {
+      "value": -0.0006612889920097984,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "true_regret.main_effect_bounds.ci95[1]",
+      "format": "+.4f",
+      "kind": "empirical"
+    },
+    "CAblEffBoundsGlobal": {
+      "value": -0.24836054757237963,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "global_latent_rmse.main_effect_bounds.mean",
+      "format": "+.4f",
+      "kind": "empirical"
+    },
+    "CAblEffBoundsGlobalLo": {
+      "value": -0.328516436347598,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "global_latent_rmse.main_effect_bounds.ci95[0]",
+      "format": "+.4f",
+      "kind": "empirical"
+    },
+    "CAblEffBoundsGlobalHi": {
+      "value": -0.1682046587971613,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "global_latent_rmse.main_effect_bounds.ci95[1]",
+      "format": "+.4f",
+      "kind": "empirical"
+    },
+    "CAblEffBoundsLocal": {
+      "value": -0.2847092211851567,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "local_latent_rmse.main_effect_bounds.mean",
+      "format": "+.4f",
+      "kind": "empirical"
+    },
+    "CAblEffBoundsLocalLo": {
+      "value": -0.3819137887521258,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "local_latent_rmse.main_effect_bounds.ci95[0]",
+      "format": "+.4f",
+      "kind": "empirical"
+    },
+    "CAblEffBoundsLocalHi": {
+      "value": -0.18750465361818755,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "local_latent_rmse.main_effect_bounds.ci95[1]",
+      "format": "+.4f",
+      "kind": "empirical"
+    },
+    "CAblEffBoundsShap": {
+      "value": -0.0938358658196804,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "shap_value_rmse.main_effect_bounds.mean",
+      "format": "+.4f",
+      "kind": "empirical"
+    },
+    "CAblEffBoundsShapLo": {
+      "value": -0.12200223907151021,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "shap_value_rmse.main_effect_bounds.ci95[0]",
+      "format": "+.4f",
+      "kind": "empirical"
+    },
+    "CAblEffBoundsShapHi": {
+      "value": -0.06566949256785058,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "shap_value_rmse.main_effect_bounds.ci95[1]",
+      "format": "+.4f",
+      "kind": "empirical"
+    },
+    "CAblEffBoundsHitPct": {
+      "value": -25.5,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "bound_hit_lower.main_effect_bounds.mean",
+      "format": "+.1f",
+      "kind": "empirical"
+    },
+    "CAblEffBoundsMicroPct": {
+      "value": -41.0,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "common_micro_lt_0_05.main_effect_bounds.mean",
+      "format": "+.1f",
+      "kind": "empirical"
+    },
+    "CAblEffBoundsNearPct": {
+      "value": -41.0,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "common_near_floor_le_0_105.main_effect_bounds.mean",
+      "format": "+.1f",
+      "kind": "empirical"
+    },
+    "CAblEffBoundsPropSec": {
+      "value": 0.17228934649906477,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "total_proposal_seconds.main_effect_bounds.mean",
+      "format": "+.2f",
+      "kind": "empirical"
+    },
+    "CAblEffRestartsRegret": {
+      "value": -0.006633551693419138,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "true_regret.main_effect_restarts.mean",
+      "format": "+.4f",
+      "kind": "empirical"
+    },
+    "CAblEffRestartsRegretLo": {
+      "value": -0.012566245110501553,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "true_regret.main_effect_restarts.ci95[0]",
+      "format": "+.4f",
+      "kind": "empirical"
+    },
+    "CAblEffRestartsRegretHi": {
+      "value": -0.0007008582763367239,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "true_regret.main_effect_restarts.ci95[1]",
+      "format": "+.4f",
+      "kind": "empirical"
+    },
+    "CAblEffRestartsGlobal": {
+      "value": -0.06232716475300482,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "global_latent_rmse.main_effect_restarts.mean",
+      "format": "+.4f",
+      "kind": "empirical"
+    },
+    "CAblEffRestartsGlobalLo": {
+      "value": -0.10192364755469169,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "global_latent_rmse.main_effect_restarts.ci95[0]",
+      "format": "+.4f",
+      "kind": "empirical"
+    },
+    "CAblEffRestartsGlobalHi": {
+      "value": -0.02273068195131795,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "global_latent_rmse.main_effect_restarts.ci95[1]",
+      "format": "+.4f",
+      "kind": "empirical"
+    },
+    "CAblEffRestartsLocal": {
+      "value": -0.14967690616675539,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "local_latent_rmse.main_effect_restarts.mean",
+      "format": "+.4f",
+      "kind": "empirical"
+    },
+    "CAblEffRestartsLocalLo": {
+      "value": -0.2047562853533915,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "local_latent_rmse.main_effect_restarts.ci95[0]",
+      "format": "+.4f",
+      "kind": "empirical"
+    },
+    "CAblEffRestartsLocalHi": {
+      "value": -0.09459752698011928,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "local_latent_rmse.main_effect_restarts.ci95[1]",
+      "format": "+.4f",
+      "kind": "empirical"
+    },
+    "CAblEffRestartsShap": {
+      "value": -0.026240742055352526,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "shap_value_rmse.main_effect_restarts.mean",
+      "format": "+.4f",
+      "kind": "empirical"
+    },
+    "CAblEffRestartsShapLo": {
+      "value": -0.04123762108233082,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "shap_value_rmse.main_effect_restarts.ci95[0]",
+      "format": "+.4f",
+      "kind": "empirical"
+    },
+    "CAblEffRestartsShapHi": {
+      "value": -0.011243863028374232,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "shap_value_rmse.main_effect_restarts.ci95[1]",
+      "format": "+.4f",
+      "kind": "empirical"
+    },
+    "CAblEffRestartsHitPct": {
+      "value": -21.5,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "bound_hit_lower.main_effect_restarts.mean",
+      "format": "+.1f",
+      "kind": "empirical"
+    },
+    "CAblEffRestartsMicroPct": {
+      "value": -8.0,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "common_micro_lt_0_05.main_effect_restarts.mean",
+      "format": "+.1f",
+      "kind": "empirical"
+    },
+    "CAblEffRestartsNearPct": {
+      "value": -7.000000000000001,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "common_near_floor_le_0_105.main_effect_restarts.mean",
+      "format": "+.1f",
+      "kind": "empirical"
+    },
+    "CAblEffRestartsPropSec": {
+      "value": 26.13970885849936,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "total_proposal_seconds.main_effect_restarts.mean",
+      "format": "+.2f",
+      "kind": "empirical"
+    },
+    "CAblEffInterRegret": {
+      "value": 0.012533849684258693,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "true_regret.interaction_bounds_x_restarts.mean",
+      "format": "+.4f",
+      "kind": "empirical"
+    },
+    "CAblEffInterRegretLo": {
+      "value": 0.0008784754299616723,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "true_regret.interaction_bounds_x_restarts.ci95[0]",
+      "format": "+.4f",
+      "kind": "empirical"
+    },
+    "CAblEffInterRegretHi": {
+      "value": 0.024189223938555715,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "true_regret.interaction_bounds_x_restarts.ci95[1]",
+      "format": "+.4f",
+      "kind": "empirical"
+    },
+    "CAblEffInterGlobal": {
+      "value": 0.12670860721869193,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "global_latent_rmse.interaction_bounds_x_restarts.mean",
+      "format": "+.4f",
+      "kind": "empirical"
+    },
+    "CAblEffInterGlobalLo": {
+      "value": 0.04716112227647708,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "global_latent_rmse.interaction_bounds_x_restarts.ci95[0]",
+      "format": "+.4f",
+      "kind": "empirical"
+    },
+    "CAblEffInterGlobalHi": {
+      "value": 0.2062560921609068,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "global_latent_rmse.interaction_bounds_x_restarts.ci95[1]",
+      "format": "+.4f",
+      "kind": "empirical"
+    },
+    "CAblEffInterLocal": {
+      "value": 0.30081650035987695,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "local_latent_rmse.interaction_bounds_x_restarts.mean",
+      "format": "+.4f",
+      "kind": "empirical"
+    },
+    "CAblEffInterLocalLo": {
+      "value": 0.1901460213428785,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "local_latent_rmse.interaction_bounds_x_restarts.ci95[0]",
+      "format": "+.4f",
+      "kind": "empirical"
+    },
+    "CAblEffInterLocalHi": {
+      "value": 0.4114869793768754,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "local_latent_rmse.interaction_bounds_x_restarts.ci95[1]",
+      "format": "+.4f",
+      "kind": "empirical"
+    },
+    "CAblEffInterShap": {
+      "value": 0.05300032607456444,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "shap_value_rmse.interaction_bounds_x_restarts.mean",
+      "format": "+.4f",
+      "kind": "empirical"
+    },
+    "CAblEffInterShapLo": {
+      "value": 0.022691993833449817,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "shap_value_rmse.interaction_bounds_x_restarts.ci95[0]",
+      "format": "+.4f",
+      "kind": "empirical"
+    },
+    "CAblEffInterShapHi": {
+      "value": 0.08330865831567906,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "shap_value_rmse.interaction_bounds_x_restarts.ci95[1]",
+      "format": "+.4f",
+      "kind": "empirical"
+    },
+    "CAblEffInterHitPct": {
+      "value": 45.0,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "bound_hit_lower.interaction_bounds_x_restarts.mean",
+      "format": "+.1f",
+      "kind": "empirical"
+    },
+    "CAblEffInterMicroPct": {
+      "value": 16.0,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "common_micro_lt_0_05.interaction_bounds_x_restarts.mean",
+      "format": "+.1f",
+      "kind": "empirical"
+    },
+    "CAblEffInterNearPct": {
+      "value": 16.0,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "common_near_floor_le_0_105.interaction_bounds_x_restarts.mean",
+      "format": "+.1f",
+      "kind": "empirical"
+    },
+    "CAblEffInterPropSec": {
+      "value": 6.662891467000481,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "total_proposal_seconds.interaction_bounds_x_restarts.mean",
+      "format": "+.2f",
+      "kind": "empirical"
+    },
+    "CAblStabLegRegretDiff": {
+      "value": -0.017658902493143662,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "true_regret.stabilized_minus_legacy.mean",
+      "format": "+.4f",
+      "kind": "empirical"
+    },
+    "CAblStabLegRegretLo": {
+      "value": -0.031007246328866533,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "true_regret.stabilized_minus_legacy.ci95[0]",
+      "format": "+.4f",
+      "kind": "empirical"
+    },
+    "CAblStabLegRegretHi": {
+      "value": -0.004310558657420789,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "true_regret.stabilized_minus_legacy.ci95[1]",
+      "format": "+.4f",
+      "kind": "empirical"
+    },
+    "CAblStabLegGlobalDiff": {
+      "value": -0.3106877123253845,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "global_latent_rmse.stabilized_minus_legacy.mean",
+      "format": "+.4f",
+      "kind": "empirical"
+    },
+    "CAblStabLegGlobalLo": {
+      "value": -0.40681702367884515,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "global_latent_rmse.stabilized_minus_legacy.ci95[0]",
+      "format": "+.4f",
+      "kind": "empirical"
+    },
+    "CAblStabLegGlobalHi": {
+      "value": -0.21455840097192386,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "global_latent_rmse.stabilized_minus_legacy.ci95[1]",
+      "format": "+.4f",
+      "kind": "empirical"
+    },
+    "CAblStabLegShapDiff": {
+      "value": -0.12007660787503288,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "shap_value_rmse.stabilized_minus_legacy.mean",
+      "format": "+.4f",
+      "kind": "empirical"
+    },
+    "CAblStabLegShapLo": {
+      "value": -0.15579767603315678,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "shap_value_rmse.stabilized_minus_legacy.ci95[0]",
+      "format": "+.4f",
+      "kind": "empirical"
+    },
+    "CAblStabLegShapHi": {
+      "value": -0.08435553971690898,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "shap_value_rmse.stabilized_minus_legacy.ci95[1]",
+      "format": "+.4f",
+      "kind": "empirical"
+    },
+    "CAblLegRmseMicro": {
+      "value": 0.7378695371724475,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "legacy mean_global_rmse_when_micro",
+      "format": ".4f",
+      "kind": "empirical"
+    },
+    "CAblLegRmseNonMicro": {
+      "value": 0.022337071311737185,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "legacy mean_global_rmse_when_nonmicro",
+      "format": ".4f",
+      "kind": "empirical"
+    },
+    "CAblLegLsRho": {
+      "value": -0.8714227501806672,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "legacy spearman_min_ls_vs_global_rmse",
+      "format": "+.3f",
+      "kind": "empirical"
+    },
+    "CAblStabLsRho": {
+      "value": -0.631071107110711,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "stabilized spearman_min_ls_vs_global_rmse",
+      "format": "+.3f",
+      "kind": "empirical"
+    },
+    "CAblPlanRegret": {
+      "value": 0.3519528920463149,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "planned_vs_stabilized.mean_regret_planned_ccd",
+      "format": ".4f",
+      "kind": "empirical"
+    },
+    "CAblStabPlanDiff": {
+      "value": -0.2814524354591509,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "planned_vs_stabilized.mean_diff",
+      "format": "+.4f",
+      "kind": "empirical"
+    },
+    "CAblStabPlanLo": {
+      "value": -0.3331316372018069,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "planned_vs_stabilized.ci95[0]",
+      "format": "+.4f",
+      "kind": "empirical"
+    },
+    "CAblStabPlanHi": {
+      "value": -0.22977323371649488,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "planned_vs_stabilized.ci95[1]",
+      "format": "+.4f",
+      "kind": "empirical"
+    },
+    "CAblStabPlanWins": {
+      "value": 89.0,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "planned_vs_stabilized.wins_stabilized",
+      "format": ".0f",
+      "kind": "empirical"
+    },
+    "CAblStabPlanTies": {
+      "value": 5.0,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "planned_vs_stabilized.ties",
+      "format": ".0f",
+      "kind": "empirical"
+    },
+    "CAblStabPlanLosses": {
+      "value": 6.0,
+      "source": "output/research_extension/gp_ablation_results.json",
+      "selector": "planned_vs_stabilized.losses_stabilized",
+      "format": ".0f",
+      "kind": "empirical"
+    },
     "CDatasetCount": {
       "value": 4.0,
       "source": "output/research_extension_main/worker/frozen_protocol.json",
@@ -3465,6 +4858,13 @@
       "format": ".0f",
       "kind": "protocol"
     },
+    "CFitThreads": {
+      "value": 4.0,
+      "source": "output/research_extension_main/worker/frozen_protocol.json",
+      "selector": "fit_threads",
+      "format": ".0f",
+      "kind": "protocol"
+    },
     "CCapGridLow": {
       "value": 100.0,
       "source": "output/research_extension_main/worker/frozen_protocol.json",
@@ -3493,6 +4893,13 @@
       "format": ".0f",
       "kind": "protocol"
     },
+    "CGpPoolSize": {
+      "value": 2048.0,
+      "source": "output/research_extension_main/worker/frozen_protocol.json",
+      "selector": "gp_proposal_kwargs.pool_size",
+      "format": ".0f",
+      "kind": "protocol"
+    },
     "CRespGlobalPts": {
       "value": 32.0,
       "source": "output/research_extension_main/worker/frozen_protocol.json",
@@ -3518,6 +4925,13 @@
       "value": 16.0,
       "source": "output/research_extension_main/worker/frozen_protocol.json",
       "selector": "total post-freeze unseen response panels",
+      "format": ".0f",
+      "kind": "protocol"
+    },
+    "CRespCellsPerTask": {
+      "value": 32.0,
+      "source": "output/research_extension_main/worker/frozen_protocol.json",
+      "selector": "paired response-surface cells per arm per dataset",
       "format": ".0f",
       "kind": "protocol"
     },
@@ -3617,6 +5031,356 @@
       "source": "output/research_extension_main/run/campaign/inference_calibration.json",
       "selector": "100 * scenarios.nonzero_two_margins.diff_rejection_rate",
       "format": ".0f",
+      "kind": "empirical"
+    },
+    "CExpCalTrials": {
+      "value": 5000.0,
+      "source": "output/research_extension/expanded_statistical_calibration.json",
+      "selector": "trials_per_scenario",
+      "format": ".0f",
+      "kind": "protocol"
+    },
+    "CExpCalHolmNullFwer": {
+      "value": 4.8,
+      "source": "output/research_extension/expanded_statistical_calibration.json",
+      "selector": "100 * holm_4task_family.global_null_diff_fwer.rate",
+      "format": ".2f",
+      "kind": "empirical"
+    },
+    "CExpCalHolmTostFwer": {
+      "value": 4.54,
+      "source": "output/research_extension/expanded_statistical_calibration.json",
+      "selector": "100 * holm_4task_family.boundary_tost_fwer.rate",
+      "format": ".2f",
+      "kind": "empirical"
+    },
+    "CExpCalHolmMixedFwer": {
+      "value": 4.96,
+      "source": "output/research_extension/expanded_statistical_calibration.json",
+      "selector": "100 * holm_4task_family.mixed_null_tasks_diff_fwer.rate",
+      "format": ".2f",
+      "kind": "empirical"
+    },
+    "CExpCalHolmMixedPower": {
+      "value": 100.0,
+      "source": "output/research_extension/expanded_statistical_calibration.json",
+      "selector": "100 * holm_4task_family.mixed_active_task_power.rate",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CExpCalNullCondCov": {
+      "value": 94.19999999999999,
+      "source": "output/research_extension/expanded_statistical_calibration.json",
+      "selector": "null_zero: conditional ci95 coverage pct",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CExpCalNullUncondCov": {
+      "value": 94.19999999999999,
+      "source": "output/research_extension/expanded_statistical_calibration.json",
+      "selector": "null_zero: unconditional ci95 coverage pct",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CExpCalNullDiffRej": {
+      "value": 5.800000000000001,
+      "source": "output/research_extension/expanded_statistical_calibration.json",
+      "selector": "null_zero: diff rejection pct",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CExpCalNullTost": {
+      "value": 99.76,
+      "source": "output/research_extension/expanded_statistical_calibration.json",
+      "selector": "null_zero: tost equivalence pct",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CExpCalNullPrec": {
+      "value": 100.0,
+      "source": "output/research_extension/expanded_statistical_calibration.json",
+      "selector": "null_zero: precision adequate pct",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CExpCalBndCondCov": {
+      "value": 95.02000000000001,
+      "source": "output/research_extension/expanded_statistical_calibration.json",
+      "selector": "margin_boundary: conditional ci95 coverage pct",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CExpCalBndUncondCov": {
+      "value": 95.02000000000001,
+      "source": "output/research_extension/expanded_statistical_calibration.json",
+      "selector": "margin_boundary: unconditional ci95 coverage pct",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CExpCalBndDiffRej": {
+      "value": 99.7,
+      "source": "output/research_extension/expanded_statistical_calibration.json",
+      "selector": "margin_boundary: diff rejection pct",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CExpCalBndTost": {
+      "value": 5.4399999999999995,
+      "source": "output/research_extension/expanded_statistical_calibration.json",
+      "selector": "margin_boundary: tost equivalence pct",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CExpCalBndPrec": {
+      "value": 100.0,
+      "source": "output/research_extension/expanded_statistical_calibration.json",
+      "selector": "margin_boundary: precision adequate pct",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CExpCalTwoMCondCov": {
+      "value": 94.78,
+      "source": "output/research_extension/expanded_statistical_calibration.json",
+      "selector": "nonzero_two_margins: conditional ci95 coverage pct",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CExpCalTwoMUncondCov": {
+      "value": 94.78,
+      "source": "output/research_extension/expanded_statistical_calibration.json",
+      "selector": "nonzero_two_margins: unconditional ci95 coverage pct",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CExpCalTwoMDiffRej": {
+      "value": 100.0,
+      "source": "output/research_extension/expanded_statistical_calibration.json",
+      "selector": "nonzero_two_margins: diff rejection pct",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CExpCalTwoMTost": {
+      "value": 0.0,
+      "source": "output/research_extension/expanded_statistical_calibration.json",
+      "selector": "nonzero_two_margins: tost equivalence pct",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CExpCalTwoMPrec": {
+      "value": 100.0,
+      "source": "output/research_extension/expanded_statistical_calibration.json",
+      "selector": "nonzero_two_margins: precision adequate pct",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CExpCalModDomCondCov": {
+      "value": 95.08,
+      "source": "output/research_extension/expanded_statistical_calibration.json",
+      "selector": "model_schedule_dominated: conditional ci95 coverage pct",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CExpCalModDomUncondCov": {
+      "value": 95.08,
+      "source": "output/research_extension/expanded_statistical_calibration.json",
+      "selector": "model_schedule_dominated: unconditional ci95 coverage pct",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CExpCalModDomDiffRej": {
+      "value": 4.92,
+      "source": "output/research_extension/expanded_statistical_calibration.json",
+      "selector": "model_schedule_dominated: diff rejection pct",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CExpCalModDomTost": {
+      "value": 93.36,
+      "source": "output/research_extension/expanded_statistical_calibration.json",
+      "selector": "model_schedule_dominated: tost equivalence pct",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CExpCalModDomPrec": {
+      "value": 99.96000000000001,
+      "source": "output/research_extension/expanded_statistical_calibration.json",
+      "selector": "model_schedule_dominated: precision adequate pct",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CExpCalHeavyCondCov": {
+      "value": 95.06,
+      "source": "output/research_extension/expanded_statistical_calibration.json",
+      "selector": "heavy_tailed_t3: conditional ci95 coverage pct",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CExpCalHeavyUncondCov": {
+      "value": 95.06,
+      "source": "output/research_extension/expanded_statistical_calibration.json",
+      "selector": "heavy_tailed_t3: unconditional ci95 coverage pct",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CExpCalHeavyDiffRej": {
+      "value": 4.9399999999999995,
+      "source": "output/research_extension/expanded_statistical_calibration.json",
+      "selector": "heavy_tailed_t3: diff rejection pct",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CExpCalHeavyTost": {
+      "value": 99.0,
+      "source": "output/research_extension/expanded_statistical_calibration.json",
+      "selector": "heavy_tailed_t3: tost equivalence pct",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CExpCalHeavyPrec": {
+      "value": 99.82,
+      "source": "output/research_extension/expanded_statistical_calibration.json",
+      "selector": "heavy_tailed_t3: precision adequate pct",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CExpCalHeteroCondCov": {
+      "value": 94.66,
+      "source": "output/research_extension/expanded_statistical_calibration.json",
+      "selector": "heteroscedastic_cells: conditional ci95 coverage pct",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CExpCalHeteroUncondCov": {
+      "value": 94.66,
+      "source": "output/research_extension/expanded_statistical_calibration.json",
+      "selector": "heteroscedastic_cells: unconditional ci95 coverage pct",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CExpCalHeteroDiffRej": {
+      "value": 5.34,
+      "source": "output/research_extension/expanded_statistical_calibration.json",
+      "selector": "heteroscedastic_cells: diff rejection pct",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CExpCalHeteroTost": {
+      "value": 99.7,
+      "source": "output/research_extension/expanded_statistical_calibration.json",
+      "selector": "heteroscedastic_cells: tost equivalence pct",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CExpCalHeteroPrec": {
+      "value": 100.0,
+      "source": "output/research_extension/expanded_statistical_calibration.json",
+      "selector": "heteroscedastic_cells: precision adequate pct",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CExpCalTempCondCov": {
+      "value": 95.04,
+      "source": "output/research_extension/expanded_statistical_calibration.json",
+      "selector": "temporal_ar1_block24: conditional ci95 coverage pct",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CExpCalTempUncondCov": {
+      "value": 95.04,
+      "source": "output/research_extension/expanded_statistical_calibration.json",
+      "selector": "temporal_ar1_block24: unconditional ci95 coverage pct",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CExpCalTempDiffRej": {
+      "value": 4.96,
+      "source": "output/research_extension/expanded_statistical_calibration.json",
+      "selector": "temporal_ar1_block24: diff rejection pct",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CExpCalTempTost": {
+      "value": 93.7,
+      "source": "output/research_extension/expanded_statistical_calibration.json",
+      "selector": "temporal_ar1_block24: tost equivalence pct",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CExpCalTempPrec": {
+      "value": 100.0,
+      "source": "output/research_extension/expanded_statistical_calibration.json",
+      "selector": "temporal_ar1_block24: precision adequate pct",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CExpCalSmallCondCov": {
+      "value": 95.72,
+      "source": "output/research_extension/expanded_statistical_calibration.json",
+      "selector": "small_sample_qsar_like: conditional ci95 coverage pct",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CExpCalSmallUncondCov": {
+      "value": 95.72,
+      "source": "output/research_extension/expanded_statistical_calibration.json",
+      "selector": "small_sample_qsar_like: unconditional ci95 coverage pct",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CExpCalSmallDiffRej": {
+      "value": 4.279999999999999,
+      "source": "output/research_extension/expanded_statistical_calibration.json",
+      "selector": "small_sample_qsar_like: diff rejection pct",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CExpCalSmallTost": {
+      "value": 0.0,
+      "source": "output/research_extension/expanded_statistical_calibration.json",
+      "selector": "small_sample_qsar_like: tost equivalence pct",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CExpCalSmallPrec": {
+      "value": 0.0,
+      "source": "output/research_extension/expanded_statistical_calibration.json",
+      "selector": "small_sample_qsar_like: precision adequate pct",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CExpCalPartShiftCondCov": {
+      "value": 95.1,
+      "source": "output/research_extension/expanded_statistical_calibration.json",
+      "selector": "partition_overlap_shift: conditional ci95 coverage pct",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CExpCalPartShiftUncondCov": {
+      "value": 79.10000000000001,
+      "source": "output/research_extension/expanded_statistical_calibration.json",
+      "selector": "partition_overlap_shift: unconditional ci95 coverage pct",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CExpCalPartShiftDiffRej": {
+      "value": 20.9,
+      "source": "output/research_extension/expanded_statistical_calibration.json",
+      "selector": "partition_overlap_shift: diff rejection pct",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CExpCalPartShiftTost": {
+      "value": 94.62,
+      "source": "output/research_extension/expanded_statistical_calibration.json",
+      "selector": "partition_overlap_shift: tost equivalence pct",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CExpCalPartShiftPrec": {
+      "value": 100.0,
+      "source": "output/research_extension/expanded_statistical_calibration.json",
+      "selector": "partition_overlap_shift: precision adequate pct",
+      "format": ".1f",
       "kind": "empirical"
     },
     "CFinalRecords": {
@@ -4067,6 +5831,188 @@
       "format": ".5f",
       "kind": "empirical"
     },
+    "CGenQsarPlanValInit": {
+      "value": 0.18010900166718383,
+      "source": "output/research_extension_main/run/campaign/final_results.json",
+      "selector": "qsar Planned_CCD cp=28 mean selected_val_loss",
+      "format": ".5f",
+      "kind": "empirical"
+    },
+    "CGenQsarPlanTestInit": {
+      "value": 0.1508777712158234,
+      "source": "output/research_extension_main/run/campaign/final_results.json",
+      "selector": "qsar Planned_CCD cp=28 mean test_loss",
+      "format": ".5f",
+      "kind": "empirical"
+    },
+    "CGenQsarPlanValMid": {
+      "value": 0.17861885300040836,
+      "source": "output/research_extension_main/run/campaign/final_results.json",
+      "selector": "qsar Planned_CCD cp=56 mean selected_val_loss",
+      "format": ".5f",
+      "kind": "empirical"
+    },
+    "CGenQsarPlanTestMid": {
+      "value": 0.1496732991632762,
+      "source": "output/research_extension_main/run/campaign/final_results.json",
+      "selector": "qsar Planned_CCD cp=56 mean test_loss",
+      "format": ".5f",
+      "kind": "empirical"
+    },
+    "CGenQsarPlanValMax": {
+      "value": 0.1766403596969467,
+      "source": "output/research_extension_main/run/campaign/final_results.json",
+      "selector": "qsar Planned_CCD cp=112 mean selected_val_loss",
+      "format": ".5f",
+      "kind": "empirical"
+    },
+    "CGenQsarPlanTestMax": {
+      "value": 0.1496528833863118,
+      "source": "output/research_extension_main/run/campaign/final_results.json",
+      "selector": "qsar Planned_CCD cp=112 mean test_loss",
+      "format": ".5f",
+      "kind": "empirical"
+    },
+    "CGenQsarSeqValInit": {
+      "value": 0.18010900166718383,
+      "source": "output/research_extension_main/run/campaign/final_results.json",
+      "selector": "qsar Sequential_CCD_GP cp=28 mean selected_val_loss",
+      "format": ".5f",
+      "kind": "empirical"
+    },
+    "CGenQsarSeqTestInit": {
+      "value": 0.1508777712158234,
+      "source": "output/research_extension_main/run/campaign/final_results.json",
+      "selector": "qsar Sequential_CCD_GP cp=28 mean test_loss",
+      "format": ".5f",
+      "kind": "empirical"
+    },
+    "CGenQsarSeqValMid": {
+      "value": 0.17632526481204683,
+      "source": "output/research_extension_main/run/campaign/final_results.json",
+      "selector": "qsar Sequential_CCD_GP cp=56 mean selected_val_loss",
+      "format": ".5f",
+      "kind": "empirical"
+    },
+    "CGenQsarSeqTestMid": {
+      "value": 0.15356335269248927,
+      "source": "output/research_extension_main/run/campaign/final_results.json",
+      "selector": "qsar Sequential_CCD_GP cp=56 mean test_loss",
+      "format": ".5f",
+      "kind": "empirical"
+    },
+    "CGenQsarSeqValMax": {
+      "value": 0.1739091107630203,
+      "source": "output/research_extension_main/run/campaign/final_results.json",
+      "selector": "qsar Sequential_CCD_GP cp=112 mean selected_val_loss",
+      "format": ".5f",
+      "kind": "empirical"
+    },
+    "CGenQsarSeqTestMax": {
+      "value": 0.15658201630322868,
+      "source": "output/research_extension_main/run/campaign/final_results.json",
+      "selector": "qsar Sequential_CCD_GP cp=112 mean test_loss",
+      "format": ".5f",
+      "kind": "empirical"
+    },
+    "CGenQsarPlanLhsValInit": {
+      "value": 0.18316666868710324,
+      "source": "output/research_extension_main/run/campaign/final_results.json",
+      "selector": "qsar Planned_LHS cp=28 mean selected_val_loss",
+      "format": ".5f",
+      "kind": "empirical"
+    },
+    "CGenQsarPlanLhsTestInit": {
+      "value": 0.150651349925326,
+      "source": "output/research_extension_main/run/campaign/final_results.json",
+      "selector": "qsar Planned_LHS cp=28 mean test_loss",
+      "format": ".5f",
+      "kind": "empirical"
+    },
+    "CGenQsarPlanLhsValMid": {
+      "value": 0.1803417036190329,
+      "source": "output/research_extension_main/run/campaign/final_results.json",
+      "selector": "qsar Planned_LHS cp=56 mean selected_val_loss",
+      "format": ".5f",
+      "kind": "empirical"
+    },
+    "CGenQsarPlanLhsTestMid": {
+      "value": 0.15169323683398456,
+      "source": "output/research_extension_main/run/campaign/final_results.json",
+      "selector": "qsar Planned_LHS cp=56 mean test_loss",
+      "format": ".5f",
+      "kind": "empirical"
+    },
+    "CGenQsarPlanLhsValMax": {
+      "value": 0.17828174239635458,
+      "source": "output/research_extension_main/run/campaign/final_results.json",
+      "selector": "qsar Planned_LHS cp=112 mean selected_val_loss",
+      "format": ".5f",
+      "kind": "empirical"
+    },
+    "CGenQsarPlanLhsTestMax": {
+      "value": 0.14950619197850207,
+      "source": "output/research_extension_main/run/campaign/final_results.json",
+      "selector": "qsar Planned_LHS cp=112 mean test_loss",
+      "format": ".5f",
+      "kind": "empirical"
+    },
+    "CGenQsarSeqLhsValInit": {
+      "value": 0.18316666868710324,
+      "source": "output/research_extension_main/run/campaign/final_results.json",
+      "selector": "qsar Sequential_LHS_GP cp=28 mean selected_val_loss",
+      "format": ".5f",
+      "kind": "empirical"
+    },
+    "CGenQsarSeqLhsTestInit": {
+      "value": 0.150651349925326,
+      "source": "output/research_extension_main/run/campaign/final_results.json",
+      "selector": "qsar Sequential_LHS_GP cp=28 mean test_loss",
+      "format": ".5f",
+      "kind": "empirical"
+    },
+    "CGenQsarSeqLhsValMid": {
+      "value": 0.17873453850139362,
+      "source": "output/research_extension_main/run/campaign/final_results.json",
+      "selector": "qsar Sequential_LHS_GP cp=56 mean selected_val_loss",
+      "format": ".5f",
+      "kind": "empirical"
+    },
+    "CGenQsarSeqLhsTestMid": {
+      "value": 0.1524260213036371,
+      "source": "output/research_extension_main/run/campaign/final_results.json",
+      "selector": "qsar Sequential_LHS_GP cp=56 mean test_loss",
+      "format": ".5f",
+      "kind": "empirical"
+    },
+    "CGenQsarSeqLhsValMax": {
+      "value": 0.17469976493282918,
+      "source": "output/research_extension_main/run/campaign/final_results.json",
+      "selector": "qsar Sequential_LHS_GP cp=112 mean selected_val_loss",
+      "format": ".5f",
+      "kind": "empirical"
+    },
+    "CGenQsarSeqLhsTestMax": {
+      "value": 0.15517703076338277,
+      "source": "output/research_extension_main/run/campaign/final_results.json",
+      "selector": "qsar Sequential_LHS_GP cp=112 mean test_loss",
+      "format": ".5f",
+      "kind": "empirical"
+    },
+    "CGenQsarPlanLinDiff": {
+      "value": 0.02152254571714876,
+      "source": "output/research_extension_main/run/campaign/final_results.json",
+      "selector": "qsar Planned_CCD minus Baseline_Linear test_loss",
+      "format": "+.5f",
+      "kind": "empirical"
+    },
+    "CGenQsarSeqLinDiff": {
+      "value": 0.02845167863406564,
+      "source": "output/research_extension_main/run/campaign/final_results.json",
+      "selector": "qsar Sequential_CCD_GP minus Baseline_Linear test_loss",
+      "format": "+.5f",
+      "kind": "empirical"
+    },
     "CTimedAbaloneLimit": {
       "value": 56.0,
       "source": "output/research_extension_main/run/campaign/timed_freeze.json",
@@ -4515,10 +6461,59 @@
       "format": ".5f",
       "kind": "empirical"
     },
+    "CRespAbalonePlanQuadCovRep": {
+      "value": 93.65234375,
+      "source": "output/research_extension_main/run/campaign/response_analysis.json",
+      "selector": "abalone Planned_CCD quadratic global 95% replicate coverage",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CRespAbalonePlanQuadWRep": {
+      "value": 0.05910170176366114,
+      "source": "output/research_extension_main/run/campaign/response_analysis.json",
+      "selector": "abalone Planned_CCD quadratic global 95% replicate width",
+      "format": ".5f",
+      "kind": "empirical"
+    },
+    "CRespAbalonePlanGpQuadGPct": {
+      "value": -27.463166030222464,
+      "source": "output/research_extension_main/run/campaign/response_analysis.json",
+      "selector": "abalone Planned_CCD GP vs Quad global RMSE pct change",
+      "format": "+.1f",
+      "kind": "empirical"
+    },
+    "CRespAbalonePlanGpQuadGWins": {
+      "value": 32.0,
+      "source": "output/research_extension_main/run/campaign/response_analysis.json",
+      "selector": "abalone Planned_CCD GP wins vs Quad global",
+      "format": ".0f",
+      "kind": "empirical"
+    },
+    "CRespAbalonePlanGpQuadLPct": {
+      "value": -41.62539440577245,
+      "source": "output/research_extension_main/run/campaign/response_analysis.json",
+      "selector": "abalone Planned_CCD GP vs Quad local RMSE pct change",
+      "format": "+.1f",
+      "kind": "empirical"
+    },
+    "CRespAbalonePlanGpQuadLWins": {
+      "value": 30.0,
+      "source": "output/research_extension_main/run/campaign/response_analysis.json",
+      "selector": "abalone Planned_CCD GP wins vs Quad local",
+      "format": ".0f",
+      "kind": "empirical"
+    },
     "CRespAbalonePlanQuadG": {
       "value": 0.017114550806895813,
       "source": "output/research_extension_main/run/campaign/response_analysis.json",
       "selector": "abalone Planned_CCD quadratic global RMSE",
+      "format": ".5f",
+      "kind": "empirical"
+    },
+    "CRespAbalonePlanQuadL": {
+      "value": 0.01647916164788333,
+      "source": "output/research_extension_main/run/campaign/response_analysis.json",
+      "selector": "abalone Planned_CCD quadratic local RMSE",
       "format": ".5f",
       "kind": "empirical"
     },
@@ -4550,17 +6545,73 @@
       "format": ".1f",
       "kind": "empirical"
     },
-    "CLatAbalonePlan": {
-      "value": 149.85145833333334,
-      "source": "output/research_extension_main/run/campaign/timing_summary.json",
-      "selector": "abalone Planned_CCD mean 3-session CPU median latency us",
+    "CRespAbalonePlanGpWLat": {
+      "value": 0.03214616608046379,
+      "source": "output/research_extension_main/run/campaign/response_analysis.json",
+      "selector": "abalone Planned_CCD GP global 95% latent width",
+      "format": ".5f",
+      "kind": "empirical"
+    },
+    "CRespAbalonePlanGpWRep": {
+      "value": 0.04912085168347956,
+      "source": "output/research_extension_main/run/campaign/response_analysis.json",
+      "selector": "abalone Planned_CCD GP global 95% replicate width",
+      "format": ".5f",
+      "kind": "empirical"
+    },
+    "CRespAbaloneSeqQuadCovRep": {
+      "value": 65.72265625,
+      "source": "output/research_extension_main/run/campaign/response_analysis.json",
+      "selector": "abalone Sequential_CCD_GP quadratic global 95% replicate coverage",
       "format": ".1f",
+      "kind": "empirical"
+    },
+    "CRespAbaloneSeqQuadWRep": {
+      "value": 0.040528021819731724,
+      "source": "output/research_extension_main/run/campaign/response_analysis.json",
+      "selector": "abalone Sequential_CCD_GP quadratic global 95% replicate width",
+      "format": ".5f",
+      "kind": "empirical"
+    },
+    "CRespAbaloneSeqGpQuadGPct": {
+      "value": -19.088436039342596,
+      "source": "output/research_extension_main/run/campaign/response_analysis.json",
+      "selector": "abalone Sequential_CCD_GP GP vs Quad global RMSE pct change",
+      "format": "+.1f",
+      "kind": "empirical"
+    },
+    "CRespAbaloneSeqGpQuadGWins": {
+      "value": 31.0,
+      "source": "output/research_extension_main/run/campaign/response_analysis.json",
+      "selector": "abalone Sequential_CCD_GP GP wins vs Quad global",
+      "format": ".0f",
+      "kind": "empirical"
+    },
+    "CRespAbaloneSeqGpQuadLPct": {
+      "value": -40.77678929101558,
+      "source": "output/research_extension_main/run/campaign/response_analysis.json",
+      "selector": "abalone Sequential_CCD_GP GP vs Quad local RMSE pct change",
+      "format": "+.1f",
+      "kind": "empirical"
+    },
+    "CRespAbaloneSeqGpQuadLWins": {
+      "value": 32.0,
+      "source": "output/research_extension_main/run/campaign/response_analysis.json",
+      "selector": "abalone Sequential_CCD_GP GP wins vs Quad local",
+      "format": ".0f",
       "kind": "empirical"
     },
     "CRespAbaloneSeqQuadG": {
       "value": 0.023446629750885427,
       "source": "output/research_extension_main/run/campaign/response_analysis.json",
       "selector": "abalone Sequential_CCD_GP quadratic global RMSE",
+      "format": ".5f",
+      "kind": "empirical"
+    },
+    "CRespAbaloneSeqQuadL": {
+      "value": 0.01431444685226496,
+      "source": "output/research_extension_main/run/campaign/response_analysis.json",
+      "selector": "abalone Sequential_CCD_GP quadratic local RMSE",
       "format": ".5f",
       "kind": "empirical"
     },
@@ -4592,17 +6643,80 @@
       "format": ".1f",
       "kind": "empirical"
     },
-    "CLatAbaloneSeq": {
-      "value": 150.42229166666667,
-      "source": "output/research_extension_main/run/campaign/timing_summary.json",
-      "selector": "abalone Sequential_CCD_GP mean 3-session CPU median latency us",
+    "CRespAbaloneSeqGpWLat": {
+      "value": 0.04121513814470906,
+      "source": "output/research_extension_main/run/campaign/response_analysis.json",
+      "selector": "abalone Sequential_CCD_GP GP global 95% latent width",
+      "format": ".5f",
+      "kind": "empirical"
+    },
+    "CRespAbaloneSeqGpWRep": {
+      "value": 0.045007854444557835,
+      "source": "output/research_extension_main/run/campaign/response_analysis.json",
+      "selector": "abalone Sequential_CCD_GP GP global 95% replicate width",
+      "format": ".5f",
+      "kind": "empirical"
+    },
+    "CRespAbalonePlanSeqGpGWins": {
+      "value": 31.0,
+      "source": "output/research_extension/campaign_posthoc_diagnostics.json",
+      "selector": "abalone: Planned_CCD wins over Sequential_CCD_GP on GP global RMSE (of 32)",
+      "format": ".0f",
+      "kind": "empirical"
+    },
+    "CRespBikeSharingPlanQuadCovRep": {
+      "value": 83.30078125,
+      "source": "output/research_extension_main/run/campaign/response_analysis.json",
+      "selector": "bike_sharing Planned_CCD quadratic global 95% replicate coverage",
       "format": ".1f",
+      "kind": "empirical"
+    },
+    "CRespBikeSharingPlanQuadWRep": {
+      "value": 4.88732281225837,
+      "source": "output/research_extension_main/run/campaign/response_analysis.json",
+      "selector": "bike_sharing Planned_CCD quadratic global 95% replicate width",
+      "format": ".3f",
+      "kind": "empirical"
+    },
+    "CRespBikeSharingPlanGpQuadGPct": {
+      "value": -43.18371020721025,
+      "source": "output/research_extension_main/run/campaign/response_analysis.json",
+      "selector": "bike_sharing Planned_CCD GP vs Quad global RMSE pct change",
+      "format": "+.1f",
+      "kind": "empirical"
+    },
+    "CRespBikeSharingPlanGpQuadGWins": {
+      "value": 32.0,
+      "source": "output/research_extension_main/run/campaign/response_analysis.json",
+      "selector": "bike_sharing Planned_CCD GP wins vs Quad global",
+      "format": ".0f",
+      "kind": "empirical"
+    },
+    "CRespBikeSharingPlanGpQuadLPct": {
+      "value": -47.21112445847701,
+      "source": "output/research_extension_main/run/campaign/response_analysis.json",
+      "selector": "bike_sharing Planned_CCD GP vs Quad local RMSE pct change",
+      "format": "+.1f",
+      "kind": "empirical"
+    },
+    "CRespBikeSharingPlanGpQuadLWins": {
+      "value": 29.0,
+      "source": "output/research_extension_main/run/campaign/response_analysis.json",
+      "selector": "bike_sharing Planned_CCD GP wins vs Quad local",
+      "format": ".0f",
       "kind": "empirical"
     },
     "CRespBikeSharingPlanQuadG": {
       "value": 1.6998623827002453,
       "source": "output/research_extension_main/run/campaign/response_analysis.json",
       "selector": "bike_sharing Planned_CCD quadratic global RMSE",
+      "format": ".3f",
+      "kind": "empirical"
+    },
+    "CRespBikeSharingPlanQuadL": {
+      "value": 1.2388749069614853,
+      "source": "output/research_extension_main/run/campaign/response_analysis.json",
+      "selector": "bike_sharing Planned_CCD quadratic local RMSE",
       "format": ".3f",
       "kind": "empirical"
     },
@@ -4634,17 +6748,73 @@
       "format": ".1f",
       "kind": "empirical"
     },
-    "CLatBikeSharingPlan": {
-      "value": 199.566875,
-      "source": "output/research_extension_main/run/campaign/timing_summary.json",
-      "selector": "bike_sharing Planned_CCD mean 3-session CPU median latency us",
+    "CRespBikeSharingPlanGpWLat": {
+      "value": 2.471933328327457,
+      "source": "output/research_extension_main/run/campaign/response_analysis.json",
+      "selector": "bike_sharing Planned_CCD GP global 95% latent width",
+      "format": ".3f",
+      "kind": "empirical"
+    },
+    "CRespBikeSharingPlanGpWRep": {
+      "value": 3.5600995219657845,
+      "source": "output/research_extension_main/run/campaign/response_analysis.json",
+      "selector": "bike_sharing Planned_CCD GP global 95% replicate width",
+      "format": ".3f",
+      "kind": "empirical"
+    },
+    "CRespBikeSharingSeqQuadCovRep": {
+      "value": 51.66015625,
+      "source": "output/research_extension_main/run/campaign/response_analysis.json",
+      "selector": "bike_sharing Sequential_CCD_GP quadratic global 95% replicate coverage",
       "format": ".1f",
+      "kind": "empirical"
+    },
+    "CRespBikeSharingSeqQuadWRep": {
+      "value": 3.100890196394896,
+      "source": "output/research_extension_main/run/campaign/response_analysis.json",
+      "selector": "bike_sharing Sequential_CCD_GP quadratic global 95% replicate width",
+      "format": ".3f",
+      "kind": "empirical"
+    },
+    "CRespBikeSharingSeqGpQuadGPct": {
+      "value": -9.827421950106615,
+      "source": "output/research_extension_main/run/campaign/response_analysis.json",
+      "selector": "bike_sharing Sequential_CCD_GP GP vs Quad global RMSE pct change",
+      "format": "+.1f",
+      "kind": "empirical"
+    },
+    "CRespBikeSharingSeqGpQuadGWins": {
+      "value": 26.0,
+      "source": "output/research_extension_main/run/campaign/response_analysis.json",
+      "selector": "bike_sharing Sequential_CCD_GP GP wins vs Quad global",
+      "format": ".0f",
+      "kind": "empirical"
+    },
+    "CRespBikeSharingSeqGpQuadLPct": {
+      "value": 1.144913490904247,
+      "source": "output/research_extension_main/run/campaign/response_analysis.json",
+      "selector": "bike_sharing Sequential_CCD_GP GP vs Quad local RMSE pct change",
+      "format": "+.1f",
+      "kind": "empirical"
+    },
+    "CRespBikeSharingSeqGpQuadLWins": {
+      "value": 20.0,
+      "source": "output/research_extension_main/run/campaign/response_analysis.json",
+      "selector": "bike_sharing Sequential_CCD_GP GP wins vs Quad local",
+      "format": ".0f",
       "kind": "empirical"
     },
     "CRespBikeSharingSeqQuadG": {
       "value": 2.342532077343491,
       "source": "output/research_extension_main/run/campaign/response_analysis.json",
       "selector": "bike_sharing Sequential_CCD_GP quadratic global RMSE",
+      "format": ".3f",
+      "kind": "empirical"
+    },
+    "CRespBikeSharingSeqQuadL": {
+      "value": 1.1487155924921746,
+      "source": "output/research_extension_main/run/campaign/response_analysis.json",
+      "selector": "bike_sharing Sequential_CCD_GP quadratic local RMSE",
       "format": ".3f",
       "kind": "empirical"
     },
@@ -4676,17 +6846,80 @@
       "format": ".1f",
       "kind": "empirical"
     },
-    "CLatBikeSharingSeq": {
-      "value": 203.99604166666668,
-      "source": "output/research_extension_main/run/campaign/timing_summary.json",
-      "selector": "bike_sharing Sequential_CCD_GP mean 3-session CPU median latency us",
+    "CRespBikeSharingSeqGpWLat": {
+      "value": 3.5707509010169316,
+      "source": "output/research_extension_main/run/campaign/response_analysis.json",
+      "selector": "bike_sharing Sequential_CCD_GP GP global 95% latent width",
+      "format": ".3f",
+      "kind": "empirical"
+    },
+    "CRespBikeSharingSeqGpWRep": {
+      "value": 3.7961186650703382,
+      "source": "output/research_extension_main/run/campaign/response_analysis.json",
+      "selector": "bike_sharing Sequential_CCD_GP GP global 95% replicate width",
+      "format": ".3f",
+      "kind": "empirical"
+    },
+    "CRespBikeSharingPlanSeqGpGWins": {
+      "value": 32.0,
+      "source": "output/research_extension/campaign_posthoc_diagnostics.json",
+      "selector": "bike_sharing: Planned_CCD wins over Sequential_CCD_GP on GP global RMSE (of 32)",
+      "format": ".0f",
+      "kind": "empirical"
+    },
+    "CRespMagicPlanQuadCovRep": {
+      "value": 91.6015625,
+      "source": "output/research_extension_main/run/campaign/response_analysis.json",
+      "selector": "magic_gamma_telescope Planned_CCD quadratic global 95% replicate coverage",
       "format": ".1f",
+      "kind": "empirical"
+    },
+    "CRespMagicPlanQuadWRep": {
+      "value": 0.006126353780171548,
+      "source": "output/research_extension_main/run/campaign/response_analysis.json",
+      "selector": "magic_gamma_telescope Planned_CCD quadratic global 95% replicate width",
+      "format": ".5f",
+      "kind": "empirical"
+    },
+    "CRespMagicPlanGpQuadGPct": {
+      "value": -28.146076090796335,
+      "source": "output/research_extension_main/run/campaign/response_analysis.json",
+      "selector": "magic_gamma_telescope Planned_CCD GP vs Quad global RMSE pct change",
+      "format": "+.1f",
+      "kind": "empirical"
+    },
+    "CRespMagicPlanGpQuadGWins": {
+      "value": 32.0,
+      "source": "output/research_extension_main/run/campaign/response_analysis.json",
+      "selector": "magic_gamma_telescope Planned_CCD GP wins vs Quad global",
+      "format": ".0f",
+      "kind": "empirical"
+    },
+    "CRespMagicPlanGpQuadLPct": {
+      "value": -48.76624713130649,
+      "source": "output/research_extension_main/run/campaign/response_analysis.json",
+      "selector": "magic_gamma_telescope Planned_CCD GP vs Quad local RMSE pct change",
+      "format": "+.1f",
+      "kind": "empirical"
+    },
+    "CRespMagicPlanGpQuadLWins": {
+      "value": 32.0,
+      "source": "output/research_extension_main/run/campaign/response_analysis.json",
+      "selector": "magic_gamma_telescope Planned_CCD GP wins vs Quad local",
+      "format": ".0f",
       "kind": "empirical"
     },
     "CRespMagicPlanQuadG": {
       "value": 0.0017782734708974611,
       "source": "output/research_extension_main/run/campaign/response_analysis.json",
       "selector": "magic_gamma_telescope Planned_CCD quadratic global RMSE",
+      "format": ".5f",
+      "kind": "empirical"
+    },
+    "CRespMagicPlanQuadL": {
+      "value": 0.0020220307930925575,
+      "source": "output/research_extension_main/run/campaign/response_analysis.json",
+      "selector": "magic_gamma_telescope Planned_CCD quadratic local RMSE",
       "format": ".5f",
       "kind": "empirical"
     },
@@ -4718,17 +6951,73 @@
       "format": ".1f",
       "kind": "empirical"
     },
-    "CLatMagicPlan": {
-      "value": 184.76479166666667,
-      "source": "output/research_extension_main/run/campaign/timing_summary.json",
-      "selector": "magic_gamma_telescope Planned_CCD mean 3-session CPU median latency us",
+    "CRespMagicPlanGpWLat": {
+      "value": 0.0032133530516644413,
+      "source": "output/research_extension_main/run/campaign/response_analysis.json",
+      "selector": "magic_gamma_telescope Planned_CCD GP global 95% latent width",
+      "format": ".5f",
+      "kind": "empirical"
+    },
+    "CRespMagicPlanGpWRep": {
+      "value": 0.004698261699690353,
+      "source": "output/research_extension_main/run/campaign/response_analysis.json",
+      "selector": "magic_gamma_telescope Planned_CCD GP global 95% replicate width",
+      "format": ".5f",
+      "kind": "empirical"
+    },
+    "CRespMagicSeqQuadCovRep": {
+      "value": 68.1640625,
+      "source": "output/research_extension_main/run/campaign/response_analysis.json",
+      "selector": "magic_gamma_telescope Sequential_CCD_GP quadratic global 95% replicate coverage",
       "format": ".1f",
+      "kind": "empirical"
+    },
+    "CRespMagicSeqQuadWRep": {
+      "value": 0.005234925002234055,
+      "source": "output/research_extension_main/run/campaign/response_analysis.json",
+      "selector": "magic_gamma_telescope Sequential_CCD_GP quadratic global 95% replicate width",
+      "format": ".5f",
+      "kind": "empirical"
+    },
+    "CRespMagicSeqGpQuadGPct": {
+      "value": -20.10845387653972,
+      "source": "output/research_extension_main/run/campaign/response_analysis.json",
+      "selector": "magic_gamma_telescope Sequential_CCD_GP GP vs Quad global RMSE pct change",
+      "format": "+.1f",
+      "kind": "empirical"
+    },
+    "CRespMagicSeqGpQuadGWins": {
+      "value": 31.0,
+      "source": "output/research_extension_main/run/campaign/response_analysis.json",
+      "selector": "magic_gamma_telescope Sequential_CCD_GP GP wins vs Quad global",
+      "format": ".0f",
+      "kind": "empirical"
+    },
+    "CRespMagicSeqGpQuadLPct": {
+      "value": -8.156842769450263,
+      "source": "output/research_extension_main/run/campaign/response_analysis.json",
+      "selector": "magic_gamma_telescope Sequential_CCD_GP GP vs Quad local RMSE pct change",
+      "format": "+.1f",
+      "kind": "empirical"
+    },
+    "CRespMagicSeqGpQuadLWins": {
+      "value": 14.0,
+      "source": "output/research_extension_main/run/campaign/response_analysis.json",
+      "selector": "magic_gamma_telescope Sequential_CCD_GP GP wins vs Quad local",
+      "format": ".0f",
       "kind": "empirical"
     },
     "CRespMagicSeqQuadG": {
       "value": 0.002620223378226893,
       "source": "output/research_extension_main/run/campaign/response_analysis.json",
       "selector": "magic_gamma_telescope Sequential_CCD_GP quadratic global RMSE",
+      "format": ".5f",
+      "kind": "empirical"
+    },
+    "CRespMagicSeqQuadL": {
+      "value": 0.0018743284618608523,
+      "source": "output/research_extension_main/run/campaign/response_analysis.json",
+      "selector": "magic_gamma_telescope Sequential_CCD_GP quadratic local RMSE",
       "format": ".5f",
       "kind": "empirical"
     },
@@ -4760,17 +7049,80 @@
       "format": ".1f",
       "kind": "empirical"
     },
-    "CLatMagicSeq": {
-      "value": 187.94583333333333,
-      "source": "output/research_extension_main/run/campaign/timing_summary.json",
-      "selector": "magic_gamma_telescope Sequential_CCD_GP mean 3-session CPU median latency us",
+    "CRespMagicSeqGpWLat": {
+      "value": 0.005026877060738675,
+      "source": "output/research_extension_main/run/campaign/response_analysis.json",
+      "selector": "magic_gamma_telescope Sequential_CCD_GP GP global 95% latent width",
+      "format": ".5f",
+      "kind": "empirical"
+    },
+    "CRespMagicSeqGpWRep": {
+      "value": 0.0058694962272753375,
+      "source": "output/research_extension_main/run/campaign/response_analysis.json",
+      "selector": "magic_gamma_telescope Sequential_CCD_GP GP global 95% replicate width",
+      "format": ".5f",
+      "kind": "empirical"
+    },
+    "CRespMagicPlanSeqGpGWins": {
+      "value": 32.0,
+      "source": "output/research_extension/campaign_posthoc_diagnostics.json",
+      "selector": "magic_gamma_telescope: Planned_CCD wins over Sequential_CCD_GP on GP global RMSE (of 32)",
+      "format": ".0f",
+      "kind": "empirical"
+    },
+    "CRespQsarPlanQuadCovRep": {
+      "value": 94.62890625,
+      "source": "output/research_extension_main/run/campaign/response_analysis.json",
+      "selector": "qsar_biodegradation Planned_CCD quadratic global 95% replicate coverage",
       "format": ".1f",
+      "kind": "empirical"
+    },
+    "CRespQsarPlanQuadWRep": {
+      "value": 0.019089909325312016,
+      "source": "output/research_extension_main/run/campaign/response_analysis.json",
+      "selector": "qsar_biodegradation Planned_CCD quadratic global 95% replicate width",
+      "format": ".5f",
+      "kind": "empirical"
+    },
+    "CRespQsarPlanGpQuadGPct": {
+      "value": 1.4280148492857825,
+      "source": "output/research_extension_main/run/campaign/response_analysis.json",
+      "selector": "qsar_biodegradation Planned_CCD GP vs Quad global RMSE pct change",
+      "format": "+.1f",
+      "kind": "empirical"
+    },
+    "CRespQsarPlanGpQuadGWins": {
+      "value": 18.0,
+      "source": "output/research_extension_main/run/campaign/response_analysis.json",
+      "selector": "qsar_biodegradation Planned_CCD GP wins vs Quad global",
+      "format": ".0f",
+      "kind": "empirical"
+    },
+    "CRespQsarPlanGpQuadLPct": {
+      "value": 0.9704291105671964,
+      "source": "output/research_extension_main/run/campaign/response_analysis.json",
+      "selector": "qsar_biodegradation Planned_CCD GP vs Quad local RMSE pct change",
+      "format": "+.1f",
+      "kind": "empirical"
+    },
+    "CRespQsarPlanGpQuadLWins": {
+      "value": 16.0,
+      "source": "output/research_extension_main/run/campaign/response_analysis.json",
+      "selector": "qsar_biodegradation Planned_CCD GP wins vs Quad local",
+      "format": ".0f",
       "kind": "empirical"
     },
     "CRespQsarPlanQuadG": {
       "value": 0.005136953303554131,
       "source": "output/research_extension_main/run/campaign/response_analysis.json",
       "selector": "qsar_biodegradation Planned_CCD quadratic global RMSE",
+      "format": ".5f",
+      "kind": "empirical"
+    },
+    "CRespQsarPlanQuadL": {
+      "value": 0.005303124321475674,
+      "source": "output/research_extension_main/run/campaign/response_analysis.json",
+      "selector": "qsar_biodegradation Planned_CCD quadratic local RMSE",
       "format": ".5f",
       "kind": "empirical"
     },
@@ -4802,17 +7154,73 @@
       "format": ".1f",
       "kind": "empirical"
     },
-    "CLatQsarPlan": {
-      "value": 151.484375,
-      "source": "output/research_extension_main/run/campaign/timing_summary.json",
-      "selector": "qsar_biodegradation Planned_CCD mean 3-session CPU median latency us",
+    "CRespQsarPlanGpWLat": {
+      "value": 0.012911267560334649,
+      "source": "output/research_extension_main/run/campaign/response_analysis.json",
+      "selector": "qsar_biodegradation Planned_CCD GP global 95% latent width",
+      "format": ".5f",
+      "kind": "empirical"
+    },
+    "CRespQsarPlanGpWRep": {
+      "value": 0.019803575614023974,
+      "source": "output/research_extension_main/run/campaign/response_analysis.json",
+      "selector": "qsar_biodegradation Planned_CCD GP global 95% replicate width",
+      "format": ".5f",
+      "kind": "empirical"
+    },
+    "CRespQsarSeqQuadCovRep": {
+      "value": 89.55078125,
+      "source": "output/research_extension_main/run/campaign/response_analysis.json",
+      "selector": "qsar_biodegradation Sequential_CCD_GP quadratic global 95% replicate coverage",
       "format": ".1f",
+      "kind": "empirical"
+    },
+    "CRespQsarSeqQuadWRep": {
+      "value": 0.018781816777912373,
+      "source": "output/research_extension_main/run/campaign/response_analysis.json",
+      "selector": "qsar_biodegradation Sequential_CCD_GP quadratic global 95% replicate width",
+      "format": ".5f",
+      "kind": "empirical"
+    },
+    "CRespQsarSeqGpQuadGPct": {
+      "value": 0.8657589817877995,
+      "source": "output/research_extension_main/run/campaign/response_analysis.json",
+      "selector": "qsar_biodegradation Sequential_CCD_GP GP vs Quad global RMSE pct change",
+      "format": "+.1f",
+      "kind": "empirical"
+    },
+    "CRespQsarSeqGpQuadGWins": {
+      "value": 20.0,
+      "source": "output/research_extension_main/run/campaign/response_analysis.json",
+      "selector": "qsar_biodegradation Sequential_CCD_GP GP wins vs Quad global",
+      "format": ".0f",
+      "kind": "empirical"
+    },
+    "CRespQsarSeqGpQuadLPct": {
+      "value": 4.598007016110738,
+      "source": "output/research_extension_main/run/campaign/response_analysis.json",
+      "selector": "qsar_biodegradation Sequential_CCD_GP GP vs Quad local RMSE pct change",
+      "format": "+.1f",
+      "kind": "empirical"
+    },
+    "CRespQsarSeqGpQuadLWins": {
+      "value": 15.0,
+      "source": "output/research_extension_main/run/campaign/response_analysis.json",
+      "selector": "qsar_biodegradation Sequential_CCD_GP GP wins vs Quad local",
+      "format": ".0f",
       "kind": "empirical"
     },
     "CRespQsarSeqQuadG": {
       "value": 0.005911149211156472,
       "source": "output/research_extension_main/run/campaign/response_analysis.json",
       "selector": "qsar_biodegradation Sequential_CCD_GP quadratic global RMSE",
+      "format": ".5f",
+      "kind": "empirical"
+    },
+    "CRespQsarSeqQuadL": {
+      "value": 0.00511633573691192,
+      "source": "output/research_extension_main/run/campaign/response_analysis.json",
+      "selector": "qsar_biodegradation Sequential_CCD_GP quadratic local RMSE",
       "format": ".5f",
       "kind": "empirical"
     },
@@ -4844,11 +7252,1103 @@
       "format": ".1f",
       "kind": "empirical"
     },
+    "CRespQsarSeqGpWLat": {
+      "value": 0.013099134506439285,
+      "source": "output/research_extension_main/run/campaign/response_analysis.json",
+      "selector": "qsar_biodegradation Sequential_CCD_GP GP global 95% latent width",
+      "format": ".5f",
+      "kind": "empirical"
+    },
+    "CRespQsarSeqGpWRep": {
+      "value": 0.01964311523399221,
+      "source": "output/research_extension_main/run/campaign/response_analysis.json",
+      "selector": "qsar_biodegradation Sequential_CCD_GP GP global 95% replicate width",
+      "format": ".5f",
+      "kind": "empirical"
+    },
+    "CRespQsarPlanSeqGpGWins": {
+      "value": 27.0,
+      "source": "output/research_extension/campaign_posthoc_diagnostics.json",
+      "selector": "qsar_biodegradation: Planned_CCD wins over Sequential_CCD_GP on GP global RMSE (of 32)",
+      "format": ".0f",
+      "kind": "empirical"
+    },
+    "CGeomRadHalf": {
+      "value": 0.5,
+      "source": "output/research_extension/campaign_posthoc_diagnostics.json",
+      "selector": "coded-space concentration radius 0.5",
+      "format": ".1f",
+      "kind": "protocol"
+    },
+    "CGeomRadOne": {
+      "value": 1.0,
+      "source": "output/research_extension/campaign_posthoc_diagnostics.json",
+      "selector": "coded-space concentration radius 1.0",
+      "format": ".1f",
+      "kind": "protocol"
+    },
+    "CGeomAbaloneRhoFill": {
+      "value": 0.7411829167149084,
+      "source": "output/research_extension/campaign_posthoc_diagnostics.json",
+      "selector": "abalone: spearman(fill_distance, gp_global_rmse)",
+      "format": "+.3f",
+      "kind": "empirical"
+    },
+    "CGeomAbaloneRhoPanel": {
+      "value": 0.7044765807571576,
+      "source": "output/research_extension/campaign_posthoc_diagnostics.json",
+      "selector": "abalone: spearman(panel_dist, gp_global_rmse)",
+      "format": "+.3f",
+      "kind": "empirical"
+    },
+    "CGeomAbalonePlanFill": {
+      "value": 0.7467957976687298,
+      "source": "output/research_extension/campaign_posthoc_diagnostics.json",
+      "selector": "abalone Planned_CCD fill_distance",
+      "format": ".3f",
+      "kind": "empirical"
+    },
+    "CGeomAbalonePlanGlobDist": {
+      "value": 0.40926030187985885,
+      "source": "output/research_extension/campaign_posthoc_diagnostics.json",
+      "selector": "abalone Planned_CCD mean_dist_global_panel",
+      "format": ".3f",
+      "kind": "empirical"
+    },
+    "CGeomAbalonePlanLocDist": {
+      "value": 0.4064708944278658,
+      "source": "output/research_extension/campaign_posthoc_diagnostics.json",
+      "selector": "abalone Planned_CCD mean_dist_local_panel",
+      "format": ".3f",
+      "kind": "empirical"
+    },
+    "CGeomAbalonePlanConcHalf": {
+      "value": 0.8432539682539683,
+      "source": "output/research_extension/campaign_posthoc_diagnostics.json",
+      "selector": "abalone Planned_CCD infill pct within 0.5",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CGeomAbalonePlanConcOne": {
+      "value": 8.53174603174603,
+      "source": "output/research_extension/campaign_posthoc_diagnostics.json",
+      "selector": "abalone Planned_CCD infill pct within 1.0",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CGeomAbalonePlanBnd": {
+      "value": 60.416666666666664,
+      "source": "output/research_extension/campaign_posthoc_diagnostics.json",
+      "selector": "abalone Planned_CCD infill boundary pct",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CGeomAbaloneSeqFill": {
+      "value": 1.09218218345558,
+      "source": "output/research_extension/campaign_posthoc_diagnostics.json",
+      "selector": "abalone Sequential_CCD_GP fill_distance",
+      "format": ".3f",
+      "kind": "empirical"
+    },
+    "CGeomAbaloneSeqGlobDist": {
+      "value": 0.6626367961565954,
+      "source": "output/research_extension/campaign_posthoc_diagnostics.json",
+      "selector": "abalone Sequential_CCD_GP mean_dist_global_panel",
+      "format": ".3f",
+      "kind": "empirical"
+    },
+    "CGeomAbaloneSeqLocDist": {
+      "value": 0.32348059567618564,
+      "source": "output/research_extension/campaign_posthoc_diagnostics.json",
+      "selector": "abalone Sequential_CCD_GP mean_dist_local_panel",
+      "format": ".3f",
+      "kind": "empirical"
+    },
+    "CGeomAbaloneSeqConcHalf": {
+      "value": 45.68452380952381,
+      "source": "output/research_extension/campaign_posthoc_diagnostics.json",
+      "selector": "abalone Sequential_CCD_GP infill pct within 0.5",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CGeomAbaloneSeqConcOne": {
+      "value": 83.23412698412697,
+      "source": "output/research_extension/campaign_posthoc_diagnostics.json",
+      "selector": "abalone Sequential_CCD_GP infill pct within 1.0",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CGeomAbaloneSeqBnd": {
+      "value": 97.56944444444446,
+      "source": "output/research_extension/campaign_posthoc_diagnostics.json",
+      "selector": "abalone Sequential_CCD_GP infill boundary pct",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CGeomBikeSharingRhoFill": {
+      "value": 0.7262479753059993,
+      "source": "output/research_extension/campaign_posthoc_diagnostics.json",
+      "selector": "bike_sharing: spearman(fill_distance, gp_global_rmse)",
+      "format": "+.3f",
+      "kind": "empirical"
+    },
+    "CGeomBikeSharingRhoPanel": {
+      "value": 0.7608651287850671,
+      "source": "output/research_extension/campaign_posthoc_diagnostics.json",
+      "selector": "bike_sharing: spearman(panel_dist, gp_global_rmse)",
+      "format": "+.3f",
+      "kind": "empirical"
+    },
+    "CGeomBikeSharingPlanFill": {
+      "value": 0.7492650830674786,
+      "source": "output/research_extension/campaign_posthoc_diagnostics.json",
+      "selector": "bike_sharing Planned_CCD fill_distance",
+      "format": ".3f",
+      "kind": "empirical"
+    },
+    "CGeomBikeSharingPlanGlobDist": {
+      "value": 0.41962782859110925,
+      "source": "output/research_extension/campaign_posthoc_diagnostics.json",
+      "selector": "bike_sharing Planned_CCD mean_dist_global_panel",
+      "format": ".3f",
+      "kind": "empirical"
+    },
+    "CGeomBikeSharingPlanLocDist": {
+      "value": 0.3935326338043283,
+      "source": "output/research_extension/campaign_posthoc_diagnostics.json",
+      "selector": "bike_sharing Planned_CCD mean_dist_local_panel",
+      "format": ".3f",
+      "kind": "empirical"
+    },
+    "CGeomBikeSharingPlanConcHalf": {
+      "value": 1.240079365079365,
+      "source": "output/research_extension/campaign_posthoc_diagnostics.json",
+      "selector": "bike_sharing Planned_CCD infill pct within 0.5",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CGeomBikeSharingPlanConcOne": {
+      "value": 9.672619047619047,
+      "source": "output/research_extension/campaign_posthoc_diagnostics.json",
+      "selector": "bike_sharing Planned_CCD infill pct within 1.0",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CGeomBikeSharingPlanBnd": {
+      "value": 59.82142857142857,
+      "source": "output/research_extension/campaign_posthoc_diagnostics.json",
+      "selector": "bike_sharing Planned_CCD infill boundary pct",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CGeomBikeSharingSeqFill": {
+      "value": 1.0846895530945297,
+      "source": "output/research_extension/campaign_posthoc_diagnostics.json",
+      "selector": "bike_sharing Sequential_CCD_GP fill_distance",
+      "format": ".3f",
+      "kind": "empirical"
+    },
+    "CGeomBikeSharingSeqGlobDist": {
+      "value": 0.6726456446262828,
+      "source": "output/research_extension/campaign_posthoc_diagnostics.json",
+      "selector": "bike_sharing Sequential_CCD_GP mean_dist_global_panel",
+      "format": ".3f",
+      "kind": "empirical"
+    },
+    "CGeomBikeSharingSeqLocDist": {
+      "value": 0.35592863795126267,
+      "source": "output/research_extension/campaign_posthoc_diagnostics.json",
+      "selector": "bike_sharing Sequential_CCD_GP mean_dist_local_panel",
+      "format": ".3f",
+      "kind": "empirical"
+    },
+    "CGeomBikeSharingSeqConcHalf": {
+      "value": 43.75,
+      "source": "output/research_extension/campaign_posthoc_diagnostics.json",
+      "selector": "bike_sharing Sequential_CCD_GP infill pct within 0.5",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CGeomBikeSharingSeqConcOne": {
+      "value": 82.14285714285715,
+      "source": "output/research_extension/campaign_posthoc_diagnostics.json",
+      "selector": "bike_sharing Sequential_CCD_GP infill pct within 1.0",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CGeomBikeSharingSeqBnd": {
+      "value": 92.70833333333334,
+      "source": "output/research_extension/campaign_posthoc_diagnostics.json",
+      "selector": "bike_sharing Sequential_CCD_GP infill boundary pct",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CGeomMagicRhoFill": {
+      "value": 0.7136589452939283,
+      "source": "output/research_extension/campaign_posthoc_diagnostics.json",
+      "selector": "magic_gamma_telescope: spearman(fill_distance, gp_global_rmse)",
+      "format": "+.3f",
+      "kind": "empirical"
+    },
+    "CGeomMagicRhoPanel": {
+      "value": 0.7325078820889508,
+      "source": "output/research_extension/campaign_posthoc_diagnostics.json",
+      "selector": "magic_gamma_telescope: spearman(panel_dist, gp_global_rmse)",
+      "format": "+.3f",
+      "kind": "empirical"
+    },
+    "CGeomMagicPlanFill": {
+      "value": 0.7628088224823154,
+      "source": "output/research_extension/campaign_posthoc_diagnostics.json",
+      "selector": "magic_gamma_telescope Planned_CCD fill_distance",
+      "format": ".3f",
+      "kind": "empirical"
+    },
+    "CGeomMagicPlanGlobDist": {
+      "value": 0.40737719173560355,
+      "source": "output/research_extension/campaign_posthoc_diagnostics.json",
+      "selector": "magic_gamma_telescope Planned_CCD mean_dist_global_panel",
+      "format": ".3f",
+      "kind": "empirical"
+    },
+    "CGeomMagicPlanLocDist": {
+      "value": 0.4003195971605034,
+      "source": "output/research_extension/campaign_posthoc_diagnostics.json",
+      "selector": "magic_gamma_telescope Planned_CCD mean_dist_local_panel",
+      "format": ".3f",
+      "kind": "empirical"
+    },
+    "CGeomMagicPlanConcHalf": {
+      "value": 0.7936507936507936,
+      "source": "output/research_extension/campaign_posthoc_diagnostics.json",
+      "selector": "magic_gamma_telescope Planned_CCD infill pct within 0.5",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CGeomMagicPlanConcOne": {
+      "value": 10.317460317460318,
+      "source": "output/research_extension/campaign_posthoc_diagnostics.json",
+      "selector": "magic_gamma_telescope Planned_CCD infill pct within 1.0",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CGeomMagicPlanBnd": {
+      "value": 58.48214285714285,
+      "source": "output/research_extension/campaign_posthoc_diagnostics.json",
+      "selector": "magic_gamma_telescope Planned_CCD infill boundary pct",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CGeomMagicSeqFill": {
+      "value": 1.083425601761591,
+      "source": "output/research_extension/campaign_posthoc_diagnostics.json",
+      "selector": "magic_gamma_telescope Sequential_CCD_GP fill_distance",
+      "format": ".3f",
+      "kind": "empirical"
+    },
+    "CGeomMagicSeqGlobDist": {
+      "value": 0.6579062296685542,
+      "source": "output/research_extension/campaign_posthoc_diagnostics.json",
+      "selector": "magic_gamma_telescope Sequential_CCD_GP mean_dist_global_panel",
+      "format": ".3f",
+      "kind": "empirical"
+    },
+    "CGeomMagicSeqLocDist": {
+      "value": 0.47153974332295573,
+      "source": "output/research_extension/campaign_posthoc_diagnostics.json",
+      "selector": "magic_gamma_telescope Sequential_CCD_GP mean_dist_local_panel",
+      "format": ".3f",
+      "kind": "empirical"
+    },
+    "CGeomMagicSeqConcHalf": {
+      "value": 25.694444444444443,
+      "source": "output/research_extension/campaign_posthoc_diagnostics.json",
+      "selector": "magic_gamma_telescope Sequential_CCD_GP infill pct within 0.5",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CGeomMagicSeqConcOne": {
+      "value": 54.11706349206349,
+      "source": "output/research_extension/campaign_posthoc_diagnostics.json",
+      "selector": "magic_gamma_telescope Sequential_CCD_GP infill pct within 1.0",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CGeomMagicSeqBnd": {
+      "value": 89.38492063492063,
+      "source": "output/research_extension/campaign_posthoc_diagnostics.json",
+      "selector": "magic_gamma_telescope Sequential_CCD_GP infill boundary pct",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CGeomQsarRhoFill": {
+      "value": 0.4482936845919378,
+      "source": "output/research_extension/campaign_posthoc_diagnostics.json",
+      "selector": "qsar_biodegradation: spearman(fill_distance, gp_global_rmse)",
+      "format": "+.3f",
+      "kind": "empirical"
+    },
+    "CGeomQsarRhoPanel": {
+      "value": 0.4372013820121533,
+      "source": "output/research_extension/campaign_posthoc_diagnostics.json",
+      "selector": "qsar_biodegradation: spearman(panel_dist, gp_global_rmse)",
+      "format": "+.3f",
+      "kind": "empirical"
+    },
+    "CGeomQsarPlanFill": {
+      "value": 0.7534625141611114,
+      "source": "output/research_extension/campaign_posthoc_diagnostics.json",
+      "selector": "qsar_biodegradation Planned_CCD fill_distance",
+      "format": ".3f",
+      "kind": "empirical"
+    },
+    "CGeomQsarPlanGlobDist": {
+      "value": 0.42152493647367045,
+      "source": "output/research_extension/campaign_posthoc_diagnostics.json",
+      "selector": "qsar_biodegradation Planned_CCD mean_dist_global_panel",
+      "format": ".3f",
+      "kind": "empirical"
+    },
+    "CGeomQsarPlanLocDist": {
+      "value": 0.4067198858728471,
+      "source": "output/research_extension/campaign_posthoc_diagnostics.json",
+      "selector": "qsar_biodegradation Planned_CCD mean_dist_local_panel",
+      "format": ".3f",
+      "kind": "empirical"
+    },
+    "CGeomQsarPlanConcHalf": {
+      "value": 0.5952380952380952,
+      "source": "output/research_extension/campaign_posthoc_diagnostics.json",
+      "selector": "qsar_biodegradation Planned_CCD infill pct within 0.5",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CGeomQsarPlanConcOne": {
+      "value": 8.085317460317459,
+      "source": "output/research_extension/campaign_posthoc_diagnostics.json",
+      "selector": "qsar_biodegradation Planned_CCD infill pct within 1.0",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CGeomQsarPlanBnd": {
+      "value": 58.779761904761905,
+      "source": "output/research_extension/campaign_posthoc_diagnostics.json",
+      "selector": "qsar_biodegradation Planned_CCD infill boundary pct",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CGeomQsarSeqFill": {
+      "value": 1.084175873810539,
+      "source": "output/research_extension/campaign_posthoc_diagnostics.json",
+      "selector": "qsar_biodegradation Sequential_CCD_GP fill_distance",
+      "format": ".3f",
+      "kind": "empirical"
+    },
+    "CGeomQsarSeqGlobDist": {
+      "value": 0.6377648893084166,
+      "source": "output/research_extension/campaign_posthoc_diagnostics.json",
+      "selector": "qsar_biodegradation Sequential_CCD_GP mean_dist_global_panel",
+      "format": ".3f",
+      "kind": "empirical"
+    },
+    "CGeomQsarSeqLocDist": {
+      "value": 0.4898943757662206,
+      "source": "output/research_extension/campaign_posthoc_diagnostics.json",
+      "selector": "qsar_biodegradation Sequential_CCD_GP mean_dist_local_panel",
+      "format": ".3f",
+      "kind": "empirical"
+    },
+    "CGeomQsarSeqConcHalf": {
+      "value": 13.095238095238097,
+      "source": "output/research_extension/campaign_posthoc_diagnostics.json",
+      "selector": "qsar_biodegradation Sequential_CCD_GP infill pct within 0.5",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CGeomQsarSeqConcOne": {
+      "value": 37.94642857142858,
+      "source": "output/research_extension/campaign_posthoc_diagnostics.json",
+      "selector": "qsar_biodegradation Sequential_CCD_GP infill pct within 1.0",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CGeomQsarSeqBnd": {
+      "value": 92.46031746031746,
+      "source": "output/research_extension/campaign_posthoc_diagnostics.json",
+      "selector": "qsar_biodegradation Sequential_CCD_GP infill boundary pct",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CLatAbalonePlan": {
+      "value": 149.85145833333334,
+      "source": "output/research_extension_main/run/campaign/timing_summary.json",
+      "selector": "abalone Planned_CCD mean 3-session CPU median latency us",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CLatAbaloneSeq": {
+      "value": 150.42229166666667,
+      "source": "output/research_extension_main/run/campaign/timing_summary.json",
+      "selector": "abalone Sequential_CCD_GP mean 3-session CPU median latency us",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CLatAbalonePlanMed": {
+      "value": 147.45,
+      "source": "output/research_extension_main/run/campaign/timing_summary.json",
+      "selector": "abalone Planned_CCD median latency us",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CLatAbaloneSeqMed": {
+      "value": 149.925,
+      "source": "output/research_extension_main/run/campaign/timing_summary.json",
+      "selector": "abalone Sequential_CCD_GP median latency us",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CLatAbalonePlanPnf": {
+      "value": 165.58499999999978,
+      "source": "output/research_extension_main/run/campaign/timing_summary.json",
+      "selector": "abalone Planned_CCD p95 latency us",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CLatAbaloneSeqPnf": {
+      "value": 159.55999999999997,
+      "source": "output/research_extension_main/run/campaign/timing_summary.json",
+      "selector": "abalone Sequential_CCD_GP p95 latency us",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CLatAbaloneDiffPct": {
+      "value": 0.38093278482719767,
+      "source": "output/research_extension_main/run/campaign/timing_summary.json",
+      "selector": "abalone Seq minus Plan CPU latency pct change",
+      "format": "+.2f",
+      "kind": "empirical"
+    },
+    "CLatAbaloneSessSdPlan": {
+      "value": 9.560366801024442,
+      "source": "output/research_extension_main/run/campaign/timing_summary.json",
+      "selector": "abalone Planned_CCD session repeatability SD us",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CLatAbaloneSessSdSeq": {
+      "value": 9.127667850568274,
+      "source": "output/research_extension_main/run/campaign/timing_summary.json",
+      "selector": "abalone Sequential_CCD_GP session repeatability SD us",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CTimedAbalonePVal": {
+      "value": 0.005974941256073773,
+      "source": "output/research_extension/campaign_posthoc_diagnostics.json",
+      "selector": "abalone timed search-conditional p-value",
+      "format": ".4f",
+      "kind": "empirical"
+    },
+    "CTimedAbalonePropSec": {
+      "value": 2.8004308750006883,
+      "source": "output/research_extension/campaign_posthoc_diagnostics.json",
+      "selector": "abalone timed mean total GP proposal seconds",
+      "format": ".2f",
+      "kind": "empirical"
+    },
+    "CTimedAbaloneEvalDepthPlan": {
+      "value": 6.0060846698532195,
+      "source": "output/research_extension/campaign_posthoc_diagnostics.json",
+      "selector": "abalone timed Planned_CCD mean evaluated depth",
+      "format": ".2f",
+      "kind": "empirical"
+    },
+    "CTimedAbaloneEvalDepthSeq": {
+      "value": 5.073340119267121,
+      "source": "output/research_extension/campaign_posthoc_diagnostics.json",
+      "selector": "abalone timed Sequential_CCD_GP mean evaluated depth",
+      "format": ".2f",
+      "kind": "empirical"
+    },
+    "CTimedAbaloneDiff": {
+      "value": -0.011626820382270742,
+      "source": "output/research_extension_main/run/campaign/final_results.json",
+      "selector": "abalone timed Seq minus Plan mean test_loss",
+      "format": "+.5f",
+      "kind": "empirical"
+    },
+    "CTimedAbaloneCiLo": {
+      "value": -0.019290684426449482,
+      "source": "output/research_extension_main/run/campaign/final_results.json",
+      "selector": "abalone timed search-conditional CI95 low",
+      "format": "+.5f",
+      "kind": "empirical"
+    },
+    "CTimedAbaloneCiHi": {
+      "value": -0.0039629563380920016,
+      "source": "output/research_extension_main/run/campaign/final_results.json",
+      "selector": "abalone timed search-conditional CI95 high",
+      "format": "+.5f",
+      "kind": "empirical"
+    },
+    "CLatAbaloneDiff": {
+      "value": 0.5708333333333344,
+      "source": "output/research_extension_main/run/campaign/timing_summary.json",
+      "selector": "abalone paired Seq minus Plan CPU latency us",
+      "format": "+.2f",
+      "kind": "empirical"
+    },
+    "CLatAbaloneDiffLo": {
+      "value": -1.157834947926986,
+      "source": "output/research_extension_main/run/campaign/timing_summary.json",
+      "selector": "abalone paired CPU latency CI95 low us",
+      "format": "+.2f",
+      "kind": "empirical"
+    },
+    "CLatAbaloneDiffHi": {
+      "value": 2.299501614593655,
+      "source": "output/research_extension_main/run/campaign/timing_summary.json",
+      "selector": "abalone paired CPU latency CI95 high us",
+      "format": "+.2f",
+      "kind": "empirical"
+    },
+    "CTimedAbaloneEvalDiff": {
+      "value": 10.25,
+      "source": "output/research_extension_main/run/campaign/timed_freeze.json",
+      "selector": "abalone timed eligible eval diff Seq minus Plan",
+      "format": "+.2f",
+      "kind": "empirical"
+    },
+    "CTimedAbalonePropPct": {
+      "value": 4.970558079941105,
+      "source": "output/research_extension/campaign_posthoc_diagnostics.json",
+      "selector": "abalone timed GP proposal share pct",
+      "format": ".2f",
+      "kind": "empirical"
+    },
+    "CTimedAbaloneDepthRho": {
+      "value": -0.9294350880599744,
+      "source": "output/research_extension/campaign_posthoc_diagnostics.json",
+      "selector": "abalone timed Spearman(eval_depth, eligible_evals)",
+      "format": "+.3f",
+      "kind": "empirical"
+    },
+    "CLatAbaloneSessSdMean": {
+      "value": 9.344017325796358,
+      "source": "output/research_extension_main/run/campaign/timing_summary.json",
+      "selector": "abalone mean session repeatability SD us",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CLatAbaloneDepthDiff": {
+      "value": 0.26666666666666666,
+      "source": "output/research_extension_main/run/campaign/final_results.json",
+      "selector": "abalone selected max_depth Seq minus Plan",
+      "format": "+.2f",
+      "kind": "empirical"
+    },
+    "CLatBikeSharingPlan": {
+      "value": 199.566875,
+      "source": "output/research_extension_main/run/campaign/timing_summary.json",
+      "selector": "bike_sharing Planned_CCD mean 3-session CPU median latency us",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CLatBikeSharingSeq": {
+      "value": 203.99604166666668,
+      "source": "output/research_extension_main/run/campaign/timing_summary.json",
+      "selector": "bike_sharing Sequential_CCD_GP mean 3-session CPU median latency us",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CLatBikeSharingPlanMed": {
+      "value": 198.725,
+      "source": "output/research_extension_main/run/campaign/timing_summary.json",
+      "selector": "bike_sharing Planned_CCD median latency us",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CLatBikeSharingSeqMed": {
+      "value": 202.07500000000002,
+      "source": "output/research_extension_main/run/campaign/timing_summary.json",
+      "selector": "bike_sharing Sequential_CCD_GP median latency us",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CLatBikeSharingPlanPnf": {
+      "value": 250.26999999999995,
+      "source": "output/research_extension_main/run/campaign/timing_summary.json",
+      "selector": "bike_sharing Planned_CCD p95 latency us",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CLatBikeSharingSeqPnf": {
+      "value": 252.3125,
+      "source": "output/research_extension_main/run/campaign/timing_summary.json",
+      "selector": "bike_sharing Sequential_CCD_GP p95 latency us",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CLatBikeSharingDiffPct": {
+      "value": 2.2193896991505566,
+      "source": "output/research_extension_main/run/campaign/timing_summary.json",
+      "selector": "bike_sharing Seq minus Plan CPU latency pct change",
+      "format": "+.2f",
+      "kind": "empirical"
+    },
+    "CLatBikeSharingSessSdPlan": {
+      "value": 11.803617394071974,
+      "source": "output/research_extension_main/run/campaign/timing_summary.json",
+      "selector": "bike_sharing Planned_CCD session repeatability SD us",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CLatBikeSharingSessSdSeq": {
+      "value": 12.907809856946127,
+      "source": "output/research_extension_main/run/campaign/timing_summary.json",
+      "selector": "bike_sharing Sequential_CCD_GP session repeatability SD us",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CTimedBikeSharingPVal": {
+      "value": 0.31864865499904427,
+      "source": "output/research_extension/campaign_posthoc_diagnostics.json",
+      "selector": "bike_sharing timed search-conditional p-value",
+      "format": ".4f",
+      "kind": "empirical"
+    },
+    "CTimedBikeSharingPropSec": {
+      "value": 1.5258685900000586,
+      "source": "output/research_extension/campaign_posthoc_diagnostics.json",
+      "selector": "bike_sharing timed mean total GP proposal seconds",
+      "format": ".2f",
+      "kind": "empirical"
+    },
+    "CTimedBikeSharingEvalDepthPlan": {
+      "value": 6.0229093881760685,
+      "source": "output/research_extension/campaign_posthoc_diagnostics.json",
+      "selector": "bike_sharing timed Planned_CCD mean evaluated depth",
+      "format": ".2f",
+      "kind": "empirical"
+    },
+    "CTimedBikeSharingEvalDepthSeq": {
+      "value": 6.46364431642817,
+      "source": "output/research_extension/campaign_posthoc_diagnostics.json",
+      "selector": "bike_sharing timed Sequential_CCD_GP mean evaluated depth",
+      "format": ".2f",
+      "kind": "empirical"
+    },
+    "CTimedBikeSharingDiff": {
+      "value": -0.6835923505770322,
+      "source": "output/research_extension_main/run/campaign/final_results.json",
+      "selector": "bike_sharing timed Seq minus Plan mean test_loss",
+      "format": "+.3f",
+      "kind": "empirical"
+    },
+    "CTimedBikeSharingCiLo": {
+      "value": -2.2853278859452404,
+      "source": "output/research_extension_main/run/campaign/final_results.json",
+      "selector": "bike_sharing timed search-conditional CI95 low",
+      "format": "+.3f",
+      "kind": "empirical"
+    },
+    "CTimedBikeSharingCiHi": {
+      "value": 0.9181431847911762,
+      "source": "output/research_extension_main/run/campaign/final_results.json",
+      "selector": "bike_sharing timed search-conditional CI95 high",
+      "format": "+.3f",
+      "kind": "empirical"
+    },
+    "CLatBikeSharingDiff": {
+      "value": 4.429166666666667,
+      "source": "output/research_extension_main/run/campaign/timing_summary.json",
+      "selector": "bike_sharing paired Seq minus Plan CPU latency us",
+      "format": "+.2f",
+      "kind": "empirical"
+    },
+    "CLatBikeSharingDiffLo": {
+      "value": -0.29539427520450445,
+      "source": "output/research_extension_main/run/campaign/timing_summary.json",
+      "selector": "bike_sharing paired CPU latency CI95 low us",
+      "format": "+.2f",
+      "kind": "empirical"
+    },
+    "CLatBikeSharingDiffHi": {
+      "value": 9.153727608537839,
+      "source": "output/research_extension_main/run/campaign/timing_summary.json",
+      "selector": "bike_sharing paired CPU latency CI95 high us",
+      "format": "+.2f",
+      "kind": "empirical"
+    },
+    "CTimedBikeSharingEvalDiff": {
+      "value": -7.6125,
+      "source": "output/research_extension_main/run/campaign/timed_freeze.json",
+      "selector": "bike_sharing timed eligible eval diff Seq minus Plan",
+      "format": "+.2f",
+      "kind": "empirical"
+    },
+    "CTimedBikeSharingPropPct": {
+      "value": 2.157199433871628,
+      "source": "output/research_extension/campaign_posthoc_diagnostics.json",
+      "selector": "bike_sharing timed GP proposal share pct",
+      "format": ".2f",
+      "kind": "empirical"
+    },
+    "CTimedBikeSharingDepthRho": {
+      "value": -0.0036207285529393403,
+      "source": "output/research_extension/campaign_posthoc_diagnostics.json",
+      "selector": "bike_sharing timed Spearman(eval_depth, eligible_evals)",
+      "format": "+.3f",
+      "kind": "empirical"
+    },
+    "CLatBikeSharingSessSdMean": {
+      "value": 12.35571362550905,
+      "source": "output/research_extension_main/run/campaign/timing_summary.json",
+      "selector": "bike_sharing mean session repeatability SD us",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CLatBikeSharingDepthDiff": {
+      "value": 0.07083333333333333,
+      "source": "output/research_extension_main/run/campaign/final_results.json",
+      "selector": "bike_sharing selected max_depth Seq minus Plan",
+      "format": "+.2f",
+      "kind": "empirical"
+    },
+    "CLatMagicPlan": {
+      "value": 184.76479166666667,
+      "source": "output/research_extension_main/run/campaign/timing_summary.json",
+      "selector": "magic_gamma_telescope Planned_CCD mean 3-session CPU median latency us",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CLatMagicSeq": {
+      "value": 187.94583333333333,
+      "source": "output/research_extension_main/run/campaign/timing_summary.json",
+      "selector": "magic_gamma_telescope Sequential_CCD_GP mean 3-session CPU median latency us",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CLatMagicPlanMed": {
+      "value": 178.5,
+      "source": "output/research_extension_main/run/campaign/timing_summary.json",
+      "selector": "magic_gamma_telescope Planned_CCD median latency us",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CLatMagicSeqMed": {
+      "value": 194.275,
+      "source": "output/research_extension_main/run/campaign/timing_summary.json",
+      "selector": "magic_gamma_telescope Sequential_CCD_GP median latency us",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CLatMagicPlanPnf": {
+      "value": 240.30999999999995,
+      "source": "output/research_extension_main/run/campaign/timing_summary.json",
+      "selector": "magic_gamma_telescope Planned_CCD p95 latency us",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CLatMagicSeqPnf": {
+      "value": 220.18249999999998,
+      "source": "output/research_extension_main/run/campaign/timing_summary.json",
+      "selector": "magic_gamma_telescope Sequential_CCD_GP p95 latency us",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CLatMagicDiffPct": {
+      "value": 1.7216709081704096,
+      "source": "output/research_extension_main/run/campaign/timing_summary.json",
+      "selector": "magic_gamma_telescope Seq minus Plan CPU latency pct change",
+      "format": "+.2f",
+      "kind": "empirical"
+    },
+    "CLatMagicSessSdPlan": {
+      "value": 10.448611283531996,
+      "source": "output/research_extension_main/run/campaign/timing_summary.json",
+      "selector": "magic_gamma_telescope Planned_CCD session repeatability SD us",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CLatMagicSessSdSeq": {
+      "value": 13.250830836729659,
+      "source": "output/research_extension_main/run/campaign/timing_summary.json",
+      "selector": "magic_gamma_telescope Sequential_CCD_GP session repeatability SD us",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CTimedMagicPVal": {
+      "value": 0.5009719313512697,
+      "source": "output/research_extension/campaign_posthoc_diagnostics.json",
+      "selector": "magic_gamma_telescope timed search-conditional p-value",
+      "format": ".4f",
+      "kind": "empirical"
+    },
+    "CTimedMagicPropSec": {
+      "value": 3.0922047825119536,
+      "source": "output/research_extension/campaign_posthoc_diagnostics.json",
+      "selector": "magic_gamma_telescope timed mean total GP proposal seconds",
+      "format": ".2f",
+      "kind": "empirical"
+    },
+    "CTimedMagicEvalDepthPlan": {
+      "value": 5.98315371594593,
+      "source": "output/research_extension/campaign_posthoc_diagnostics.json",
+      "selector": "magic_gamma_telescope timed Planned_CCD mean evaluated depth",
+      "format": ".2f",
+      "kind": "empirical"
+    },
+    "CTimedMagicEvalDepthSeq": {
+      "value": 6.138232197936903,
+      "source": "output/research_extension/campaign_posthoc_diagnostics.json",
+      "selector": "magic_gamma_telescope timed Sequential_CCD_GP mean evaluated depth",
+      "format": ".2f",
+      "kind": "empirical"
+    },
+    "CTimedMagicDiff": {
+      "value": -0.0002736091173037719,
+      "source": "output/research_extension_main/run/campaign/final_results.json",
+      "selector": "magic_gamma_telescope timed Seq minus Plan mean test_loss",
+      "format": "+.5f",
+      "kind": "empirical"
+    },
+    "CTimedMagicCiLo": {
+      "value": -0.0011001534192632695,
+      "source": "output/research_extension_main/run/campaign/final_results.json",
+      "selector": "magic_gamma_telescope timed search-conditional CI95 low",
+      "format": "+.5f",
+      "kind": "empirical"
+    },
+    "CTimedMagicCiHi": {
+      "value": 0.0005529351846557258,
+      "source": "output/research_extension_main/run/campaign/final_results.json",
+      "selector": "magic_gamma_telescope timed search-conditional CI95 high",
+      "format": "+.5f",
+      "kind": "empirical"
+    },
+    "CLatMagicDiff": {
+      "value": 3.1810416666666654,
+      "source": "output/research_extension_main/run/campaign/timing_summary.json",
+      "selector": "magic_gamma_telescope paired Seq minus Plan CPU latency us",
+      "format": "+.2f",
+      "kind": "empirical"
+    },
+    "CLatMagicDiffLo": {
+      "value": -1.2951693429758064,
+      "source": "output/research_extension_main/run/campaign/timing_summary.json",
+      "selector": "magic_gamma_telescope paired CPU latency CI95 low us",
+      "format": "+.2f",
+      "kind": "empirical"
+    },
+    "CLatMagicDiffHi": {
+      "value": 7.657252676309137,
+      "source": "output/research_extension_main/run/campaign/timing_summary.json",
+      "selector": "magic_gamma_telescope paired CPU latency CI95 high us",
+      "format": "+.2f",
+      "kind": "empirical"
+    },
+    "CTimedMagicEvalDiff": {
+      "value": -1.4,
+      "source": "output/research_extension_main/run/campaign/timed_freeze.json",
+      "selector": "magic_gamma_telescope timed eligible eval diff Seq minus Plan",
+      "format": "+.2f",
+      "kind": "empirical"
+    },
+    "CTimedMagicPropPct": {
+      "value": 2.553467119793019,
+      "source": "output/research_extension/campaign_posthoc_diagnostics.json",
+      "selector": "magic_gamma_telescope timed GP proposal share pct",
+      "format": ".2f",
+      "kind": "empirical"
+    },
+    "CTimedMagicDepthRho": {
+      "value": -0.23659263336501035,
+      "source": "output/research_extension/campaign_posthoc_diagnostics.json",
+      "selector": "magic_gamma_telescope timed Spearman(eval_depth, eligible_evals)",
+      "format": "+.3f",
+      "kind": "empirical"
+    },
+    "CLatMagicSessSdMean": {
+      "value": 11.849721060130827,
+      "source": "output/research_extension_main/run/campaign/timing_summary.json",
+      "selector": "magic_gamma_telescope mean session repeatability SD us",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CLatMagicDepthDiff": {
+      "value": 0.3333333333333333,
+      "source": "output/research_extension_main/run/campaign/final_results.json",
+      "selector": "magic_gamma_telescope selected max_depth Seq minus Plan",
+      "format": "+.2f",
+      "kind": "empirical"
+    },
+    "CLatQsarPlan": {
+      "value": 151.484375,
+      "source": "output/research_extension_main/run/campaign/timing_summary.json",
+      "selector": "qsar_biodegradation Planned_CCD mean 3-session CPU median latency us",
+      "format": ".1f",
+      "kind": "empirical"
+    },
     "CLatQsarSeq": {
       "value": 152.08083333333335,
       "source": "output/research_extension_main/run/campaign/timing_summary.json",
       "selector": "qsar_biodegradation Sequential_CCD_GP mean 3-session CPU median latency us",
       "format": ".1f",
+      "kind": "empirical"
+    },
+    "CLatQsarPlanMed": {
+      "value": 149.85,
+      "source": "output/research_extension_main/run/campaign/timing_summary.json",
+      "selector": "qsar_biodegradation Planned_CCD median latency us",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CLatQsarSeqMed": {
+      "value": 151.9,
+      "source": "output/research_extension_main/run/campaign/timing_summary.json",
+      "selector": "qsar_biodegradation Sequential_CCD_GP median latency us",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CLatQsarPlanPnf": {
+      "value": 165.56749999999994,
+      "source": "output/research_extension_main/run/campaign/timing_summary.json",
+      "selector": "qsar_biodegradation Planned_CCD p95 latency us",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CLatQsarSeqPnf": {
+      "value": 159.20999999999998,
+      "source": "output/research_extension_main/run/campaign/timing_summary.json",
+      "selector": "qsar_biodegradation Sequential_CCD_GP p95 latency us",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CLatQsarDiffPct": {
+      "value": 0.39374247894103415,
+      "source": "output/research_extension_main/run/campaign/timing_summary.json",
+      "selector": "qsar_biodegradation Seq minus Plan CPU latency pct change",
+      "format": "+.2f",
+      "kind": "empirical"
+    },
+    "CLatQsarSessSdPlan": {
+      "value": 8.19757034715808,
+      "source": "output/research_extension_main/run/campaign/timing_summary.json",
+      "selector": "qsar_biodegradation Planned_CCD session repeatability SD us",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CLatQsarSessSdSeq": {
+      "value": 8.935012052013853,
+      "source": "output/research_extension_main/run/campaign/timing_summary.json",
+      "selector": "qsar_biodegradation Sequential_CCD_GP session repeatability SD us",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CTimedQsarPVal": {
+      "value": 0.20343800684134583,
+      "source": "output/research_extension/campaign_posthoc_diagnostics.json",
+      "selector": "qsar_biodegradation timed search-conditional p-value",
+      "format": ".4f",
+      "kind": "empirical"
+    },
+    "CTimedQsarPropSec": {
+      "value": 2.295858119999605,
+      "source": "output/research_extension/campaign_posthoc_diagnostics.json",
+      "selector": "qsar_biodegradation timed mean total GP proposal seconds",
+      "format": ".2f",
+      "kind": "empirical"
+    },
+    "CTimedQsarEvalDepthPlan": {
+      "value": 5.988006962555586,
+      "source": "output/research_extension/campaign_posthoc_diagnostics.json",
+      "selector": "qsar_biodegradation timed Planned_CCD mean evaluated depth",
+      "format": ".2f",
+      "kind": "empirical"
+    },
+    "CTimedQsarEvalDepthSeq": {
+      "value": 6.378255864172325,
+      "source": "output/research_extension/campaign_posthoc_diagnostics.json",
+      "selector": "qsar_biodegradation timed Sequential_CCD_GP mean evaluated depth",
+      "format": ".2f",
+      "kind": "empirical"
+    },
+    "CTimedQsarDiff": {
+      "value": 0.005856749062297199,
+      "source": "output/research_extension_main/run/campaign/final_results.json",
+      "selector": "qsar_biodegradation timed Seq minus Plan mean test_loss",
+      "format": "+.5f",
+      "kind": "empirical"
+    },
+    "CTimedQsarCiLo": {
+      "value": -0.004274773369900641,
+      "source": "output/research_extension_main/run/campaign/final_results.json",
+      "selector": "qsar_biodegradation timed search-conditional CI95 low",
+      "format": "+.5f",
+      "kind": "empirical"
+    },
+    "CTimedQsarCiHi": {
+      "value": 0.01598827149449504,
+      "source": "output/research_extension_main/run/campaign/final_results.json",
+      "selector": "qsar_biodegradation timed search-conditional CI95 high",
+      "format": "+.5f",
+      "kind": "empirical"
+    },
+    "CLatQsarDiff": {
+      "value": 0.5964583333333322,
+      "source": "output/research_extension_main/run/campaign/timing_summary.json",
+      "selector": "qsar_biodegradation paired Seq minus Plan CPU latency us",
+      "format": "+.2f",
+      "kind": "empirical"
+    },
+    "CLatQsarDiffLo": {
+      "value": -1.0468406674895274,
+      "source": "output/research_extension_main/run/campaign/timing_summary.json",
+      "selector": "qsar_biodegradation paired CPU latency CI95 low us",
+      "format": "+.2f",
+      "kind": "empirical"
+    },
+    "CLatQsarDiffHi": {
+      "value": 2.2397573341561916,
+      "source": "output/research_extension_main/run/campaign/timing_summary.json",
+      "selector": "qsar_biodegradation paired CPU latency CI95 high us",
+      "format": "+.2f",
+      "kind": "empirical"
+    },
+    "CTimedQsarEvalDiff": {
+      "value": -8.2625,
+      "source": "output/research_extension_main/run/campaign/timed_freeze.json",
+      "selector": "qsar_biodegradation timed eligible eval diff Seq minus Plan",
+      "format": "+.2f",
+      "kind": "empirical"
+    },
+    "CTimedQsarPropPct": {
+      "value": 4.059492782021228,
+      "source": "output/research_extension/campaign_posthoc_diagnostics.json",
+      "selector": "qsar_biodegradation timed GP proposal share pct",
+      "format": ".2f",
+      "kind": "empirical"
+    },
+    "CTimedQsarDepthRho": {
+      "value": -0.6362890200828502,
+      "source": "output/research_extension/campaign_posthoc_diagnostics.json",
+      "selector": "qsar_biodegradation timed Spearman(eval_depth, eligible_evals)",
+      "format": "+.3f",
+      "kind": "empirical"
+    },
+    "CLatQsarSessSdMean": {
+      "value": 8.566291199585967,
+      "source": "output/research_extension_main/run/campaign/timing_summary.json",
+      "selector": "qsar_biodegradation mean session repeatability SD us",
+      "format": ".1f",
+      "kind": "empirical"
+    },
+    "CLatQsarDepthDiff": {
+      "value": 0.3458333333333333,
+      "source": "output/research_extension_main/run/campaign/final_results.json",
+      "selector": "qsar_biodegradation selected max_depth Seq minus Plan",
+      "format": "+.2f",
       "kind": "empirical"
     }
   },
@@ -4920,9 +8420,11 @@
     "output/research_extension/oracle_mechanisms_confirm/oracle_mechanism_results.json": "0f820027877130c1109a1ae2ce0277cd4a2dbdc6a2a60623350a81ead5ce8d94",
     "output/research_extension/oracle_mechanisms_dev/oracle_mechanism_results.json": "3cff572d69b0d89e4bef7ca14d1c6aa2ed39adc926e7a45cbddd8435ab8fb107",
     "output/research_extension/oracle_mechanisms_dev_stabilized/oracle_mechanism_results.json": "f68243a556f6c420dbede4f1bfe90214fe941ebdddd10ed3abac48eabfd7014e",
+    "output/research_extension/gp_ablation_results.json": "9d768eea79112ea546b51c410bd5115980e94fc03021c9bb05be620a13a8ef57",
     "output/research_extension_main/worker/frozen_protocol.json": "1e05ef9f86beca1b0f991b4a9227521d42c618926a2813b2c76c73c6941a17c1",
     "output/research_extension_main/run/campaign/inference_calibration.json": "e4489c4d4410cd0303d07e5ea49d5ac7e81d3620011364b81bbfba45752ca528",
     "output/research_extension_campaign/run/active_time_budget.json": "c12ad32381ecb688b51c940743d6620ec2ae5e21e4523e36ed5c61d021833b0c",
+    "output/research_extension/expanded_statistical_calibration.json": "e747c6f1396014647e6b0c499d13aa57030d9112a2394b04753c84d77063af52",
     "output/research_extension_main/run/campaign/final_results.json": "17672a9802f81ad058345fd515a90e300d61eba1c168829865ffe7c1c7c27cee",
     "output/research_extension_main/run/campaign/timed_freeze.json": "41c9145d90991dd3157fc7d2aad0f17283e96079f9edc19b35491d1452e6fec3",
     "data/regression_suite/search/abalone/manifest.json": "5127ea8eb0b0d284b7f7957de4dbc1293dc82a112d7dc8adaee16d00995b0b14",
@@ -4936,8 +8438,9 @@
     "output/research_extension_main/run/campaign/final_analysis.json": "eb163209cf325d044acf111937952c777aaf05ea5f55658d811a93235472488c",
     "output/research_extension_main/run/campaign/main_assessment_results.json": "7401491a055da29b89e15fc39a92797041d741a80634a356694d945b7235a781",
     "output/research_extension_main/run/campaign/response_analysis.json": "31aa6aa75c11bc5bf8f9d7c6a74e9164220d9b9b45c2b3eaca69935463311531",
+    "output/research_extension/campaign_posthoc_diagnostics.json": "5cf375527e40572a73a9a2a49898a912f30e8b1a367cb968dc3c3d88276d8851",
     "output/research_extension_main/run/campaign/timing_summary.json": "aa7c5cf72c1954aaf95dffec0c62f0ab7029a60221d72d8cc8534caee5b5697e",
-    "report/extension_evidence.py": "dd9d1dcb6fe79c3e51d985ec718c503bbe8db9daf9e494c544e4462bd81548cd",
+    "report/extension_evidence.py": "d32d5c404cf14c48fb78f6f5f5efdc921959a4b06b2957a3c7b2df8e636be8c8",
     "phase_a_rsm_blocking/results/env.json": "d61b16b25bcc0797bf49fade33bb177a3de42ad04aeecd8a0ecf0a8ba77af566",
     "findings/phase_a/figures/explainer_research_pipeline.pdf": "402bf27dd9699582a04520284d7b81be3ce9667ed6d70d7174c2fa9b33fdb11e",
     "findings/phase_a/figures/explainer_design_projection.pdf": "7ffee6253ef190d76b20b1d0ced3fedbc986571737177120aad2aa6c089b76bc",
@@ -5106,16 +8609,28 @@
       "output/research_extension/oracle_mechanisms_dev_stabilized/oracle_mechanism_results.json",
       "output/research_extension/oracle_mechanisms_confirm/oracle_mechanism_results.json"
     ],
+    "phase_c_ablation.pdf": [
+      "output/research_extension/gp_ablation_results.json"
+    ],
+    "phase_c_oracle_regimes.pdf": [
+      "output/research_extension/oracle_mechanisms_confirm/oracle_mechanism_results.json"
+    ],
     "phase_c_forest.pdf": [
       "output/research_extension_main/run/campaign/final_analysis.json",
       "output/research_extension_main/run/campaign/final_results.json",
-      "output/research_extension_main/run/campaign/main_assessment_results.json"
+      "output/research_extension_main/run/campaign/main_assessment_results.json",
+      "output/research_extension/campaign_posthoc_diagnostics.json"
     ],
     "phase_c_checkpoints.pdf": [
       "output/research_extension_main/run/campaign/final_results.json"
     ],
     "phase_c_responses.pdf": [
       "output/research_extension_main/run/campaign/response_analysis.json"
+    ],
+    "phase_c_tradeoff.pdf": [
+      "output/research_extension_main/run/campaign/final_analysis.json",
+      "output/research_extension_main/run/campaign/response_analysis.json",
+      "output/research_extension/campaign_posthoc_diagnostics.json"
     ]
   }
 }

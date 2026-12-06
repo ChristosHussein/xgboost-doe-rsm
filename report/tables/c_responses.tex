@@ -1,14 +1,14 @@
-\begin{tabular}{lrrrrrr}
+\begin{tabular}{lrrrrrrr}
 \toprule
-Dataset & Arm & Quad. global & GP global & GP local & GP cov. (lat./rep.) & CPU ($\mu$s) \\
+Dataset & Arm & Quad. glob. & Quad. loc. & GP glob. & GP loc. & GP cov. (lat./rep.) & GP width (lat./rep.) \\
 \midrule
-Abalone & Planned CCD & \m{CRespAbalonePlanQuadG} & \m{CRespAbalonePlanGpG} & \m{CRespAbalonePlanGpL} & \m{CRespAbalonePlanCovLat}\% / \m{CRespAbalonePlanCovRep}\% & \m{CLatAbalonePlan} \\
- & Seq. CCD--GP & \m{CRespAbaloneSeqQuadG} & \m{CRespAbaloneSeqGpG} & \m{CRespAbaloneSeqGpL} & \m{CRespAbaloneSeqCovLat}\% / \m{CRespAbaloneSeqCovRep}\% & \m{CLatAbaloneSeq} \\
-Bike Sharing & Planned CCD & \m{CRespBikeSharingPlanQuadG} & \m{CRespBikeSharingPlanGpG} & \m{CRespBikeSharingPlanGpL} & \m{CRespBikeSharingPlanCovLat}\% / \m{CRespBikeSharingPlanCovRep}\% & \m{CLatBikeSharingPlan} \\
- & Seq. CCD--GP & \m{CRespBikeSharingSeqQuadG} & \m{CRespBikeSharingSeqGpG} & \m{CRespBikeSharingSeqGpL} & \m{CRespBikeSharingSeqCovLat}\% / \m{CRespBikeSharingSeqCovRep}\% & \m{CLatBikeSharingSeq} \\
-MAGIC Gamma & Planned CCD & \m{CRespMagicPlanQuadG} & \m{CRespMagicPlanGpG} & \m{CRespMagicPlanGpL} & \m{CRespMagicPlanCovLat}\% / \m{CRespMagicPlanCovRep}\% & \m{CLatMagicPlan} \\
- & Seq. CCD--GP & \m{CRespMagicSeqQuadG} & \m{CRespMagicSeqGpG} & \m{CRespMagicSeqGpL} & \m{CRespMagicSeqCovLat}\% / \m{CRespMagicSeqCovRep}\% & \m{CLatMagicSeq} \\
-QSAR Biodeg. & Planned CCD & \m{CRespQsarPlanQuadG} & \m{CRespQsarPlanGpG} & \m{CRespQsarPlanGpL} & \m{CRespQsarPlanCovLat}\% / \m{CRespQsarPlanCovRep}\% & \m{CLatQsarPlan} \\
- & Seq. CCD--GP & \m{CRespQsarSeqQuadG} & \m{CRespQsarSeqGpG} & \m{CRespQsarSeqGpL} & \m{CRespQsarSeqCovLat}\% / \m{CRespQsarSeqCovRep}\% & \m{CLatQsarSeq} \\
+Abalone & Planned CCD & \m{CRespAbalonePlanQuadG} & \m{CRespAbalonePlanQuadL} & \m{CRespAbalonePlanGpG} & \m{CRespAbalonePlanGpL} & \m{CRespAbalonePlanCovLat}\% / \m{CRespAbalonePlanCovRep}\% & \m{CRespAbalonePlanGpWLat} / \m{CRespAbalonePlanGpWRep} \\
+ & Seq. CCD--GP & \m{CRespAbaloneSeqQuadG} & \m{CRespAbaloneSeqQuadL} & \m{CRespAbaloneSeqGpG} & \m{CRespAbaloneSeqGpL} & \m{CRespAbaloneSeqCovLat}\% / \m{CRespAbaloneSeqCovRep}\% & \m{CRespAbaloneSeqGpWLat} / \m{CRespAbaloneSeqGpWRep} \\
+Bike Sharing & Planned CCD & \m{CRespBikeSharingPlanQuadG} & \m{CRespBikeSharingPlanQuadL} & \m{CRespBikeSharingPlanGpG} & \m{CRespBikeSharingPlanGpL} & \m{CRespBikeSharingPlanCovLat}\% / \m{CRespBikeSharingPlanCovRep}\% & \m{CRespBikeSharingPlanGpWLat} / \m{CRespBikeSharingPlanGpWRep} \\
+ & Seq. CCD--GP & \m{CRespBikeSharingSeqQuadG} & \m{CRespBikeSharingSeqQuadL} & \m{CRespBikeSharingSeqGpG} & \m{CRespBikeSharingSeqGpL} & \m{CRespBikeSharingSeqCovLat}\% / \m{CRespBikeSharingSeqCovRep}\% & \m{CRespBikeSharingSeqGpWLat} / \m{CRespBikeSharingSeqGpWRep} \\
+MAGIC Gamma & Planned CCD & \m{CRespMagicPlanQuadG} & \m{CRespMagicPlanQuadL} & \m{CRespMagicPlanGpG} & \m{CRespMagicPlanGpL} & \m{CRespMagicPlanCovLat}\% / \m{CRespMagicPlanCovRep}\% & \m{CRespMagicPlanGpWLat} / \m{CRespMagicPlanGpWRep} \\
+ & Seq. CCD--GP & \m{CRespMagicSeqQuadG} & \m{CRespMagicSeqQuadL} & \m{CRespMagicSeqGpG} & \m{CRespMagicSeqGpL} & \m{CRespMagicSeqCovLat}\% / \m{CRespMagicSeqCovRep}\% & \m{CRespMagicSeqGpWLat} / \m{CRespMagicSeqGpWRep} \\
+QSAR Biodeg. & Planned CCD & \m{CRespQsarPlanQuadG} & \m{CRespQsarPlanQuadL} & \m{CRespQsarPlanGpG} & \m{CRespQsarPlanGpL} & \m{CRespQsarPlanCovLat}\% / \m{CRespQsarPlanCovRep}\% & \m{CRespQsarPlanGpWLat} / \m{CRespQsarPlanGpWRep} \\
+ & Seq. CCD--GP & \m{CRespQsarSeqQuadG} & \m{CRespQsarSeqQuadL} & \m{CRespQsarSeqGpG} & \m{CRespQsarSeqGpL} & \m{CRespQsarSeqCovLat}\% / \m{CRespQsarSeqCovRep}\% & \m{CRespQsarSeqGpWLat} / \m{CRespQsarSeqGpWRep} \\
 \bottomrule
 \end{tabular}
