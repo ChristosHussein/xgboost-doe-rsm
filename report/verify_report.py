@@ -221,7 +221,7 @@ def main():
         (OUT/'verification.json').write_text(json.dumps(result, indent=2)+'\n', encoding='utf-8', newline='\n')
     if args.seal:
         require(args.write, '--seal requires --write')
-        manifest = dict(paper='report.pdf', revision_tag='paper-2026-12-r6', files=publication_files(),
+        manifest = dict(paper='report.pdf', revision_tag='paper-2026-12-r7', files=publication_files(),
                         evidence_archive_sha256=digest(ROOT/'evidence/phase_b.zip'),
                         extension_evidence_archive_sha256=digest(ROOT/'evidence/research_extension.zip'),
                         reference_source_archive_sha256=digest(ROOT/'evidence/phase_a_sources.zip'),

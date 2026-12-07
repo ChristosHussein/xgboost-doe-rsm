@@ -523,6 +523,87 @@ def emit_extension(root: Path, out: Path, metric, table, save_figure):
     )
     metric('CFixedSearchesTotal', total_fixed_searches, proto_path, 'total fixed-fit search trajectories across primary and secondary blocks', '.0f', 'protocol')
 
+    # Phase C methods summary protocol table (c_arms_protocol.tex)
+    metric('CCcdUniqueInit', proto['checkpoints'][0] - 3, proto_path, 'distinct FCCD coordinates at cp=28 (16 corners + 8 axial + 1 center)', '.0f', 'protocol')
+    metric('CCcdUniqueMid', proto['checkpoints'][1] - 3, proto_path, 'distinct CCD-family coordinates at cp=56', '.0f', 'protocol')
+    metric('CCcdUniqueMax', proto['checkpoints'][2] - 3, proto_path, 'distinct CCD-family coordinates at cp=112', '.0f', 'protocol')
+    metric('CCcdCenterRepeats', 4, proto_path, 'FCCD center-point evaluations (1 unique + 3 extra repeats)', '.0f', 'protocol')
+    metric('CCcdExtraRepeats', 3, proto_path, 'extra repeated evaluations from 4 FCCD center runs', '.0f', 'protocol')
+    metric('CTpeStartup', 10, proto_path, 'Optuna TPESampler n_startup_trials', '.0f', 'protocol')
+    arms_headers = ['Method arm (tier)', 'Initial design', 'Augmentation rule', 'Distinct / repeats', 'Selection (cells)']
+    arms_rows = [
+        [
+            'Planned CCD (primary)',
+            'Shared FCCD (\\m{CCkptInit} evals; \\m{CCcdCenterRepeats} center)',
+            'Nested maximin LHS (twelve draws)',
+            '\\m{CCcdUniqueInit}/\\m{CCcdUniqueMid}/\\m{CCcdUniqueMax} (+\\m{CCcdExtraRepeats} rep.)',
+            'Min CV loss (\\m{CPrimaryCells})',
+        ],
+        [
+            'Seq.\\ CCD--GP (primary)',
+            'Shared FCCD (\\m{CCkptInit} evals; \\m{CCcdCenterRepeats} center)',
+            'Stabilized GP--EI (\\m{CGpPoolSize}-pt pool)',
+            '\\m{CCcdUniqueInit}/\\m{CCcdUniqueMid}/\\m{CCcdUniqueMax} (+\\m{CCcdExtraRepeats} rep.)',
+            'Min CV loss (\\m{CPrimaryCells})',
+        ],
+        [
+            'Random-pool CCD (sec.)',
+            'Shared FCCD (\\m{CCkptInit} evals; \\m{CCcdCenterRepeats} center)',
+            'Uniform draw from \\m{CGpPoolSize}-pt pool',
+            '\\m{CCcdUniqueInit}/\\m{CCcdUniqueMid}/\\m{CCcdUniqueMax} (+\\m{CCcdExtraRepeats} rep.)',
+            'Min CV loss (\\m{CSecCells})',
+        ],
+        [
+            'Planned LHS (sec.)',
+            'Shared rank-fifteen LHS (\\m{CCkptInit} pts)',
+            'Nested maximin LHS (twelve draws)',
+            '\\m{CCkptInit}/\\m{CCkptMid}/\\m{CCkptMax} (no rep.)',
+            'Min CV loss (\\m{CSecCells})',
+        ],
+        [
+            'Seq.\\ LHS--GP (sec.)',
+            'Shared rank-fifteen LHS (\\m{CCkptInit} pts)',
+            'Stabilized GP--EI (\\m{CGpPoolSize}-pt pool)',
+            '\\m{CCkptInit}/\\m{CCkptMid}/\\m{CCkptMax} (no rep.)',
+            'Min CV loss (\\m{CSecCells})',
+        ],
+        [
+            'Native LHS (sec.)',
+            'Standalone LHS (opt.\\ seed; no rank check)',
+            'Nested maximin LHS (twelve draws)',
+            '\\m{CCkptInit}/\\m{CCkptMid}/\\m{CCkptMax} (no rep.)',
+            'Min CV loss (\\m{CSecCells})',
+        ],
+        [
+            'Random search (sec.)',
+            'Optuna uniform continuous + integer depth',
+            'Independent Optuna random draws',
+            'Up to \\m{CCkptInit}/\\m{CCkptMid}/\\m{CCkptMax}',
+            'Min CV loss (\\m{CSecCells})',
+        ],
+        [
+            'Single-obj.\\ TPE (sec.)',
+            'Optuna TPE (\\m{CTpeStartup} startup trials)',
+            'Optuna single-objective TPE',
+            'Up to \\m{CCkptInit}/\\m{CCkptMid}/\\m{CCkptMax}',
+            'Min CV loss (\\m{CSecCells})',
+        ],
+        [
+            'Timed primary pair',
+            'Shared FCCD (cached logical time charged)',
+            'Primary rules until frozen time cap',
+            'Eligible before cap (overruns dropped)',
+            'Min eligible (\\m{CTimedCells})',
+        ],
+    ]
+    arms_tex = (
+        '\\begin{tabular}{lllll}\n\\toprule\n'
+        + ' & '.join(arms_headers) + ' \\\\\n\\midrule\n'
+        + ''.join(' & '.join(r) + ' \\\\\n' for r in arms_rows)
+        + '\\bottomrule\n\\end{tabular}\n'
+    )
+    (out / 'tables' / 'c_arms_protocol.tex').write_text(arms_tex, encoding='utf-8', newline='\n')
+
     # Dataset table (c_datasets.tex)
     ds_rows = []
     for ds_id, dtag, dlabel, task_str, _, mfmt in DATASETS:

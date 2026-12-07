@@ -3,21 +3,45 @@
     {
       "document": "report.tex",
       "section": "abstract",
-      "context": "Hyperparameter experiments for gradient-boosted trees often conflate distinct goals: selecting high-performing configurations, predicting unseen configurations, explaining hyperparameter effects, quantifying uncertainty and controlling compute. We investigate under what conditions planned space-filling designs and adaptive Gaussian-process (GP) sequential designs provide complementary advantages for XGBoost. Motivated by lack-of-fit, test-exposure and budget limits uncovered in \\term{Phase A} (California Housing) and \\term{Phase B} (IMDb sentiment), our confirmatory study (\\term{Phase C}) combines synthetic known-oracle suites (\\m{COracleTotalTraj} trajectories plus an independently seeded \\m{CAblTotalTraj}-trajectory two-by-two factorial GP stabilization ablation) with a four-dataset, three-tier sealed tabular campaign (\\m{CFixedSearchesTotal} fixed-fit searches up to \\m{CCkptMax} \\m{CFolds}-fold evaluations and \\m{CTimedRunsTotal} equal-wall-clock searches across Abalone, Bike Sharing, MAGIC Gamma Telescope and QSAR Biodegradation).",
+      "context": "Hyperparameter experiments for gradient-boosted trees often conflate two distinct goals: selecting a high-performing configuration and estimating the response surface across the search region. We examine under what conditions planned space-filling designs and adaptive Gaussian-process (GP) sequential designs provide complementary advantages for XGBoost. Motivated by lack-of-fit, test-exposure and small-budget limits uncovered in \\term{Phase A} (California Housing) and \\term{Phase B} (IMDb sentiment), our confirmatory study (\\term{Phase C}) optimizes predictive loss alone while measuring single-thread CPU inference latency separately across a four-dataset, three-tier sealed tabular campaign (\\m{CFixedSearchesTotal} fixed-fit searches up to \\m{CCkptMax} \\m{CFolds}-fold evaluations and \\m{CTimedRunsTotal} equal-wall-clock searches on Abalone, Bike Sharing, MAGIC Gamma Telescope and QSAR Biodegradation) paired with controlled analytical oracle suites (\\m{COracleTotalTraj} trajectories plus a fresh \\m{CAblTotalTraj}-trajectory two-by-two factorial GP stabilization ablation).",
       "metrics": [
-        "COracleTotalTraj",
-        "CAblTotalTraj",
         "CFixedSearchesTotal",
         "CCkptMax",
         "CFolds",
-        "CTimedRunsTotal"
+        "CTimedRunsTotal",
+        "COracleTotalTraj",
+        "CAblTotalTraj"
       ],
       "text_metrics": []
     },
     {
       "document": "report.tex",
       "section": "abstract",
-      "context": "On analytical oracles, stabilized sequential CCD--GP dominates planned CCD across all smooth structures (\\m{COraSmoothWins} of \\m{COraSmoothTotal} paired confirmation wins; mean regret \\m{COraConfirmSeqCcdRegret} versus \\m{COraConfirmPlanCcdRegret} overall), while narrowing sharply on a discontinuous threshold surface (\\m{COraCaseThreshWins} of \\m{COraCaseThreshTotal}). Our two-by-two factorial ablation (\\m{CAblInstances} fresh instances) demonstrates that tightening kernel length-scale and noise bounds alone drives nearly all accuracy and attribution gains (global RMSE \\m{CAblLegGlobal} to \\m{CAblBndGlobal}; SHAP RMSE \\m{CAblLegShap} to \\m{CAblBndShap}), whereas optimizer restarts alone leave \\m{CAblRstMicroPct}\\% bound-independent micro-length-scale collapse ($<\\m{CAblMicroCut}$), cause \\m{CAblRstSobolBlowups} Sobol explosions and triple proposal time (\\m{CAblBndPropSec}\\,s versus \\m{CAblStabPropSec}\\,s) without improving accuracy once bounds are active.",
+      "context": "On sealed tabular holdouts under Holm-adjusted crossed ANOVA and paired bootstrap inference (audited across \\m{CExpCalTrials} post-release Monte Carlo trials), real-data optimization and global modeling diverge sharply. At budget \\m{CCkptMax}, sequential CCD--GP improves Abalone holdout RMSE by $\\m{CPrimAbaloneDiff}$ ($p_{\\mathrm{Holm}}=\\m{CPrimAbalonePHolm}$, inside the \\m{CDsAbaloneMargin} margin, though multiplicity-adjusted TOST does not establish equivalence at $p_{\\mathrm{TOST}}=\\m{CPrimAbalonePTost}$), is practically equivalent to planned CCD on MAGIC Gamma ($\\m{CPrimMagicDiff}$, $p_{\\mathrm{TOST}} =$~\\m{CPrimMagicPTost}), and remains inconclusive on Bike Sharing ($\\m{CPrimBikeSharingDiff}$) and small-sample QSAR Biodegradation ($\\m{CPrimQsarDiff}$, where logistic regression at \\m{CMethQsarBaseLin} beats all tuned tree arms). Conversely, on post-freeze unseen evaluation panels across all four datasets, space-filling planned CCD yields strictly lower global surrogate RMSE and better \\m{CIntervalLevel}\\% coverage than adaptive sampling---exemplified on Bike Sharing by global GP RMSE \\m{CRespBikeSharingPlanGpG} versus \\m{CRespBikeSharingSeqGpG} and replicate-mean coverage \\m{CRespBikeSharingPlanCovRep}\\% versus \\m{CRespBikeSharingSeqCovRep}\\%---driven by lower coded-space fill distance, while stabilized GPs outperform quadratic polynomials on three of four datasets. Equal-wall-clock GP proposal overhead stays below five percent and separated single-row CPU latencies differ by less than three percent.",
+      "metrics": [
+        "CExpCalTrials",
+        "CCkptMax",
+        "CPrimAbaloneDiff",
+        "CPrimAbalonePHolm",
+        "CDsAbaloneMargin",
+        "CPrimAbalonePTost",
+        "CPrimMagicDiff",
+        "CPrimMagicPTost",
+        "CPrimBikeSharingDiff",
+        "CPrimQsarDiff",
+        "CMethQsarBaseLin",
+        "CIntervalLevel",
+        "CRespBikeSharingPlanGpG",
+        "CRespBikeSharingSeqGpG",
+        "CRespBikeSharingPlanCovRep",
+        "CRespBikeSharingSeqCovRep"
+      ],
+      "text_metrics": []
+    },
+    {
+      "document": "report.tex",
+      "section": "abstract",
+      "context": "On analytical oracles, stabilized sequential CCD--GP dominates planned CCD across all smooth structures (\\m{COraSmoothWins} of \\m{COraSmoothTotal} paired confirmation wins; mean regret \\m{COraConfirmSeqCcdRegret} versus \\m{COraConfirmPlanCcdRegret}), while narrowing sharply on a discontinuous threshold surface (\\m{COraCaseThreshWins} of \\m{COraCaseThreshTotal}). Our two-by-two factorial ablation (\\m{CAblInstances} fresh instances) demonstrates that tightening kernel length-scale and noise bounds alone drives nearly all accuracy and attribution gains (global RMSE \\m{CAblLegGlobal} to \\m{CAblBndGlobal}; SHAP RMSE \\m{CAblLegShap} to \\m{CAblBndShap}), whereas optimizer restarts alone leave \\m{CAblRstMicroPct}\\% bound-independent micro-length-scale collapse ($<\\m{CAblMicroCut}$), cause \\m{CAblRstSobolBlowups} Sobol explosions and triple proposal time (\\m{CAblBndPropSec}\\,s versus \\m{CAblStabPropSec}\\,s) without improving accuracy once bounds are active. Planned space-filling designs with bound-stabilized GPs thus excel at global modeling and calibrated uncertainty, whereas stabilized sequential CCD--GP offers modest optimization gains on smooth larger-sample tasks.",
       "metrics": [
         "COraSmoothWins",
         "COraSmoothTotal",
@@ -35,25 +59,6 @@
         "CAblRstSobolBlowups",
         "CAblBndPropSec",
         "CAblStabPropSec"
-      ],
-      "text_metrics": []
-    },
-    {
-      "document": "report.tex",
-      "section": "abstract",
-      "context": "On sealed tabular holdouts under Holm-adjusted crossed ANOVA and paired bootstrap inference (stress-tested across \\m{CExpCalTrials} post-release Monte Carlo trials), real-data optimization gains are modest and regime-dependent: sequential CCD--GP significantly improves Abalone ($\\m{CPrimAbaloneDiff}$ RMSE, $p_{\\mathrm{Holm}}=\\m{CPrimAbalonePHolm}$, inside the \\m{CDsAbaloneMargin} margin, though multiplicity-adjusted TOST does not establish equivalence at $p_{\\mathrm{TOST}}=\\m{CPrimAbalonePTost}$), is practically equivalent on MAGIC Gamma ($\\m{CPrimMagicDiff}$, $p_{\\mathrm{TOST}} =$~\\m{CPrimMagicPTost}), remains search-variance-limited on Bike Sharing ($\\m{CPrimBikeSharingDiff}$) and remains finite-sample-limited on QSAR Biodegradation ($\\m{CPrimQsarDiff}$, where logistic regression at \\m{CMethQsarBaseLin} beats all tuned tree arms). Across all four real datasets, space-filling planned CCD yields lower global surrogate error and better \\m{CIntervalLevel}\\% coverage than adaptive sampling via lower coded-space fill distance, while stabilized GPs beat quadratic polynomials on three of four datasets. Equal-wall-clock GP overhead stays under five percent and separated single-row CPU latencies differ by under three percent. Planned designs with bound-stabilized GPs thus excel at global modeling and uncertainty, whereas stabilized sequential CCD--GP offers modest optimization gains on smooth larger-sample tasks.",
-      "metrics": [
-        "CExpCalTrials",
-        "CPrimAbaloneDiff",
-        "CPrimAbalonePHolm",
-        "CDsAbaloneMargin",
-        "CPrimAbalonePTost",
-        "CPrimMagicDiff",
-        "CPrimMagicPTost",
-        "CPrimBikeSharingDiff",
-        "CPrimQsarDiff",
-        "CMethQsarBaseLin",
-        "CIntervalLevel"
       ],
       "text_metrics": []
     },
@@ -108,9 +113,18 @@
     {
       "document": "report.tex",
       "section": "Acquisition function, planned continuation and algorithmic pseudocode",
-      "context": "\\item \\texttt{Planned\\_CCD} and \\texttt{Planned\\_LHS} continue from their matched \\m{CCkptInit}-point cores using outcome-independent nested one-step maximin space-filling continuation: at each step, twelve seeded mixed-integer LHS proposals are projected via~\\eqref{eq:projection} and the point maximizing minimum coded Euclidean distance to all prior points (requiring distance above \\texttt{1e-6}) is selected.",
+      "context": "\\item \\texttt{Planned\\_CCD} and \\texttt{Planned\\_LHS} continue from their matched \\m{CCkptInit}-point cores using outcome-independent nested one-step maximin space-filling continuation: at each step, twelve seeded mixed-integer LHS proposals are projected via~\\eqref{eq:projection} and the point maximizing minimum coded Euclidean distance to all prior points (requiring distance above \\texttt{1e-6}) is selected. Because the shared FCCD core contains \\m{CCcdCenterRepeats} center-point replicates (\\m{CCcdExtraRepeats} extra repeats beyond the \\m{CCcdUniqueInit} distinct initial points) and every subsequent step enforces minimum separation \\texttt{1e-6}, \\texttt{Planned\\_CCD}, \\texttt{Sequential\\_CCD\\_GP} and \\texttt{Random\\_Pool\\_CCD} evaluate exactly \\m{CCcdUniqueInit}, \\m{CCcdUniqueMid} and \\m{CCcdUniqueMax} distinct coordinates at budgets \\m{CCkptInit}, \\m{CCkptMid} and \\m{CCkptMax}, respectively.",
       "metrics": [
-        "CCkptInit"
+        "CCkptInit",
+        "CCcdCenterRepeats",
+        "CCcdExtraRepeats",
+        "CCcdUniqueInit",
+        "CCcdUniqueInit",
+        "CCcdUniqueMid",
+        "CCcdUniqueMax",
+        "CCkptInit",
+        "CCkptMid",
+        "CCkptMax"
       ],
       "text_metrics": []
     },
@@ -126,11 +140,46 @@
     {
       "document": "report.tex",
       "section": "Acquisition function, planned continuation and algorithmic pseudocode",
-      "context": "Every trajectory records nested checkpoints at \\m{CCkptInit}, \\m{CCkptMid} and \\m{CCkptMax} complete evaluations and selects the lowest observed development cross-validation loss across the checkpoint prefix (breaking exact ties by earliest evaluation index). Every evaluation is persisted atomically before advancing, so interrupted sessions resume deterministically without recomputing completed evaluations or mutating seed streams. Listing~\\ref{lst:pseudo} summarizes both primary procedures.",
+      "context": "\\item \\texttt{Planned\\_LHS} versus \\texttt{Native\\_LHS}: both arms evaluate \\m{CCkptInit}, \\m{CCkptMid} and \\m{CCkptMax} distinct configurations with zero intentional repeats and use the identical nested one-step maximin LHS augmentation after evaluation \\m{CCkptInit}. They differ strictly in initialization: \\texttt{Planned\\_LHS} shares a quadratic-rank-verified \\m{CCkptInit}-point initial LHS with \\texttt{Sequential\\_LHS\\_GP} (drawn from the shared initialization seed and verified to have rank fifteen for~\\eqref{eq:quad_basis}), whereas \\texttt{Native\\_LHS} draws an independent standalone \\m{CCkptInit}-point mixed-integer maximin LHS directly from its optimizer seed without enforcing quadratic rank or sharing initial evaluations.",
+      "metrics": [
+        "CCkptInit",
+        "CCkptMid",
+        "CCkptMax",
+        "CCkptInit",
+        "CCkptInit",
+        "CCkptInit"
+      ],
+      "text_metrics": []
+    },
+    {
+      "document": "report.tex",
+      "section": "Acquisition function, planned continuation and algorithmic pseudocode",
+      "context": "\\item Standalone Optuna comparators \\texttt{Random\\_Search} and \\texttt{TPE\\_SingleObj}~\\cite{tpe,optuna} (\\m{CTpeStartup} random startup trials before TPE updates) sample directly over the coded domain without an explicit duplicate-exclusion radius.",
+      "metrics": [
+        "CTpeStartup"
+      ],
+      "text_metrics": []
+    },
+    {
+      "document": "report.tex",
+      "section": "Acquisition function, planned continuation and algorithmic pseudocode",
+      "context": "Every trajectory records nested checkpoints at \\m{CCkptInit}, \\m{CCkptMid} and \\m{CCkptMax} complete evaluations and selects the lowest observed development cross-validation loss across the checkpoint prefix (breaking exact ties by earliest evaluation index); equal-wall-clock trajectories select the lowest CV loss among evaluations completed before the frozen time limit. Every evaluation is persisted atomically before advancing, so interrupted sessions resume deterministically without recomputing completed evaluations or mutating seed streams. Table~\\ref{tab:carms} summarizes all Phase~C arms, and Listing~\\ref{lst:pseudo} gives pseudocode for the two primary arms.",
       "metrics": [
         "CCkptInit",
         "CCkptMid",
         "CCkptMax"
+      ],
+      "text_metrics": []
+    },
+    {
+      "document": "report.tex",
+      "section": "Acquisition function, planned continuation and algorithmic pseudocode",
+      "context": "\\caption{Summary of all Phase~C search arms: initial design, point-augmentation rule, distinct coordinates and intentional repeats across checkpoints (\\m{CCkptInit}, \\m{CCkptMid}, \\m{CCkptMax}), final configuration selection criterion and crossed cell count per dataset. Equal-wall-clock timed runs charge both proposal overhead and logical \\m{CFolds}-fold CV fit time (including cached initial evaluations) and exclude any evaluation finishing after the deadline.}\\label{tab:carms}\\end{table}",
+      "metrics": [
+        "CCkptInit",
+        "CCkptMid",
+        "CCkptMax",
+        "CFolds"
       ],
       "text_metrics": []
     },
@@ -191,6 +240,15 @@
     {
       "document": "report.tex",
       "section": "Real-world XGBoost protocol, three-tier sealing and measurement budgets",
+      "context": "The predeclared practical equivalence margins---one percent of frozen development planned RMSE for regression and \\m{CDsMagicMargin} macro-F1 loss (half a percentage point) for binary classification---define a narrow operational indifference zone: gains smaller than one percent relative RMSE or half a macro-F1 point typically fall within routine data-split or retraining noise and rarely justify sacrificing global surrogate fidelity or added search complexity, whereas improvements exceeding those margins represent practically meaningful predictive gains.",
+      "metrics": [
+        "CDsMagicMargin"
+      ],
+      "text_metrics": []
+    },
+    {
+      "document": "report.tex",
+      "section": "Real-world XGBoost protocol, three-tier sealing and measurement budgets",
       "context": "All XGBoost models use histogram tree construction (\\texttt{tree\\_method=hist}) on GPU (\\AcceleratorName{}, verified from booster configuration) with \\m{CFitThreads} host threads, squared-error loss for regression (RMSE) and binary logistic loss for classification (one minus macro F1). Numeric features are cast to single-precision floats and categorical features are one-hot encoded (\\texttt{handle\\_unknown=ignore}) strictly inside each training fold. Development-only tree-count calibration evaluates the grid \\{\\m{CCapGridLow}, \\m{CCapGridMid}, \\m{CCapGridHigh}\\} at the low learning-rate face (\\texttt{(-1,0,0,0)}) on each partition and selects the smallest capacity within one percent of the largest-capacity RMSE (regression) or within \\m{CDsMagicMargin} of the largest-capacity macro F1 (classification).",
       "metrics": [
         "CFitThreads",
@@ -238,13 +296,13 @@
     {
       "document": "report.tex",
       "section": "Real-world XGBoost protocol, three-tier sealing and measurement budgets",
-      "context": "Post-freeze response-surface fidelity is assessed on \\m{CRespPanels} common unseen panels (one per dataset--partition, \\m{CRespGlobalPts} space-filling global points plus \\m{CRespLocalPts} local points sampled within a quarter coded unit and adjacent integer depths of the frozen selection mixture, each evaluated across \\m{CRespReplicates} independent model-seed replicates without acquisition repulsion) across \\m{CRespCellsPerTask} paired search trajectories per dataset. Separated CPU inference latency is timed on pinned single-thread CPU execution across \\m{CTimingSessions} separated sessions (minimum \\m{CTimingGapSec}\\,s gap, \\m{CTimingWarmups} warmups and \\m{CTimingCalls} timed fresh single-row \\texttt{DMatrix} plus \\texttt{Booster.predict} calls cycling over a deterministic label-free \\m{CRespGlobalPts}-row panel per model).",
+      "context": "Post-freeze response-surface fidelity is assessed on \\m{CRespPanels} common unseen panels (one per dataset--partition, evaluated across \\m{CRespCellsPerTask} paired search trajectories per dataset without acquisition repulsion). On each panel, \\m{CRespGlobalPts} common global coordinates are generated by a seeded mixed-integer maximin LHS over the full coded hypercube, while \\m{CRespLocalPts} common local coordinates are generated around an equal-weight mixture of the frozen configurations selected by both compared primary arms on that partition (eight selections drawn from \\texttt{Planned\\_CCD} and eight from \\texttt{Sequential\\_CCD\\_GP}, each perturbed uniformly within a quarter coded unit on continuous factors and within adjacent integer tree depths). Evaluating both arms' surrogates on this balanced common local panel ensures fair comparison even when planned and sequential search converge to different configurations. Every panel coordinate is evaluated across \\m{CRespReplicates} independent model-seed replicates whose mean serves as the observed evaluation target. Separated CPU inference latency is timed on pinned single-thread CPU execution across \\m{CTimingSessions} separated sessions (minimum \\m{CTimingGapSec}\\,s gap, \\m{CTimingWarmups} warmups and \\m{CTimingCalls} timed fresh single-row \\texttt{DMatrix} plus \\texttt{Booster.predict} calls cycling over a deterministic label-free \\m{CRespGlobalPts}-row panel per model).",
       "metrics": [
         "CRespPanels",
+        "CRespCellsPerTask",
         "CRespGlobalPts",
         "CRespLocalPts",
         "CRespReplicates",
-        "CRespCellsPerTask",
         "CTimingSessions",
         "CTimingGapSec",
         "CTimingWarmups",
@@ -903,7 +961,22 @@
     {
       "document": "report.tex",
       "section": "Interval calibration, sharpness and predictive-width trade-offs",
-      "context": "Coverage alone can be gamed by inflating interval widths; Table~\\ref{tab:cresponses} therefore reports both empirical \\m{CIntervalLevel}\\% coverage and mean interval widths. Under space-filling \\texttt{Planned\\_CCD}, stabilized GP achieves near-nominal \\m{CRespReplicates}-replicate global coverage across all four datasets (\\m{CRespAbalonePlanCovRep}\\%, \\m{CRespBikeSharingPlanCovRep}\\%, \\m{CRespMagicPlanCovRep}\\%, \\m{CRespQsarPlanCovRep}\\%) while simultaneously producing \\term{narrower} intervals than quadratic OLS on all three larger datasets: Abalone width \\m{CRespAbalonePlanGpWRep} versus quadratic \\m{CRespAbalonePlanQuadWRep} (coverage \\m{CRespAbalonePlanQuadCovRep}\\%), Bike Sharing \\m{CRespBikeSharingPlanGpWRep} versus \\m{CRespBikeSharingPlanQuadWRep} (coverage \\m{CRespBikeSharingPlanQuadCovRep}\\%) and MAGIC \\m{CRespMagicPlanGpWRep} versus \\m{CRespMagicPlanQuadWRep} (coverage \\m{CRespMagicPlanQuadCovRep}\\%). Under \\texttt{Sequential\\_CCD\\_GP}, however, global replicate coverage degrades substantially on Abalone (\\m{CRespAbaloneSeqCovRep}\\%), Bike Sharing (\\m{CRespBikeSharingSeqCovRep}\\%) and MAGIC (\\m{CRespMagicSeqCovRep}\\%) because adaptive clustering leaves distant global regions extrapolated by stationary Mat\\'ern covariance. Latent-mean \\m{CIntervalLevel}\\% coverage remains below nominal across all datasets (\\m{CRespBikeSharingSeqCovLat}\\% to \\m{CRespAbalonePlanCovLat}\\%) because plug-in kernel estimation neglects hyperparameter uncertainty and mild local nonstationarity; practitioners requiring calibrated global intervals should therefore combine space-filling designs with replicate-level predictive variance~\\eqref{eq:gp_intervals}.",
+      "context": "Interpreting predictive coverage on real datasets requires distinguishing two distinct uncertainty targets in~\\eqref{eq:gp_intervals}: the unobserved noise-free latent mean response ($R = \\infty$) versus the average of \\m{CRespReplicates} independent future model-seed replicates ($R = \\m{CRespReplicates}$). Because the observed target on each unseen panel coordinate is the average of \\m{CRespReplicates} independent stochastic fits, that observed target is itself a finite-sample noisy estimate of the true latent mean. Consequently, latent-mean \\m{CIntervalLevel}\\% intervals ($R = \\infty$) systematically under-cover the noisy \\m{CRespReplicates}-replicate target across all datasets (\\m{CRespBikeSharingSeqCovLat}\\% to \\m{CRespAbalonePlanCovLat}\\%), reflecting both replicate sampling noise and neglected plug-in kernel uncertainty.",
+      "metrics": [
+        "CRespReplicates",
+        "CRespReplicates",
+        "CRespReplicates",
+        "CIntervalLevel",
+        "CRespReplicates",
+        "CRespBikeSharingSeqCovLat",
+        "CRespAbalonePlanCovLat"
+      ],
+      "text_metrics": []
+    },
+    {
+      "document": "report.tex",
+      "section": "Interval calibration, sharpness and predictive-width trade-offs",
+      "context": "Coverage alone can also be gamed by inflating interval widths; Table~\\ref{tab:cresponses} therefore reports empirical \\m{CIntervalLevel}\\% coverage alongside mean interval widths. Under space-filling \\texttt{Planned\\_CCD}, stabilized GP achieves near-nominal \\m{CRespReplicates}-replicate global coverage across all four datasets (\\m{CRespAbalonePlanCovRep}\\%, \\m{CRespBikeSharingPlanCovRep}\\%, \\m{CRespMagicPlanCovRep}\\%, \\m{CRespQsarPlanCovRep}\\%) while simultaneously producing \\term{narrower} intervals than quadratic OLS on all three larger datasets: Abalone width \\m{CRespAbalonePlanGpWRep} versus quadratic \\m{CRespAbalonePlanQuadWRep} (coverage \\m{CRespAbalonePlanQuadCovRep}\\%), Bike Sharing \\m{CRespBikeSharingPlanGpWRep} versus \\m{CRespBikeSharingPlanQuadWRep} (coverage \\m{CRespBikeSharingPlanQuadCovRep}\\%) and MAGIC \\m{CRespMagicPlanGpWRep} versus \\m{CRespMagicPlanQuadWRep} (coverage \\m{CRespMagicPlanQuadCovRep}\\%). Under \\texttt{Sequential\\_CCD\\_GP}, however, even the \\m{CRespReplicates}-replicate interval suffers pronounced undercoverage globally on Abalone (\\m{CRespAbaloneSeqCovRep}\\%), MAGIC (\\m{CRespMagicSeqCovRep}\\%) and especially Bike Sharing (\\m{CRespBikeSharingSeqCovRep}\\% versus \\m{CRespBikeSharingPlanCovRep}\\% under planned sampling), because adaptive clustering leaves distant regions poorly constrained and vulnerable to stationary-kernel extrapolation bias. Practitioners requiring calibrated global uncertainty should therefore pair space-filling designs with replicate-level predictive variance~\\eqref{eq:gp_intervals}, while recognizing that mild undercoverage persists relative to the nominal \\m{CIntervalLevel}\\% target.",
       "metrics": [
         "CIntervalLevel",
         "CRespReplicates",
@@ -920,12 +993,12 @@
         "CRespMagicPlanGpWRep",
         "CRespMagicPlanQuadWRep",
         "CRespMagicPlanQuadCovRep",
+        "CRespReplicates",
         "CRespAbaloneSeqCovRep",
-        "CRespBikeSharingSeqCovRep",
         "CRespMagicSeqCovRep",
-        "CIntervalLevel",
-        "CRespBikeSharingSeqCovLat",
-        "CRespAbalonePlanCovLat"
+        "CRespBikeSharingSeqCovRep",
+        "CRespBikeSharingPlanCovRep",
+        "CIntervalLevel"
       ],
       "text_metrics": []
     },
@@ -1399,6 +1472,126 @@
       "context": "\\caption{Phase~B post-hoc development-only reference sensitivity for selected depth and changed selections out of \\m{BRepeats} repeats.}\\label{fig:sensitivity}\\end{figure}",
       "metrics": [
         "BRepeats"
+      ],
+      "text_metrics": []
+    },
+    {
+      "document": "tables/c_arms_protocol.tex",
+      "section": "table",
+      "context": "Planned CCD (primary) & Shared FCCD (\\m{CCkptInit} evals; \\m{CCcdCenterRepeats} center) & Nested maximin LHS (twelve draws) & \\m{CCcdUniqueInit}/\\m{CCcdUniqueMid}/\\m{CCcdUniqueMax} (+\\m{CCcdExtraRepeats} rep.) & Min CV loss (\\m{CPrimaryCells}) \\\\",
+      "metrics": [
+        "CCkptInit",
+        "CCcdCenterRepeats",
+        "CCcdUniqueInit",
+        "CCcdUniqueMid",
+        "CCcdUniqueMax",
+        "CCcdExtraRepeats",
+        "CPrimaryCells"
+      ],
+      "text_metrics": []
+    },
+    {
+      "document": "tables/c_arms_protocol.tex",
+      "section": "table",
+      "context": "Seq.\\ CCD--GP (primary) & Shared FCCD (\\m{CCkptInit} evals; \\m{CCcdCenterRepeats} center) & Stabilized GP--EI (\\m{CGpPoolSize}-pt pool) & \\m{CCcdUniqueInit}/\\m{CCcdUniqueMid}/\\m{CCcdUniqueMax} (+\\m{CCcdExtraRepeats} rep.) & Min CV loss (\\m{CPrimaryCells}) \\\\",
+      "metrics": [
+        "CCkptInit",
+        "CCcdCenterRepeats",
+        "CGpPoolSize",
+        "CCcdUniqueInit",
+        "CCcdUniqueMid",
+        "CCcdUniqueMax",
+        "CCcdExtraRepeats",
+        "CPrimaryCells"
+      ],
+      "text_metrics": []
+    },
+    {
+      "document": "tables/c_arms_protocol.tex",
+      "section": "table",
+      "context": "Random-pool CCD (sec.) & Shared FCCD (\\m{CCkptInit} evals; \\m{CCcdCenterRepeats} center) & Uniform draw from \\m{CGpPoolSize}-pt pool & \\m{CCcdUniqueInit}/\\m{CCcdUniqueMid}/\\m{CCcdUniqueMax} (+\\m{CCcdExtraRepeats} rep.) & Min CV loss (\\m{CSecCells}) \\\\",
+      "metrics": [
+        "CCkptInit",
+        "CCcdCenterRepeats",
+        "CGpPoolSize",
+        "CCcdUniqueInit",
+        "CCcdUniqueMid",
+        "CCcdUniqueMax",
+        "CCcdExtraRepeats",
+        "CSecCells"
+      ],
+      "text_metrics": []
+    },
+    {
+      "document": "tables/c_arms_protocol.tex",
+      "section": "table",
+      "context": "Planned LHS (sec.) & Shared rank-fifteen LHS (\\m{CCkptInit} pts) & Nested maximin LHS (twelve draws) & \\m{CCkptInit}/\\m{CCkptMid}/\\m{CCkptMax} (no rep.) & Min CV loss (\\m{CSecCells}) \\\\",
+      "metrics": [
+        "CCkptInit",
+        "CCkptInit",
+        "CCkptMid",
+        "CCkptMax",
+        "CSecCells"
+      ],
+      "text_metrics": []
+    },
+    {
+      "document": "tables/c_arms_protocol.tex",
+      "section": "table",
+      "context": "Seq.\\ LHS--GP (sec.) & Shared rank-fifteen LHS (\\m{CCkptInit} pts) & Stabilized GP--EI (\\m{CGpPoolSize}-pt pool) & \\m{CCkptInit}/\\m{CCkptMid}/\\m{CCkptMax} (no rep.) & Min CV loss (\\m{CSecCells}) \\\\",
+      "metrics": [
+        "CCkptInit",
+        "CGpPoolSize",
+        "CCkptInit",
+        "CCkptMid",
+        "CCkptMax",
+        "CSecCells"
+      ],
+      "text_metrics": []
+    },
+    {
+      "document": "tables/c_arms_protocol.tex",
+      "section": "table",
+      "context": "Native LHS (sec.) & Standalone LHS (opt.\\ seed; no rank check) & Nested maximin LHS (twelve draws) & \\m{CCkptInit}/\\m{CCkptMid}/\\m{CCkptMax} (no rep.) & Min CV loss (\\m{CSecCells}) \\\\",
+      "metrics": [
+        "CCkptInit",
+        "CCkptMid",
+        "CCkptMax",
+        "CSecCells"
+      ],
+      "text_metrics": []
+    },
+    {
+      "document": "tables/c_arms_protocol.tex",
+      "section": "table",
+      "context": "Random search (sec.) & Optuna uniform continuous + integer depth & Independent Optuna random draws & Up to \\m{CCkptInit}/\\m{CCkptMid}/\\m{CCkptMax} & Min CV loss (\\m{CSecCells}) \\\\",
+      "metrics": [
+        "CCkptInit",
+        "CCkptMid",
+        "CCkptMax",
+        "CSecCells"
+      ],
+      "text_metrics": []
+    },
+    {
+      "document": "tables/c_arms_protocol.tex",
+      "section": "table",
+      "context": "Single-obj.\\ TPE (sec.) & Optuna TPE (\\m{CTpeStartup} startup trials) & Optuna single-objective TPE & Up to \\m{CCkptInit}/\\m{CCkptMid}/\\m{CCkptMax} & Min CV loss (\\m{CSecCells}) \\\\",
+      "metrics": [
+        "CTpeStartup",
+        "CCkptInit",
+        "CCkptMid",
+        "CCkptMax",
+        "CSecCells"
+      ],
+      "text_metrics": []
+    },
+    {
+      "document": "tables/c_arms_protocol.tex",
+      "section": "table",
+      "context": "Timed primary pair & Shared FCCD (cached logical time charged) & Primary rules until frozen time cap & Eligible before cap (overruns dropped) & Min eligible (\\m{CTimedCells}) \\\\",
+      "metrics": [
+        "CTimedCells"
       ],
       "text_metrics": []
     },
@@ -3385,6 +3578,7 @@
   ],
   "documents": [
     "report.tex",
+    "tables/c_arms_protocol.tex",
     "tables/c_datasets.tex",
     "tables/c_calibration.tex",
     "tables/c_oracles.tex",
@@ -3411,7 +3605,7 @@
     "tables/b_selected.tex",
     "tables/b_operational.tex"
   ],
-  "bibliography_sha256": "5ed5c2183b444c3b05fb154f6bde2c84d1fa0ec7fb09f63498b62aef447e22bd",
+  "bibliography_sha256": "2e22fdf92df2fe7811fdd5b58214a23cfe3d234e2ae699b4558022ba5d3a6b66",
   "exclusions": {
     "references.tex": "Bibliographic metadata; no project observations.",
     "numbers.tex": "Generated definitions checked against the source-backed metric registry.",

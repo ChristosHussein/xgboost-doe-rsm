@@ -38,7 +38,7 @@ python report/verify_report.py --check --self-test
 python report/build_evidence.py --check
 ```
 
-`restore_evidence.py` verifies archive and per-file SHA-256 checksums, restores all Phase B and Phase C observations (135 files across both archives), and refuses to overwrite conflicting local files. `verify_report.py --check --self-test` verifies zero unbound numeric literals, 1,372 bound claim occurrences, independent reconstruction of 827 metrics from raw records (plus 366 source-traced metrics), and 12 negative mutation tests.
+`restore_evidence.py` verifies archive and per-file SHA-256 checksums, restores all Phase B and Phase C observations (135 files across both archives), and refuses to overwrite conflicting local files. `verify_report.py --check --self-test` verifies zero unbound numeric literals, 1,453 bound claim occurrences, independent reconstruction of 833 metrics from raw records (plus 366 source-traced metrics), and 12 negative mutation tests.
 
 ## Run Tests and Replications
 

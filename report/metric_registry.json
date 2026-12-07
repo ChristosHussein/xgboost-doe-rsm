@@ -5411,6 +5411,48 @@
       "format": ".0f",
       "kind": "protocol"
     },
+    "CCcdUniqueInit": {
+      "value": 25.0,
+      "source": "output/research_extension_main/worker/frozen_protocol.json",
+      "selector": "distinct FCCD coordinates at cp=28 (16 corners + 8 axial + 1 center)",
+      "format": ".0f",
+      "kind": "protocol"
+    },
+    "CCcdUniqueMid": {
+      "value": 53.0,
+      "source": "output/research_extension_main/worker/frozen_protocol.json",
+      "selector": "distinct CCD-family coordinates at cp=56",
+      "format": ".0f",
+      "kind": "protocol"
+    },
+    "CCcdUniqueMax": {
+      "value": 109.0,
+      "source": "output/research_extension_main/worker/frozen_protocol.json",
+      "selector": "distinct CCD-family coordinates at cp=112",
+      "format": ".0f",
+      "kind": "protocol"
+    },
+    "CCcdCenterRepeats": {
+      "value": 4.0,
+      "source": "output/research_extension_main/worker/frozen_protocol.json",
+      "selector": "FCCD center-point evaluations (1 unique + 3 extra repeats)",
+      "format": ".0f",
+      "kind": "protocol"
+    },
+    "CCcdExtraRepeats": {
+      "value": 3.0,
+      "source": "output/research_extension_main/worker/frozen_protocol.json",
+      "selector": "extra repeated evaluations from 4 FCCD center runs",
+      "format": ".0f",
+      "kind": "protocol"
+    },
+    "CTpeStartup": {
+      "value": 10.0,
+      "source": "output/research_extension_main/worker/frozen_protocol.json",
+      "selector": "Optuna TPESampler n_startup_trials",
+      "format": ".0f",
+      "kind": "protocol"
+    },
     "CDsAbaloneTreesMin": {
       "value": 100.0,
       "source": "output/research_extension_main/run/campaign/final_results.json",
@@ -8440,7 +8482,7 @@
     "output/research_extension_main/run/campaign/response_analysis.json": "31aa6aa75c11bc5bf8f9d7c6a74e9164220d9b9b45c2b3eaca69935463311531",
     "output/research_extension/campaign_posthoc_diagnostics.json": "5cf375527e40572a73a9a2a49898a912f30e8b1a367cb968dc3c3d88276d8851",
     "output/research_extension_main/run/campaign/timing_summary.json": "aa7c5cf72c1954aaf95dffec0c62f0ab7029a60221d72d8cc8534caee5b5697e",
-    "report/extension_evidence.py": "d32d5c404cf14c48fb78f6f5f5efdc921959a4b06b2957a3c7b2df8e636be8c8",
+    "report/extension_evidence.py": "ca22b34d83a32944a28f4635b87d906fde187eac1f61bce7a75cb0fb84bd1816",
     "phase_a_rsm_blocking/results/env.json": "d61b16b25bcc0797bf49fade33bb177a3de42ad04aeecd8a0ecf0a8ba77af566",
     "findings/phase_a/figures/explainer_research_pipeline.pdf": "402bf27dd9699582a04520284d7b81be3ce9667ed6d70d7174c2fa9b33fdb11e",
     "findings/phase_a/figures/explainer_design_projection.pdf": "7ffee6253ef190d76b20b1d0ced3fedbc986571737177120aad2aa6c089b76bc",
