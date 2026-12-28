@@ -1,0 +1,8 @@
+# Experimental records are frozen bytes, including their recorded line endings.
+results/** -text
+scripts/phase_a_c/config.yaml -text
+*.zip binary
+*.pdf binary
+*.png binary
+*.npz binary
+*.ubj binary

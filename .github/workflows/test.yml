@@ -1,0 +1,57 @@
+name: Research verification
+
+permissions:
+  contents: read
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  test:
+    name: Run Unit Tests and Smoke Checks
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    env:
+      OMP_NUM_THREADS: '4'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    defaults:
+      run:
+        shell: bash
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python-version: ['3.11']
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: 'pip'
+          cache-dependency-path: 'requirements.txt'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+
+      - name: Run unit tests and smoke checks
+        run: |
+          PYTHONPATH=scripts/phase_a_c python -m unittest discover -s tests/phase_a_c -t . -p 'test_*.py'
+          python scripts/phase_a_c/runners/run_extended_regression_study.py --mode smoke --stage all --n-splits 2 --n-seeds 2 --budget 60 --methods Planned_CCD Sequential_CCD_GP Maximin_LHS --time-fractions --cache results/extended_ci_cache --output-dir results/extended_ci_smoke
+          PYTHONPATH=scripts/phase_b python -m unittest discover -s tests/phase_b -t . -p test_protocol_extensions.py
+          python run_experiment.py --smoke
+          python scripts/phase_b/run_phase_b.py --stage smoke --device cpu --threshold-mode capacity_matched --latency-panel-size 32 --consistent-tfidf-perturbations --output-dir results/protocol_smoke --findings-dir results/protocol_smoke/findings
+          python scripts/phase_b/run_phase_b.py --check results/protocol_smoke/smoke_study

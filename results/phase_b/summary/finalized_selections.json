@@ -1,0 +1,127 @@
+{
+  "dataset_id": "imdb-experiment-v1",
+  "development_sha256": "7e580ce512e10396eb8ff09b99089fe51146b4d13b2dd2de8b77e9633b48e1c7",
+  "holdout_sha256": "bf948c02c0f4b125392ffdd310c6bbba04706dd6dddf5802e4f28ec6bc796af7",
+  "preprocessing": {
+    "max_features": 10000,
+    "ngram_range": [
+      1,
+      2
+    ],
+    "sublinear_tf": true
+  },
+  "selections": [
+    {
+      "coded_params": {
+        "x1": 1.0,
+        "x2": -1.0,
+        "x3": 1.0,
+        "x4": -1.0
+      },
+      "method": "static_doe",
+      "replicate": 0
+    },
+    {
+      "coded_params": {
+        "x1": 0.079005096006,
+        "x2": -1.0,
+        "x3": 0.469570940672,
+        "x4": 0.418828243073
+      },
+      "method": "tpe",
+      "replicate": 0
+    },
+    {
+      "coded_params": {
+        "x1": 1.0,
+        "x2": -1.0,
+        "x3": 1.0,
+        "x4": 1.0
+      },
+      "method": "doe",
+      "replicate": 0
+    },
+    {
+      "coded_params": {
+        "x1": 0.513712875008,
+        "x2": -1.0,
+        "x3": -0.507341084649,
+        "x4": -0.794547195293
+      },
+      "method": "tpe",
+      "replicate": 1
+    },
+    {
+      "coded_params": {
+        "x1": 0.0,
+        "x2": -1.0,
+        "x3": 0.0,
+        "x4": 0.0
+      },
+      "method": "static_doe",
+      "replicate": 1
+    },
+    {
+      "coded_params": {
+        "x1": 1.0,
+        "x2": -1.0,
+        "x3": 1.0,
+        "x4": -1.0
+      },
+      "method": "doe",
+      "replicate": 1
+    },
+    {
+      "coded_params": {
+        "x1": 0.0,
+        "x2": -1.0,
+        "x3": 0.0,
+        "x4": 0.0
+      },
+      "method": "static_doe",
+      "replicate": 2
+    },
+    {
+      "coded_params": {
+        "x1": 0.991510374809,
+        "x2": -1.0,
+        "x3": 0.705405566183,
+        "x4": -0.45284777461
+      },
+      "method": "tpe",
+      "replicate": 2
+    },
+    {
+      "coded_params": {
+        "x1": 1.0,
+        "x2": -1.0,
+        "x3": 1.0,
+        "x4": -1.0
+      },
+      "method": "doe",
+      "replicate": 2
+    }
+  ],
+  "training_config": {
+    "acquisition": "hybrid",
+    "adaptive_cycles": 2,
+    "center_replicates": 2,
+    "confirmation_points": 12,
+    "device": "cuda",
+    "holdout_ratio": 0.2,
+    "hv_ref_latency_us": 358.29999999999995,
+    "hv_ref_loss": 1.0,
+    "include_static_baseline": true,
+    "infill_per_cycle": 1,
+    "latency_threshold_us": 162.8,
+    "max_features": 10000,
+    "mode": "research",
+    "n_nuisance_blocks": 5,
+    "n_trees": 600,
+    "random_seed": 42,
+    "search_replicates": 3,
+    "timed_inferences": 500,
+    "training_threads": 4,
+    "warmup_inferences": 100
+  }
+}

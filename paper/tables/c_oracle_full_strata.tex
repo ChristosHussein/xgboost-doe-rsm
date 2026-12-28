@@ -1,0 +1,32 @@
+\begin{tabular}{@{}llrrrrrrr@{}}
+\toprule
+ & & \multicolumn{4}{c}{Mean true regret (budget \m{CCkptMax})} & \multicolumn{3}{c}{GP global RMSE (Seq.\ CCD--GP)} \\
+\cmidrule(lr){3-6}\cmidrule(lr){7-9}
+Structure & Noise & Plan. (conf.) & Seq. (leg.) & Seq. (stab.) & Seq. (conf.) & GP (leg.) & GP (stab.) & GP (conf.) \\
+\midrule
+Additive & Noiseless & \m{COraFullAddNoiselessPlanConf} & \m{COraFullAddNoiselessSeqLeg} & \m{COraFullAddNoiselessSeqStab} & \m{COraFullAddNoiselessSeqConf} & \m{COraFullAddNoiselessGpLeg} & \m{COraFullAddNoiselessGpStab} & \m{COraFullAddNoiselessGpConf} \\
+ & Low & \m{COraFullAddLowPlanConf} & \m{COraFullAddLowSeqLeg} & \m{COraFullAddLowSeqStab} & \m{COraFullAddLowSeqConf} & \m{COraFullAddLowGpLeg} & \m{COraFullAddLowGpStab} & \m{COraFullAddLowGpConf} \\
+ & High & \m{COraFullAddHighPlanConf} & \m{COraFullAddHighSeqLeg} & \m{COraFullAddHighSeqStab} & \m{COraFullAddHighSeqConf} & \m{COraFullAddHighGpLeg} & \m{COraFullAddHighGpStab} & \m{COraFullAddHighGpConf} \\
+ & Heterosc. & \m{COraFullAddHeteroPlanConf} & \m{COraFullAddHeteroSeqLeg} & \m{COraFullAddHeteroSeqStab} & \m{COraFullAddHeteroSeqConf} & \m{COraFullAddHeteroGpLeg} & \m{COraFullAddHeteroGpStab} & \m{COraFullAddHeteroGpConf} \\
+\addlinespace[3pt]
+Interaction & Noiseless & \m{COraFullIntNoiselessPlanConf} & \m{COraFullIntNoiselessSeqLeg} & \m{COraFullIntNoiselessSeqStab} & \m{COraFullIntNoiselessSeqConf} & \m{COraFullIntNoiselessGpLeg} & \m{COraFullIntNoiselessGpStab} & \m{COraFullIntNoiselessGpConf} \\
+ & Low & \m{COraFullIntLowPlanConf} & \m{COraFullIntLowSeqLeg} & \m{COraFullIntLowSeqStab} & \m{COraFullIntLowSeqConf} & \m{COraFullIntLowGpLeg} & \m{COraFullIntLowGpStab} & \m{COraFullIntLowGpConf} \\
+ & High & \m{COraFullIntHighPlanConf} & \m{COraFullIntHighSeqLeg} & \m{COraFullIntHighSeqStab} & \m{COraFullIntHighSeqConf} & \m{COraFullIntHighGpLeg} & \m{COraFullIntHighGpStab} & \m{COraFullIntHighGpConf} \\
+ & Heterosc. & \m{COraFullIntHeteroPlanConf} & \m{COraFullIntHeteroSeqLeg} & \m{COraFullIntHeteroSeqStab} & \m{COraFullIntHeteroSeqConf} & \m{COraFullIntHeteroGpLeg} & \m{COraFullIntHeteroGpStab} & \m{COraFullIntHeteroGpConf} \\
+\addlinespace[3pt]
+Interior shifted & Noiseless & \m{COraFullShiftNoiselessPlanConf} & \m{COraFullShiftNoiselessSeqLeg} & \m{COraFullShiftNoiselessSeqStab} & \m{COraFullShiftNoiselessSeqConf} & \m{COraFullShiftNoiselessGpLeg} & \m{COraFullShiftNoiselessGpStab} & \m{COraFullShiftNoiselessGpConf} \\
+ & Low & \m{COraFullShiftLowPlanConf} & \m{COraFullShiftLowSeqLeg} & \m{COraFullShiftLowSeqStab} & \m{COraFullShiftLowSeqConf} & \m{COraFullShiftLowGpLeg} & \m{COraFullShiftLowGpStab} & \m{COraFullShiftLowGpConf} \\
+ & High & \m{COraFullShiftHighPlanConf} & \m{COraFullShiftHighSeqLeg} & \m{COraFullShiftHighSeqStab} & \m{COraFullShiftHighSeqConf} & \m{COraFullShiftHighGpLeg} & \m{COraFullShiftHighGpStab} & \m{COraFullShiftHighGpConf} \\
+ & Heterosc. & \m{COraFullShiftHeteroPlanConf} & \m{COraFullShiftHeteroSeqLeg} & \m{COraFullShiftHeteroSeqStab} & \m{COraFullShiftHeteroSeqConf} & \m{COraFullShiftHeteroGpLeg} & \m{COraFullShiftHeteroGpStab} & \m{COraFullShiftHeteroGpConf} \\
+\addlinespace[3pt]
+Nonlinear & Noiseless & \m{COraFullNonlinNoiselessPlanConf} & \m{COraFullNonlinNoiselessSeqLeg} & \m{COraFullNonlinNoiselessSeqStab} & \m{COraFullNonlinNoiselessSeqConf} & \m{COraFullNonlinNoiselessGpLeg} & \m{COraFullNonlinNoiselessGpStab} & \m{COraFullNonlinNoiselessGpConf} \\
+ & Low & \m{COraFullNonlinLowPlanConf} & \m{COraFullNonlinLowSeqLeg} & \m{COraFullNonlinLowSeqStab} & \m{COraFullNonlinLowSeqConf} & \m{COraFullNonlinLowGpLeg} & \m{COraFullNonlinLowGpStab} & \m{COraFullNonlinLowGpConf} \\
+ & High & \m{COraFullNonlinHighPlanConf} & \m{COraFullNonlinHighSeqLeg} & \m{COraFullNonlinHighSeqStab} & \m{COraFullNonlinHighSeqConf} & \m{COraFullNonlinHighGpLeg} & \m{COraFullNonlinHighGpStab} & \m{COraFullNonlinHighGpConf} \\
+ & Heterosc. & \m{COraFullNonlinHeteroPlanConf} & \m{COraFullNonlinHeteroSeqLeg} & \m{COraFullNonlinHeteroSeqStab} & \m{COraFullNonlinHeteroSeqConf} & \m{COraFullNonlinHeteroGpLeg} & \m{COraFullNonlinHeteroGpStab} & \m{COraFullNonlinHeteroGpConf} \\
+\addlinespace[3pt]
+Threshold (discont.) & Noiseless & \m{COraFullThreshNoiselessPlanConf} & \m{COraFullThreshNoiselessSeqLeg} & \m{COraFullThreshNoiselessSeqStab} & \m{COraFullThreshNoiselessSeqConf} & \m{COraFullThreshNoiselessGpLeg} & \m{COraFullThreshNoiselessGpStab} & \m{COraFullThreshNoiselessGpConf} \\
+ & Low & \m{COraFullThreshLowPlanConf} & \m{COraFullThreshLowSeqLeg} & \m{COraFullThreshLowSeqStab} & \m{COraFullThreshLowSeqConf} & \m{COraFullThreshLowGpLeg} & \m{COraFullThreshLowGpStab} & \m{COraFullThreshLowGpConf} \\
+ & High & \m{COraFullThreshHighPlanConf} & \m{COraFullThreshHighSeqLeg} & \m{COraFullThreshHighSeqStab} & \m{COraFullThreshHighSeqConf} & \m{COraFullThreshHighGpLeg} & \m{COraFullThreshHighGpStab} & \m{COraFullThreshHighGpConf} \\
+ & Heterosc. & \m{COraFullThreshHeteroPlanConf} & \m{COraFullThreshHeteroSeqLeg} & \m{COraFullThreshHeteroSeqStab} & \m{COraFullThreshHeteroSeqConf} & \m{COraFullThreshHeteroGpLeg} & \m{COraFullThreshHeteroGpStab} & \m{COraFullThreshHeteroGpConf} \\
+\bottomrule
+\end{tabular}

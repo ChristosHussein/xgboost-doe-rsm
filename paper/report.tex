@@ -1,0 +1,944 @@
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[sc]{mathpazo}
+\usepackage[scaled=0.90]{helvet}
+\usepackage{microtype}
+\usepackage[left=0.85in,right=0.85in,top=0.90in,bottom=0.90in,headheight=19pt]{geometry}
+\usepackage{amsmath,amssymb,bm}
+\usepackage{booktabs,array,tabularx}
+\usepackage{graphicx,xcolor}
+\usepackage[font=small,labelfont=bf,skip=5pt]{caption}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage[section]{placeins}
+\usepackage{hyperref,xurl}
+
+\definecolor{linkblue}{HTML}{1B4F72}
+\definecolor{rulegray}{HTML}{B0BAC4}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=linkblue,
+  citecolor=linkblue,
+  urlcolor=linkblue,
+  pdftitle={Planned Versus Adaptive Experimental Designs for XGBoost: Configuration Selection, Global Response Modeling, and Surrogate Stabilization},
+  pdfauthor={Christos Chousein, Christos Koukouvinos, and Stelios Georgiou}
+}
+
+\input{numbers.tex}
+\newcommand{\m}[1]{\csname metric#1\endcsname}
+
+\linespread{1.06}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{0pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.78}
+\setlength{\emergencystretch}{1.8em}
+
+\setlist[itemize]{leftmargin=1.4em,itemsep=2pt,topsep=4pt,parsep=0pt}
+\setlist[enumerate]{leftmargin=1.6em,itemsep=2pt,topsep=4pt,parsep=0pt}
+
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.55em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{13pt plus 3pt minus 2pt}{5pt}
+\titlespacing*{\subsection}{0pt}{9pt plus 2pt minus 1pt}{3pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\itshape Chousein, Koukouvinos, and Georgiou}
+\fancyhead[R]{\footnotesize\itshape Planned vs.\ Adaptive Experimental Designs for XGBoost}
+\fancyfoot[C]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height \headrulewidth\hfill}}
+
+\fancypagestyle{plain}{
+  \fancyhf{}
+  \fancyfoot[C]{\footnotesize\thepage}
+  \renewcommand{\headrulewidth}{0pt}
+}
+
+\algrenewcommand\algorithmicrequire{\textbf{Input:}}
+\algrenewcommand\algorithmicensure{\textbf{Output:}}
+
+\begin{document}
+\thispagestyle{plain}
+
+\begin{center}
+  {\LARGE\bfseries Planned Versus Adaptive Experimental Designs for XGBoost}\\[0.35em]
+  {\large Configuration Selection, Global Response Modeling, Surrogate Stabilization, and Statistical Explanation}
+\end{center}
+\vspace{0.6em}
+\noindent{\normalsize\bfseries
+Christos Chousein\\[0.15em]
+Christos Koukouvinos\\[0.15em]
+Stelios Georgiou}
+\vspace{0.7em}
+
+\noindent\rule{\textwidth}{0.5pt}
+\vspace{-0.4em}
+\begin{abstract}\noindent
+Hyperparameter studies for gradient-boosted trees frequently conflate two distinct goals: selecting a single high-performing configuration and estimating the response surface accurately across the search domain. We evaluate when planned space-filling designs and adaptive Gaussian-process (GP) sequential designs provide complementary advantages for XGBoost. Optimizing predictive cross-validation loss alone and benchmarking single-thread CPU inference latency separately, we compare matched face-centered central composite designs (CCD) augmented by nested maximin Latin hypercube sampling (Planned CCD) against GP expected improvement (Sequential CCD--GP) and six secondary baselines across four sealed UCI tabular datasets (\m{CFixedSearchesTotal} fixed-fit trajectories up to \m{CCkptMax} \m{CFolds}-fold evaluations and \m{CTimedRunsTotal} equal-wall-clock runs) alongside controlled analytical oracles (\m{COracleTotalTraj} benchmark trajectories and a \m{CAblTotalTraj}-trajectory $2\times 2$ GP stabilization ablation).
+
+Across sealed tabular holdouts under Holm-adjusted crossed ANOVA and paired bootstrap inference, configuration selection and global response modeling diverge sharply. At budget \m{CCkptMax}, Sequential CCD--GP improves Abalone holdout RMSE by \m{CPrimAbaloneImp} ($p_{\mathrm{Holm}}=\m{CPrimAbalonePHolm}$; pointwise \m{CIntervalLevel}\% CI $[\m{CPrimAbaloneCiLoFour},\,\m{CPrimAbaloneCiHiFour}]$, though Holm-adjusted equivalence is not established at $p_{\mathrm{TOST}}=\m{CPrimAbalonePTost}$), is practically equivalent to Planned CCD on MAGIC Gamma ($p_{\mathrm{TOST}} =$~\m{CPrimMagicPTost}), and remains inconclusive on Bike Sharing and small-sample QSAR Biodegradation (where logistic regression at \m{CMethQsarBaseLin} beats all tuned tree ensembles). Conversely, on unseen evaluation panels across all four datasets, Planned CCD yields strictly lower global GP RMSE and better \m{CRespReplicates}-replicate \m{CIntervalLevel}\% coverage than Sequential CCD--GP---most visibly on Bike Sharing, where global GP RMSE is \m{CRespBikeSharingPlanGpG} under planned sampling versus \m{CRespBikeSharingSeqGpG} under sequential sampling and replicate coverage is \m{CRespBikeSharingPlanCovRep}\% versus \m{CRespBikeSharingSeqCovRep}\%---an advantage consistently associated with lower coded-space fill distance. Planned CCD also yields strictly lower cross-trajectory dispersion in stabilized GP interventional SHAP shares and total-order functional-ANOVA Sobol indices on every dataset. Stabilized GPs outperform quadratic polynomials on three of four datasets, keep wall-clock proposal overhead below five percent, and exhibit small single-row CPU latency differences whose search-conditional \m{CIntervalLevel}\% confidence intervals include zero. On analytical oracles, Sequential CCD--GP dominates Planned CCD on smooth surfaces (\m{COraSmoothWins}/\m{COraSmoothTotal} paired wins) but narrows on a discontinuous threshold surface (\m{COraCaseThreshWins}/\m{COraCaseThreshTotal}), and our $2\times 2$ ablation isolates a revised kernel parameterization (updated signal-variance, length-scale, and white-noise bounds plus interior noise initialization) from multi-start optimizer restarts, showing that the revised kernel parameterization accounts for nearly all accuracy and Shapley attribution gains without the threefold runtime cost of restarts.
+\end{abstract}
+\vspace{0.25em}
+\noindent\textbf{Keywords:} design of experiments, XGBoost, Gaussian processes, hyperparameter optimization, response surface methodology, sequential design, equivalence testing, SHAP, Sobol indices.
+
+\vspace{-0.35em}
+\noindent\rule{\textwidth}{0.5pt}
+\vspace{0.2em}
+
+\section{Introduction}\label{sec:intro}
+Hyperparameter experimentation for gradient-boosted decision trees such as XGBoost~\cite{xgboost} is commonly framed as pure black-box minimization. In scientific and engineering practice, however, tuning campaigns over learning rate, tree depth, row subsampling, and $L_2$ regularization routinely serve two distinct objectives that pull sampling geometry in opposite directions: \emph{selecting a single configuration} that generalizes well to unseen test data, and \emph{estimating the response surface globally} across the hyperparameter domain to support prediction, uncertainty quantification, and factor-importance explanation.
+
+Classical design of experiments (DOE) and response surface methodology (RSM) distribute evaluations deliberately across the factor region to estimate main effects, interactions, curvature, and pure replication error with low variance~\cite{boxwilson,montgomery,rsm,ccd}. By contrast, Bayesian optimization and sequential parameter optimization concentrate evaluations near promising optima via a probabilistic surrogate~\cite{jones,spo,snoek,shahriari}. When evaluations cluster near an estimated optimum, local search accuracy can improve while distant regions of the domain become poorly constrained, degrading global surrogate predictions, predictive-interval calibration, and global sensitivity explanations. This paper investigates the central question: \emph{under what conditions do planned and adaptive experimental designs provide complementary advantages for hyperparameter optimization, global response modeling, and reliable statistical explanation?}
+
+The confirmatory design developed here was directly motivated by methodological limitations uncovered in two preliminary multi-objective XGBoost studies---a blocked CCD study on California Housing regression (Preliminary Study~A) and a small-budget sequential CCD and MO-TPE study on IMDb sentiment classification (Preliminary Study~B), preserved completely with residual diagnostics, sensitivity grids, and local word-perturbation analyses in Supplementary Sections~\ref{supp:phase_a} and~\ref{supp:phase_b}. Those earlier studies established that random data-split variation must be blocked rather than conflated with hyperparameter effects, but they also revealed persistent quadratic lack of fit, optimistic response-surface extrapolation, online-versus-verified latency disagreement, asymmetric repulsion of adaptive infill from reserved evaluation coordinates, small adaptive budgets, and prior exposure of test partitions. To eliminate those confounds cleanly, our confirmatory study optimizes predictive cross-validation loss alone and benchmarks single-thread CPU inference latency separately on the final refitted models, expands budgets up to \m{CCkptMax} complete \m{CFolds}-fold evaluations across four freshly sealed tabular datasets, evaluates unseen response panels without repulsion bias, and separates search randomization from finite-sample test uncertainty.
+
+This article makes three main contributions:
+\begin{enumerate}
+\item \textbf{Empirical characterization of configuration selection versus global response modeling and explanation stability.} Across four freshly sealed UCI tabular datasets, we pair Holm-adjusted crossed difference and equivalence inference with common unseen response panels, post-hoc GP SHAP and Sobol explanation stability audits, and coded-space geometric diagnostics. At equal evaluation budgets, Sequential CCD--GP improves holdout RMSE on Abalone (\m{CPrimAbaloneImp}) while Planned CCD yields strictly lower global GP RMSE, better \m{CRespReplicates}-replicate interval coverage (e.g., Bike Sharing global RMSE \m{CRespBikeSharingPlanGpG} vs.\ \m{CRespBikeSharingSeqGpG}; \m{CIntervalLevel}\% coverage \m{CRespBikeSharingPlanCovRep}\% vs.\ \m{CRespBikeSharingSeqCovRep}\%), and strictly lower cross-trajectory SHAP and Sobol explanation dispersion on all four datasets, where greater coded-space fill distance is consistently associated with higher global surrogate prediction error.
+\item \textbf{Mechanistic isolation of Gaussian process stabilization and length-scale collapse.} Using analytical oracles where exact closed-form Shapley and functional-ANOVA Sobol ground truth is known (complementing cross-trajectory explanation stability measured on the four real tabular datasets), we show exactly where a revised GP specification improves performance (high and heteroscedastic noise on smooth surfaces) and perform a controlled $2\times 2$ factorial ablation separating the revised kernel parameterization (jointly updating signal-variance, length-scale, and white-noise bounds plus interior noise initialization) from multi-start optimizer restarts using bound-independent length-scale diagnostics.
+\item \textbf{Practical efficiency and regime-dependent deployment guidance.} Dedicated equal-wall-clock searches and three-session pinned CPU latency benchmarks show that stabilized GP proposal overhead remains below five percent of wall-clock search time (throughput differences are governed instead by tree-depth fit cost), separated single-row CPU latency differences are small ($\m{CLatAbaloneDiffPct}\%$ to $\m{CLatBikeSharingDiffPct}\%$) with search-conditional \m{CIntervalLevel}\% confidence intervals including zero under the microbenchmark protocol, and small noisy datasets exhibit a pattern consistent with adaptive selection overfitting where a linear baseline outperforms all tuned tree ensembles.
+\end{enumerate}
+
+\section{Related Work}\label{sec:related}
+\subsection{Designed experiments, response surfaces, and space-filling designs}
+Classical response surface methodology originates with Box and Wilson~\cite{boxwilson}, pairing factorial corners, axial star points, and replicated center points in central composite designs to separate linear trends, pairwise interactions, quadratic curvature, and pure error~\cite{ccd,montgomery,rsm}. When accuracy and speed compete, desirability functions combine fitted surfaces into scalar compromise scores~\cite{desirability}. For nonlinear computer experiments where quadratic polynomials exhibit global bias, Sacks et al.~\cite{sacks}, Santner et al.~\cite{santner}, and Gramacy~\cite{gramacy} established Gaussian process kriging paired with space-filling Latin hypercube and maximin designs~\cite{joseph}. Within machine learning, Lujan-Moreno et al.~\cite{lujan} applied fractional factorial and CCD designs to random-forest tuning, Bartz-Beielstein et al.~\cite{spo} introduced sequential parameter optimization combining designed cores with surrogate refinement, and Yang and Zhang~\cite{yang} proposed sequential uniform designs (SeqUD) that zoom nested uniform designs into shrinking sub-regions for hyperparameter optimization. Whereas Yang and Zhang focus on adaptive domain zooming for configuration selection, our comparison adds three complementary dimensions: we hold the full coded domain fixed to contrast outcome-independent nested space-filling continuation (Planned CCD, Planned LHS, and Native LHS) against GP expected improvement (Sequential CCD--GP and Sequential LHS--GP) under matched initial cores, evaluate both final holdout loss and global unseen response-surface accuracy and coverage on separate panels, and apply Holm-adjusted difference and equivalence inference under crossed seed and partition uncertainty.
+
+\subsection{Bayesian optimization, surrogate stability, and tree-structured search}
+Sequential model-based optimization using GP expected improvement traces back to Jones, Schonlau, and Welch~\cite{jones} and was popularized for machine-learning tuning by Snoek et al.~\cite{snoek} and surveyed by Shahriari et al.~\cite{shahriari} and Bischl et al.~\cite{bischl}. Non-GP alternatives include random search~\cite{randomsearch}, tree-structured Parzen estimators (TPE)~\cite{tpe}, multi-objective TPE (MO-TPE)~\cite{motpe}, and frameworks such as Optuna~\cite{optuna}. Despite mature GP theory~\cite{rasmussen}, maximum-likelihood estimation of anisotropic kernel length scales is vulnerable to flat likelihood plateaus, near-singular covariance matrices, and boundary collapse when evaluations cluster tightly or involve discrete integer factors~\cite{macdonald,basak,gramacy}. Rather than treating GP fitting as a black box, we isolate the main and interactive effects of a revised kernel parameterization (jointly updating signal-variance, length-scale, and white-noise bounds plus interior noise initialization) versus multi-start L-BFGS restarts in a $2\times 2$ factorial ablation and demonstrate how warning-based boundary counts can mask severe numerical collapse.
+
+\subsection{Hyperparameter explanation, sensitivity analysis, and benchmarking rigor}
+Interpreting how hyperparameters drive model performance requires global sensitivity methods such as variance-based Sobol indices~\cite{sobol}, Saltelli quasi-random estimators~\cite{saltelli}, functional ANOVA (fANOVA)~\cite{fanova}, Shapley values and interaction indices~\cite{shap,interactions}, local linear surrogates such as LIME~\cite{lime}, and partial dependence diagnostics~\cite{moosbauer}. Crucially, Moosbauer et al.~\cite{moosbauer,moosbauerbax} demonstrated that adaptive hyperparameter optimization induces sampling bias that distorts post-hoc partial dependence explanations and proposed coupling Bayesian optimization with Bayesian algorithm execution~\cite{moosbauerbax} to steer queries jointly toward optimum search and explanation accuracy. Our study complements Moosbauer et al.\ in three concrete ways: first, we verify surrogate SHAP and Sobol attributions directly against closed-form analytical oracles, exposing GP length-scale collapse as a major numerical confound distinct from sampling bias; second, we quantify how adaptive clustering increases coded-space fill distance and examine both pooled and within-arm associations with global surrogate RMSE and predictive-interval undercoverage on sealed tabular datasets; and third, we benchmark simple outcome-independent space-filling designs as an explicit global-modeling baseline alongside unmodified GP expected improvement.
+
+Finally, hyperparameter benchmarks face selection-induced optimism (the optimizer's curse)~\cite{optimizerscurse}, validation overfitting during model selection~\cite{cawley}, and understated variance when random seeds or overlapping data partitions are conflated~\cite{bouthillier,bischl}. Separating genuine equivalence from underpowered null findings requires pairing two-sided difference tests with two one-sided equivalence tests (TOST)~\cite{schuirmann,lakens} against predeclared practical margins, adjusting multiplicity via Holm's step-down rule~\cite{holm}, computing effective degrees of freedom via Satterthwaite's approximation~\cite{satterthwaite}, and propagating finite test-set uncertainty via paired bootstrap resampling~\cite{bootstrap}.
+
+\section{Methodology}\label{sec:methodology}
+\subsection{Hyperparameter domain, mixed-integer projection, and search designs}\label{sec:designs}
+Every confirmatory experiment varies four XGBoost hyperparameters mapped from the coded hypercube $\mathcal{X} = [-1, 1]^4$ to natural parameters $\mathbf{z} = (\eta, d, s, \lambda)$:
+\begin{equation}\label{eq:coding_main}
+\begin{aligned}
+\eta(x_1) &= 0.175 + 0.125\,x_1 \in [0.05,\,0.30], &
+d(x_2) &= \operatorname{round}(6 + 3\,x_2) \in \{3, 4, 5, 6, 7, 8, 9\}, \\
+s(x_3) &= 0.75 + 0.25\,x_3 \in [0.50,\,1.00], &
+\lambda(x_4) &= 10^{x_4} \in [0.10,\,10.0],
+\end{aligned}
+\end{equation}
+representing learning rate (linear coding), maximum tree depth (seven equally spaced integer levels), row subsampling (linear coding), and $L_2$ leaf regularization (base-ten logarithmic coding). Any continuous proposal $\tilde{\mathbf{x}} \in [-1, 1]^4$ is canonically projected onto the discrete depth grid via
+\begin{equation}\label{eq:projection}
+\Pi(\tilde{\mathbf{x}}) = \left(\tilde{x}_1,\;\frac{\operatorname{round}(6 + 3\tilde{x}_2) - 6}{3},\;\tilde{x}_3,\;\tilde{x}_4\right)^\top,
+\qquad x_2 \in \{-1,\,-2/3,\,-1/3,\,0,\,1/3,\,2/3,\,1\},
+\end{equation}
+with coordinates rounded to twelve decimal places for deterministic hashing and duplicate checks.
+
+Table~\ref{tab:arms} summarizes all search arms, initial cores, continuation policies, distinct configuration counts, repeats, and final selection criteria across nested budgets of \m{CCkptInit}, \m{CCkptMid}, and \m{CCkptMax} complete evaluations:
+\begin{itemize}
+\item \textbf{Planned CCD and Sequential CCD--GP (primary pair).} Both start from an identical \m{CCkptInit}-evaluation face-centered central composite design (FCCD) consisting of sixteen factorial corners, eight axial face centers, and \m{CCcdCenterRepeats} center replicates at the origin (\m{CCcdUniqueInit} distinct coordinates plus \m{CCcdExtraRepeats} center repeats). From evaluation \m{CCkptInit} through \m{CCkptMid} and \m{CCkptMax}, Planned CCD adds points one at a time using outcome-independent nested maximin Latin hypercube augmentation: at each step, \m{CLhsCandidateDraws} seeded four-dimensional LHS draws are projected via~\eqref{eq:projection}, and the candidate maximizing minimum Euclidean distance to all previously evaluated points (requiring separation $> 10^{-6}$) is selected. Sequential CCD--GP instead maximizes GP expected improvement (Section~\ref{sec:gp_ei}) over a \m{CGpPoolSize}-point excluded candidate pool. Because every post-core step enforces minimum separation $10^{-6}$, both primary arms---and the Random-Pool CCD control, which draws uniformly from the exact same \m{CGpPoolSize}-point excluded pool---evaluate exactly \m{CCcdUniqueInit}, \m{CCcdUniqueMid}, and \m{CCcdUniqueMax} distinct configurations (plus \m{CCcdExtraRepeats} center repeats) at checkpoints \m{CCkptInit}, \m{CCkptMid}, and \m{CCkptMax}.
+\item \textbf{Planned LHS, Sequential LHS--GP, and Native LHS.} All three Latin hypercube arms evaluate \m{CCkptInit}, \m{CCkptMid}, and \m{CCkptMax} distinct configurations with zero intentional repeats and share the identical nested one-step maximin LHS continuation after evaluation \m{CCkptInit} (for Planned LHS and Native LHS) or GP expected improvement (for Sequential LHS--GP). Planned LHS and Native LHS differ strictly in initialization: Planned LHS shares a \m{CCkptInit}-point mixed-integer maximin LHS core with Sequential LHS--GP drawn from a shared initialization seed and verified to have full column rank \m{CQuadParams} for the quadratic polynomial basis
+\begin{equation}\label{eq:quad_basis}
+\bm{\phi}(\mathbf{x}) = \bigl(1,\; x_1,\ldots,x_4,\; x_1^2,\ldots,x_4^2,\; x_1x_2,\, x_1x_3,\, x_1x_4,\, x_2x_3,\, x_2x_4,\, x_3x_4\bigr)^\top \in \mathbb{R}^{15},
+\end{equation}
+whereas Native LHS draws an independent standalone \m{CCkptInit}-point mixed-integer maximin LHS directly from its optimizer seed without enforcing quadratic rank or sharing initial evaluations.
+\item \textbf{Standalone Optuna comparators.} Random Search and Single-Obj.\ TPE~\cite{tpe,optuna} (\m{CTpeStartup} random startup trials prior to TPE updates) sample directly over the coded domain without an explicit duplicate-exclusion radius.
+\end{itemize}
+At each checkpoint $B \in \{\m{CCkptInit}, \m{CCkptMid}, \m{CCkptMax}\}$, every fixed-fit trajectory selects the configuration with the lowest observed development cross-validation loss in its prefix (breaking exact ties by earliest evaluation index); equal-wall-clock runs select the lowest CV loss among evaluations completed before the time cap. Algorithm~\ref{alg:primary} gives the exact step-by-step procedure for the two primary arms.
+
+\begin{table}[!htbp]
+\centering
+\caption{Summary of all confirmatory search arms: initial design, point-augmentation rule through \m{CCkptInit}, \m{CCkptMid}, and \m{CCkptMax} evaluations, distinct coordinates and intentional repeats, selection criterion, and crossed cell count per dataset.}
+\label{tab:arms}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{\input{tables/c_arms_protocol.tex}}
+\end{table}
+
+\begin{algorithm}[!htbp]
+\caption{Matched Planned CCD and Sequential CCD--GP trajectories across nested checkpoints.}\label{alg:primary}
+\small\raggedright
+\begin{algorithmic}[1]
+\Require Coded domain $[-1,1]^4$; shared FCCD core $\mathbf{X}_0$ ($28$ points: $25$ distinct + $3$ center repeats); checkpoints $\mathcal{B} = \{28, 56, 112\}$.
+\Require 5-fold CV oracle $\mathrm{Eval}(\mathbf{x}, \mathbf{s})$; optimizer seed $s_{\mathrm{opt}}$; model schedule $m$; arm $\in \{\text{Planned CCD},\,\text{Sequential CCD--GP}\}$.
+\State Initialize evaluation history $\mathcal{H} \leftarrow [\,]$
+\For{$t = 0, 1, \dots, 111$}
+  \State Derive step seed $s_t \leftarrow \mathrm{SeedSeq}(s_{\mathrm{opt}}, t)$
+  \If{$t < 28$}
+    \State $\mathbf{x}_t \leftarrow \Pi(\mathbf{X}_0[t])$ \Comment{identical shared core across matched arms}
+  \ElsIf{arm $=$ Planned CCD}
+    \State Draw $12$ projected mixed-integer LHS candidates $\mathcal{L}_t$ using $s_t$
+    \State $\mathbf{x}_t \leftarrow \arg\max_{\mathbf{c}\in\mathcal{L}_t:\,\min_{\mathbf{u}\in\mathcal{H}}\|\mathbf{c}-\mathbf{u}\|_2 > 10^{-6}} \min_{\mathbf{u}\in\mathcal{H}} \|\mathbf{c}-\mathbf{u}\|_2$
+  \Else \Comment{Sequential CCD--GP}
+    \State Fit ARD Mat\'ern-$5/2$ + WhiteKernel GP on $\mathcal{H}$ (standardized $y$; fixed bounds and restarts)
+    \State Draw $2048$ uniform projected points; form $\mathcal{C}_t = \{\mathbf{c} : \min_{\mathbf{u}\in\mathcal{U}(\mathcal{H})}\|\mathbf{c}-\mathbf{u}\|_2 > 10^{-6}\}$
+    \State Set $f_{\min} \leftarrow \min_{\mathbf{u}\in\mathcal{U}(\mathcal{H})}\hat{\mu}_{\mathrm{GP}}(\mathbf{u})$ and denoised $\hat{\sigma}_{\mathrm{lat}}(\mathbf{c}) = \sqrt{\max(s_{\mathrm{tot}}^2(\mathbf{c}) - \hat{\sigma}_n^2,\,0)}$
+    \State $\mathbf{x}_t \leftarrow \arg\max_{\mathbf{c}\in\mathcal{C}_t} \mathrm{EI}(\mathbf{c};\, f_{\min}, \hat{\mu}_{\mathrm{GP}}, \hat{\sigma}_{\mathrm{lat}})$
+  \EndIf
+  \State Compute coordinate occurrence count $k \leftarrow \mathrm{count}(\mathbf{x}_t \in \mathcal{H})$ and fold seeds $\mathbf{s}_t \leftarrow \mathrm{ModelSeeds}(\mathbf{x}_t, m, k)$
+  \State Evaluate complete 5-fold CV loss $y_t \leftarrow \mathrm{Eval}(\mathbf{x}_t, \mathbf{s}_t)$ and append $(\mathbf{x}_t, y_t)$ to $\mathcal{H}$
+  \If{$(t+1) \in \mathcal{B}$}
+    \State Record frozen selection $\hat{\mathbf{x}}^*_{t+1} \leftarrow \mathbf{x}_{\arg\min_{0 \le i \le t} y_i}$ \Comment{earliest index breaks exact ties}
+  \EndIf
+\EndFor
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Surrogate models, GP stabilization, and expected improvement}\label{sec:gp_ei}
+For quadratic OLS response-surface modeling with design matrix $\bm{\Phi}$ from~\eqref{eq:quad_basis}, the predicted mean is $\hat{\mu}_{\mathrm{Q}}(\mathbf{x}) = \bm{\phi}(\mathbf{x})^\top\hat{\bm{\beta}}$, and the residual variance and predictive standard error for the mean of $R$ independent future replicates are
+\begin{equation}\label{eq:quad_pred}
+s_{\mathrm{Q}}^2 = \frac{\|\mathbf{y} - \bm{\Phi}\hat{\bm{\beta}}\|_2^2}{n - 15},
+\qquad
+\hat{\sigma}_{\mathrm{Q}}(\mathbf{x}; R) = s_{\mathrm{Q}}\sqrt{\bm{\phi}(\mathbf{x})^\top(\bm{\Phi}^\top\bm{\Phi})^{+}\bm{\phi}(\mathbf{x}) + \frac{1}{R}},
+\end{equation}
+where $R = \infty$ targets the unobserved latent mean, unit $R$ targets a single future stochastic replicate, and $R = \m{CRespReplicates}$ targets the average of \m{CRespReplicates} independent replicates. Two-sided \m{CIntervalLevel}\% intervals use Student-$t$ quantiles with $n - \m{CQuadParams}$ residual degrees of freedom.
+
+The GP surrogate models standardized responses $\tilde{y}_i = (y_i - \bar{y})/s_y$ (with $s_y = \operatorname{std}(\mathbf{y})$, defaulting to unity if constant) using a constant-mean prior, an anisotropic automatic-relevance-determination (ARD) Mat\'ern-$5/2$ latent covariance function $k_f(\mathbf{x}, \mathbf{x}')$, and independent observation noise added solely to the diagonal of the training covariance matrix:
+\begin{equation}\label{eq:gp_kernel}
+\begin{aligned}
+k_f(\mathbf{x}, \mathbf{x}') &= \sigma_f^2 \left(1 + \sqrt{5}\,r + \frac{5}{3}\,r^2\right)\exp\!\left(-\sqrt{5}\,r\right),
+\qquad
+r = \sqrt{\sum_{j=1}^{4} \frac{(x_j - x_j')^2}{\ell_j^2}}, \\
+K_{ij} &= k_f(\mathbf{x}_i, \mathbf{x}_j) + \tau_w\,\delta_{ij},
+\qquad
+\delta_{ij} = \mathbb{I}(i = j),
+\end{aligned}
+\end{equation}
+where $\delta_{ij}$ is the Kronecker delta on observation indices. This matches \texttt{scikit-learn}'s \texttt{WhiteKernel} implementation, ensuring that distinct observations sharing identical coded coordinates---specifically the replicated FCCD center runs---carry independent white observation noise rather than sharing an off-diagonal noise covariance. Kernel signal variance, ARD length scales, and white-noise variance are estimated by maximizing log marginal likelihood via L-BFGS-B in log-parameter space from unit signal variance and unit length scales across one plus $n_{\mathrm{restarts}}$ starts with diagonal Cholesky jitter $\alpha_{\mathrm{jit}} = 10^{-10}$. Our study contrasts two GP specifications (plus their two single-factor hybrids in the $2\times 2$ ablation):
+\begin{equation}\label{eq:gp_specs}
+\begin{aligned}
+\text{Legacy GP:}\quad & \sigma_f^2 \in [10^{-5}, 10^{5}],\; \ell_j \in [10^{-5}, 10^{5}],\; \tau_{w,0}=10^{-5},\; \tau_w \in [10^{-5}, 10^{5}],\; n_{\mathrm{restarts}}=0, \\
+\text{Revised GP:}\quad & \sigma_f^2 \in [10^{-3}, 10^{3}],\; \ell_j \in [0.1, 10^{3}],\; \tau_{w,0}=10^{-2},\; \tau_w \in [10^{-8}, 10.0],\; n_{\mathrm{restarts}}=2.
+\end{aligned}
+\end{equation}
+The revised specification combines two factors: (a)~a \emph{revised kernel parameterization} that narrows signal-variance bounds to $[10^{-3}, 10^{3}]$, aligns the minimum length scale (\texttt{0.1}) with the coded domain $[-1, 1]^4$, shifts initial white noise into the interior ($10^{-2}$) rather than on the lower boundary, and permits near-noiseless fits down to $10^{-8}$; and (b)~two random multi-start optimizer restarts. Our $2\times 2$ ablation isolates this bundled kernel parameterization from optimizer restarts rather than decomposing the four individual kernel settings. In \texttt{scikit-learn}, a GP fit is classified as having reached the lower length-scale bound whenever \texttt{GaussianProcessRegressor.fit} emits a \texttt{ConvergenceWarning} containing \texttt{length\_scale is close to the specified lower bound}, triggered when any optimized ARD length scale is numerically close to its lower bound in log-parameter space (\texttt{np.isclose} tolerance). Because that warning threshold moves from $10^{-5}$ to \texttt{0.1} between specifications, our factorial ablation pairs it with two bound-independent diagnostics directly on the fitted length scales: micro-scale collapse ($\min_j \hat{\ell}_j < \m{CAblMicroCut}$) and near-floor clustering ($\min_j \hat{\ell}_j \le \m{CAblNearCut}$).
+
+From the unstandardized GP posterior mean $\hat{\mu}_{\mathrm{GP}}(\mathbf{x})$ and total predictive standard deviation $s_{\mathrm{tot}}(\mathbf{x})$ (which includes estimated observation-noise variance), retaining repeated center evaluations allows recovering the denoised latent-mean standard deviation and $R$-replicate standard deviation:
+\begin{equation}\label{eq:gp_intervals}
+\hat{\sigma}_n^2 = \hat{\tau}_w s_y^2,
+\qquad
+\hat{\sigma}_{\mathrm{lat}}(\mathbf{x}) = \sqrt{\max\!\bigl(s_{\mathrm{tot}}^2(\mathbf{x}) - \hat{\sigma}_n^2,\,0\bigr)},
+\qquad
+\hat{\sigma}_{\mathrm{GP}}(\mathbf{x}; R) = \sqrt{\hat{\sigma}_{\mathrm{lat}}^2(\mathbf{x}) + \frac{\hat{\sigma}_n^2}{R}},
+\end{equation}
+yielding normal \m{CIntervalLevel}\% working intervals $\hat{\mu}_{\mathrm{GP}}(\mathbf{x}) \pm z\,\hat{\sigma}_{\mathrm{GP}}(\mathbf{x}; R)$ with two-sided normal critical quantile $z$. At each adaptive step, Sequential CCD--GP and Sequential LHS--GP maximize exact Expected Improvement~\cite{jones} over the surviving candidate pool $\mathcal{C}_t$ using the denoised posterior incumbent $f_{\min} = \min_{\mathbf{u}\in\mathcal{U}}\hat{\mu}_{\mathrm{GP}}(\mathbf{u})$:
+\begin{equation}\label{eq:ei}
+\mathrm{EI}(\mathbf{x}) =
+\begin{cases}
+\bigl(f_{\min} - \hat{\mu}_{\mathrm{GP}}(\mathbf{x})\bigr)\,\Phi(Z) + \hat{\sigma}_{\mathrm{lat}}(\mathbf{x})\,\varphi(Z), & \hat{\sigma}_{\mathrm{lat}}(\mathbf{x}) > 0, \\[3pt]
+\max\!\bigl(f_{\min} - \hat{\mu}_{\mathrm{GP}}(\mathbf{x}),\,0\bigr), & \hat{\sigma}_{\mathrm{lat}}(\mathbf{x}) = 0,
+\end{cases}
+\qquad
+Z = \frac{f_{\min} - \hat{\mu}_{\mathrm{GP}}(\mathbf{x})}{\hat{\sigma}_{\mathrm{lat}}(\mathbf{x})},
+\end{equation}
+where $\Phi$ and $\varphi$ denote the standard normal CDF and PDF with zero exploration offset. This optimization-driven rule differs fundamentally from the purely exploratory uncertainty--distance criterion used in Preliminary Study~B (Supplementary Eq.~\ref{eq:acquisition}), which did not exploit predicted mean improvement and repelled queries from reserved coordinates.
+
+\subsection{Analytical oracle benchmark and verified attribution ground truth}\label{sec:oracle_math}
+To evaluate optimization regret, surrogate RMSE, and explanation accuracy without finite-sample holdout noise, we construct \m{COracleCases} known functions on the mixed-integer domain~\eqref{eq:coding_main}--\eqref{eq:projection}:
+\begin{equation}\label{eq:oracles}
+\begin{aligned}
+f_{\mathrm{add}}(\mathbf{x}) &= 2 + x_1 + x_2^2 + 0.5\,x_4, & f^* &= 0.5, \\
+f_{\mathrm{int}}(\mathbf{x}) &= 2 + x_1 + x_2^2 + 0.5\,x_4 + 3\,x_1 x_3, & f^* &= -2.5, \\
+f_{\mathrm{nonlin}}(\mathbf{x}) &= 2 + x_2^2 + 0.2\,x_4 + \sin(\pi x_1)\,x_3, & f^* &= 0.8, \\
+f_{\mathrm{thresh}}(\mathbf{x}) &= 2 + 0.2\,\mathbb{I}(x_1 > 0) + 0.1\,x_2^2 + 0.1\,x_3, & f^* &= 1.9, \\
+f_{\mathrm{shift}}(\mathbf{x}) &= 2 + 1.5u_1^2 + 1.2u_2^2 + 0.8u_3^2 + 0.5u_4^2 + u_1u_3, & f^* &= 2.0, \\
+\mathbf{u} &= \mathbf{x} - (0.35,\,1/3,\,-0.40,\,0.25)^\top.
+\end{aligned}
+\end{equation}
+Here $\mathbf{u}$ shifts the quadratic minimizer strictly into the interior. The first four smooth functions probe additive, bilinear-interaction, periodic nonlinear, and interior-curved landscapes, whereas $f_{\mathrm{thresh}}$ introduces a step discontinuity along learning rate where Mat\'ern kernels are misspecified. Crossing all \m{COracleCases} functions with \m{COracleNoiseRegimes} zero-mean Gaussian noise regimes ($y = f(\mathbf{x}) + \varepsilon$),
+\begin{equation}\label{eq:noise_regimes}
+\sigma_{\mathrm{noiseless}}(\mathbf{x}) = 0, \qquad
+\sigma_{\mathrm{low}}(\mathbf{x}) = 0.02, \qquad
+\sigma_{\mathrm{high}}(\mathbf{x}) = 0.15, \qquad
+\sigma_{\mathrm{hetero}}(\mathbf{x}) = 0.03\,(1 + 2|x_1|),
+\end{equation}
+produces \m{COracleStrata} strata. True regret at a selected configuration $\hat{\mathbf{x}}^*$ is $R(\hat{\mathbf{x}}^*) = f(\hat{\mathbf{x}}^*) - f^*$. Exact interventional Shapley values $\phi_j(\mathbf{x})$ and pairwise interaction matrices~\cite{shap,interactions} over seeded \m{CRespGlobalPts}-point background and query panels are derived in closed form and cross-checked against exhaustive sixteen-coalition enumeration (maximum discrepancy \m{COracleMaxDiscrep} across \m{COracleTotalTraj} benchmark trajectories and \m{CAblMaxDiscrep} across the \m{CAblTotalTraj}-trajectory ablation). Exact functional-ANOVA Sobol indices~\cite{sobol} are derived analytically via Hoeffding decomposition under the independent mixed-integer uniform law, while surrogate indices use unclipped Saltelli estimation~\cite{saltelli} with \m{CGpPoolSize} quasi-random base samples.
+
+\subsection{Sealed tabular benchmarks, evaluation panels, and timing protocol}\label{sec:tabular_proto}
+We evaluate four UCI tabular datasets with zero prior local exposure spanning smooth regression, chronological regression, large-sample binary classification, and small-sample binary classification: Abalone~\cite{abalone}, Bike Sharing~\cite{bikesharing}, MAGIC Gamma Telescope~\cite{magic}, and QSAR Biodegradation~\cite{qsar} (Table~\ref{tab:datasets}). Each dataset is partitioned once into three nested tiers: an inner search pool, an intermediate main-assessment split, and a sealed outer final holdout opened only after all search trajectories, model refits, and readiness checks were complete. Exact-feature duplicates in classification datasets are grouped strictly within split and fold boundaries; Bike Sharing preserves temporal order via expanding development windows (fractions fifty, sixty, seventy, and eighty percent across partitions) and a contiguous future holdout.
+
+\begin{table}[!htbp]
+\centering
+\caption{Sealed UCI tabular benchmarks: sample sizes across search, intermediate assessment, and final holdout splits, development-calibrated tree budgets (from grid \{\m{CCapGridLow}, \m{CCapGridMid}, \m{CCapGridHigh}\}), and predeclared practical equivalence margins.}
+\label{tab:datasets}
+\small
+\input{tables/c_datasets.tex}
+\end{table}
+
+\paragraph{Practical equivalence margins.}
+Margins were fixed on development data prior to holdout evaluation at one percent of development Planned CCD RMSE for regression (\m{CDsAbaloneMargin} ring-age units on Abalone; \m{CDsBikeSharingMargin} hourly rentals on Bike Sharing) and \m{CDsMagicMargin} macro-F1 loss (half a percentage point) for binary classification. Differences smaller than one percent relative RMSE or half a macro-F1 point typically lie inside routine split-to-split retraining noise and rarely justify sacrificing global surrogate fidelity or added search complexity, whereas gains beyond these thresholds represent operationally meaningful predictive improvements.
+
+\paragraph{Model fitting, crossed replication, and equal-wall-clock accounting.}
+All XGBoost models use histogram tree construction (\texttt{tree\_method=hist}) on GPU (\AcceleratorName{}) with \m{CFitThreads} host threads, squared-error loss for regression (RMSE), and binary logistic loss for classification (one minus macro F1), with fold-internal single-precision casting and one-hot encoding (\texttt{handle\_unknown=ignore}). Development-only tree-count calibration tests \{\m{CCapGridLow}, \m{CCapGridMid}, \m{CCapGridHigh}\} trees at the low learning-rate face \texttt{(-1,0,0,0)} and selects the smallest capacity within the practical margin of the largest capacity. Each complete evaluation executes \m{CFolds}-fold cross-validation (\texttt{KFold} on Abalone, chronological \texttt{TimeSeriesSplit} on Bike Sharing, \texttt{GroupKFold} on exact-feature groups for MAGIC and QSAR), so budget \m{CCkptMax} corresponds to \m{CFolds} times \m{CCkptMax} individual model fits. The primary pair crosses \m{CPartitions} development partitions with \m{COptSeeds} optimizer seeds and \m{CModelSchedules} model-seed schedules (\m{CPrimaryCells} paired cells per arm per dataset); six secondary comparators run on \m{CSecCells} cells each (\m{CFixedSearchesTotal} fixed-fit trajectories total), anchored by untuned default XGBoost, capacity-calibrated untuned XGBoost, and standardized ridge/logistic regression on every partition.
+
+Dedicated equal-wall-clock searches (\m{CTimedCells} paired cells per arm per dataset; \m{CTimedRunsTotal} runs total) enforce per-dataset time caps (\m{CTimedAbaloneLimit}\,s Abalone, \m{CTimedBikeSharingLimit}\,s Bike Sharing, \m{CTimedMagicLimit}\,s MAGIC, \m{CTimedQsarLimit}\,s QSAR). Each step $t$ charges both surrogate proposal overhead and logical \m{CFolds}-fold CV fit time,
+\begin{equation}\label{eq:timed_charge}
+T_{\mathrm{charged}}(t) = T_{\mathrm{charged}}(t-1) + t_{\mathrm{prop}}(t) + t_{\mathrm{CV,logical}}(t),
+\end{equation}
+explicitly charging the recorded logical CV duration of cached initial FCCD evaluations so caching never grants an artificial time bonus; any evaluation whose completion exceeds the time cap is excluded from selection.
+
+\paragraph{Unseen response panels and separated CPU latency.}
+To measure response-surface accuracy without holdout leakage or acquisition repulsion, we construct \m{CRespPanels} common unseen evaluation panels (one per dataset--partition, evaluated on \m{CRespCellsPerTask} paired trajectories per dataset). Each panel contains \m{CRespGlobalPts} common global coordinates drawn via seeded mixed-integer maximin LHS over $[-1, 1]^4$ and \m{CRespLocalPts} common local coordinates generated around a balanced mixture of the final configurations selected by both primary arms on that partition (\m{CRespLocalPerArm} selections from Planned CCD and \m{CRespLocalPerArm} from Sequential CCD--GP), each perturbed uniformly within a quarter coded unit (clamped to $[-1, 1]$) on continuous factors and within adjacent integer depths inside the domain~\eqref{eq:coding_main}. Evaluating both arms' surrogates on this balanced common local panel ensures fair comparison even when Planned CCD and Sequential CCD--GP select different configurations. Each panel coordinate is evaluated across \m{CRespReplicates} independent model-seed development-CV replicates, whose sample mean serves as the observed evaluation target (strictly separate from final holdout data). Separately, single-row inference latency is measured on pinned single-thread CPU execution across \m{CTimingSessions} separated sessions (minimum \m{CTimingGapSec}\,s separation, \m{CTimingWarmups} warmups, and \m{CTimingCalls} timed fresh single-row \texttt{DMatrix} plus \texttt{Booster.predict} calls cycling over a deterministic \m{CRespGlobalPts}-row label-free panel).
+
+\subsection{Paired crossed inference and equivalence testing}\label{sec:stats_method}
+Within each dataset, the primary design yields \m{CPrimaryCells} paired holdout-loss contrasts $D_{pom} = L^{\mathrm{Seq}}_{pom} - L^{\mathrm{Plan}}_{pom}$ across $P = \m{CPartitions}$ development partitions, $O = \m{COptSeeds}$ optimizer seeds, and $M = \m{CModelSchedules}$ model-seed schedules (negative values favor Sequential CCD--GP). Because the $P$ development partitions overlap within the search pool and share a common outer holdout, these \m{CPrimaryCells} cells are not independent datasets. Our dataset-level confirmatory estimand is therefore explicitly \emph{conditional on the $P$ realized development partitions} $\{\mathcal{D}_p\}$:
+\begin{equation}\label{eq:estimand}
+\Delta_d = \frac{1}{P}\sum_{p=1}^{P}\mathbb{E}_{O,M,\mathcal{T}}\!\left[L^{\mathrm{Seq}}_{pOM}(\mathcal{T}) - L^{\mathrm{Plan}}_{pOM}(\mathcal{T}) \;\middle|\; \mathcal{D}_p\right],
+\end{equation}
+averaging over optimizer randomization $O$, model-seed schedules $M$, and finite holdout sampling $\mathcal{T}$.
+
+Within each fixed partition $p$, we model the $O \times M$ table of paired contrasts by a two-way crossed random-effects model,
+\begin{equation}\label{eq:paired_model}
+D_{pom} = \mu_p + a_{po} + b_{pm} + (ab)_{pom},
+\qquad
+a_{po} \sim (0,\,\sigma_{O,p}^2),\;\; b_{pm} \sim (0,\,\sigma_{M,p}^2),\;\; (ab)_{pom} \sim (0,\,\sigma_{OM,p}^2),
+\end{equation}
+with mutually uncorrelated zero-mean optimizer, model-schedule, and cell-interaction effects. Letting $\bar{D}_{p\cdot\cdot}$, $\bar{D}_{po\cdot}$, and $\bar{D}_{p\cdot m}$ denote the partition grand, row, and column means, the within-partition mean squares and truncated nonnegative variance-component estimates are
+\begin{equation}\label{eq:ms_defs}
+\begin{aligned}
+\mathrm{MS}_{O,p} &= \frac{M}{O-1}\sum_{o=1}^{O}(\bar{D}_{po\cdot} - \bar{D}_{p\cdot\cdot})^2, \qquad
+\mathrm{MS}_{M,p} = \frac{O}{M-1}\sum_{m=1}^{M}(\bar{D}_{p\cdot m} - \bar{D}_{p\cdot\cdot})^2, \\
+\mathrm{MS}_{OM,p} &= \frac{1}{(O-1)(M-1)}\sum_{o=1}^{O}\sum_{m=1}^{M}\bigl(D_{pom} - \bar{D}_{po\cdot} - \bar{D}_{p\cdot m} + \bar{D}_{p\cdot\cdot}\bigr)^2, \\
+\hat{\sigma}_{O,p}^2 &= \max\!\left(0,\,\frac{\mathrm{MS}_{O,p} - \mathrm{MS}_{OM,p}}{M}\right), \qquad
+\hat{\sigma}_{M,p}^2 = \max\!\left(0,\,\frac{\mathrm{MS}_{M,p} - \mathrm{MS}_{OM,p}}{O}\right), \\
+\hat{\sigma}_{OM,p}^2 &= \max(0,\,\mathrm{MS}_{OM,p}).
+\end{aligned}
+\end{equation}
+Averaging variance components and mean squares across the $P$ partitions gives the conditional search standard error of the grand mean $\bar{D}$ and its Satterthwaite-type effective degrees of freedom:
+\begin{equation}\label{eq:se_search}
+\begin{aligned}
+\mathrm{SE}_{\mathrm{search}} &= \sqrt{\frac{1}{P}\left(\frac{\bar{\sigma}_O^2}{O} + \frac{\bar{\sigma}_M^2}{M} + \frac{\bar{\sigma}_{OM}^2}{OM}\right)}, &
+\nu_{\mathrm{search}} &= \mathrm{clip}_{[1,\,\nu_{\mathrm{tot}}]}\!\left(\frac{(\overline{\mathrm{MS}}_O + \overline{\mathrm{MS}}_M)^2}{\frac{\overline{\mathrm{MS}}_O^2}{\nu_O} + \frac{\overline{\mathrm{MS}}_M^2}{\nu_M} + \frac{\overline{\mathrm{MS}}_{OM}^2}{\nu_{OM}}}\right), \\
+\nu_O &= P(O-1),\quad \nu_M = P(M-1), &
+\nu_{OM} &= P(O-1)(M-1),\quad \nu_{\mathrm{tot}} = \nu_O + \nu_M + \nu_{OM}.
+\end{aligned}
+\end{equation}
+Nonnegative truncation makes $\mathrm{SE}_{\mathrm{search}}$ mildly conservative when a mean-square contrast is negative, and omitting $-\overline{\mathrm{MS}}_{OM}$ from the numerator of $\nu_{\mathrm{search}}$ stabilizes effective degrees of freedom under large interaction variance.
+
+Finite holdout uncertainty conditional on the refitted models is estimated via a paired \m{CBootstrapResamples}-resample bootstrap~\cite{bootstrap} over $U$ resampling units---individual rows on Abalone, exact-feature groups on MAGIC and QSAR, and \m{CBikeBlockUnits} contiguous \m{CBikeBlockHours}-hour blocks on chronological Bike Sharing---yielding $\mathrm{SE}_{\mathrm{final}}$ with $\nu_{\mathrm{final}}$ equal to $U$ minus one degrees of freedom. Under approximate orthogonality of search randomization and model-conditional test resampling, search and holdout variances combine in quadrature:
+\begin{equation}\label{eq:se_comb}
+\mathrm{SE}_{\mathrm{comb}} = \sqrt{\mathrm{SE}_{\mathrm{search}}^2 + \mathrm{SE}_{\mathrm{final}}^2},
+\qquad
+\nu_{\mathrm{eff}} = \max\!\left(1,\,\frac{\mathrm{SE}_{\mathrm{comb}}^4}{\mathrm{SE}_{\mathrm{search}}^4/\nu_{\mathrm{search}} + \mathrm{SE}_{\mathrm{final}}^4/\nu_{\mathrm{final}}}\right).
+\end{equation}
+Two-sided difference $p$-values and TOST equivalence $p$-values~\cite{schuirmann,lakens} against practical margin $\Delta_{\mathrm{prac}}$,
+\begin{equation}\label{eq:tost}
+p_{\mathrm{diff}} = 2\,T_{\nu_{\mathrm{eff}}}\!\left(-\frac{|\bar{D}|}{\mathrm{SE}_{\mathrm{comb}}}\right),
+\qquad
+p_{\mathrm{TOST}} = \max\!\left\{T_{\nu_{\mathrm{eff}}}\!\left(-\frac{\bar{D} + \Delta_{\mathrm{prac}}}{\mathrm{SE}_{\mathrm{comb}}}\right),\; T_{\nu_{\mathrm{eff}}}\!\left(\frac{\bar{D} - \Delta_{\mathrm{prac}}}{\mathrm{SE}_{\mathrm{comb}}}\right)\right\},
+\end{equation}
+are adjusted separately across the \m{CDatasetCount} datasets using Holm's step-down procedure~\cite{holm}, separating statistical difference, practical equivalence, and insufficient precision.
+
+Monte Carlo stress calibration of this exact estimator across \m{CExpCalTrials} synthetic trials per scenario (Supplementary Section~\ref{supp:calibration}, Table~\ref{tab:ccalibration}) confirms tight conditional \m{CIntervalLevel}\% CI coverage (\m{CExpCalNullCondCov}\%--\m{CExpCalSmallCondCov}\%) across null, boundary, heavy-tailed ($t_3$), heteroscedastic, $\mathrm{AR}(1)$ daily-block, and small-sample regimes, boundary TOST Type~I error \m{CExpCalBndTost}\%, and well-controlled four-task Holm familywise error (\m{CExpCalHolmNullFwer}\% global null, \m{CExpCalHolmTostFwer}\% boundary TOST). Under partition-level shifts, coverage of the partition-conditional estimand~\eqref{eq:estimand} remains \m{CExpCalPartShiftCondCov}\%, whereas treating the same interval as unconditional over fresh datasets drops coverage to \m{CExpCalPartShiftUncondCov}\%, quantifying the exact boundary of conditional inference.
+
+\section{Synthetic Oracle Mechanisms and GP Stabilization}\label{sec:oracles}
+\subsection{Revised GP specification and smooth versus discontinuous regimes}
+Before examining tabular holdouts, we evaluated \m{COracleTrajPerSuite} trajectories per suite across the \m{COracleStrata} structure-by-noise strata of Section~\ref{sec:oracle_math} under three linked conditions: Legacy GP on development oracle instances, Revised (stabilized) GP on the same development instances, and Revised GP on disjoint held-out confirmation instances (\m{COracleTotalTraj} trajectories total; Table~\ref{tab:coracles}, Figure~\ref{fig:coracles}). Because kernel bounds, noise initialization, and optimizer restarts changed together between the legacy and revised GP specifications~\eqref{eq:gp_specs}, the benchmark gains in Table~\ref{tab:coracles} are attributed to the revised GP specification as a whole.
+
+\begin{table}[!htbp]
+\centering
+\caption{Synthetic oracle benchmark at budget \m{CCkptMax}, averaged across all \m{COracleStrata} structure-by-noise strata (\m{COracleTrajPerSuite} trajectories per suite). The revised GP specification was chosen on development instances and verified on disjoint confirmation instances; lower values are better.}
+\label{tab:coracles}
+\small
+\input{tables/c_oracles.tex}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.96\textwidth]{figures/phase_c_oracles.pdf}
+\caption{Synthetic oracle findings. Left: the revised GP specification reduces regret, global/local surrogate RMSE, oracle SHAP/Sobol attribution error, and lower-bound warning rate from development to disjoint confirmation. Right: nested confirmation regret trajectories separate GP expected improvement from planned space-filling and random-pool controls.}
+\label{fig:coracles}
+\end{figure}
+
+On disjoint held-out confirmation instances at budget \m{CCkptMax}, stabilized Sequential CCD--GP achieves mean true regret \m{COraConfirmSeqCcdRegret}, outperforming Planned CCD (\m{COraConfirmPlanCcdRegret}; mean difference $\m{COracleConfirmSeqPlanDiff}$, \m{COracleConfirmSeqPlanWins} wins, \m{COracleConfirmSeqPlanTies} ties, \m{COracleConfirmSeqPlanLosses} losses out of \m{COracleConfirmPairTotal} paired instances) and Random-Pool CCD (\m{COraConfirmRandPoolRegret}; \m{COracleConfirmSeqRandWins}/\m{COracleConfirmPairTotal} wins). Matching gains appear under LHS initialization (Sequential LHS--GP \m{COraConfirmSeqLhsRegret} vs.\ Planned LHS \m{COraConfirmPlanLhsRegret}, \m{COracleConfirmLhsWins}/\m{COracleConfirmPairTotal} wins), and stabilized GP global RMSE (\m{COraConfirmGpGlobal}) improves by a factor of \m{COracleConfirmGpOlsRatio} over quadratic OLS (\m{COraConfirmQuadGlobal}).
+
+Disaggregating across all \m{COracleStrata} response-type $\times$ noise-level strata (Supplementary Table~\ref{tab:corafull} and Table~\ref{tab:corabreakdown}; Figure~\ref{fig:coraregimes}) clarifies both \emph{where the revised GP specification helps} and \emph{where adaptive search excels}:
+\begin{itemize}
+\item \textbf{Where the revised GP specification helps.} On noiseless and low-noise strata, legacy and revised GPs yield nearly identical global RMSE (e.g., noiseless additive \m{COraFullAddNoiselessGpLeg} vs.\ \m{COraFullAddNoiselessGpStab}; low-noise interaction \m{COraFullIntLowGpLeg} vs.\ \m{COraFullIntLowGpStab}). By contrast, under high noise and heteroscedastic noise on smooth structures, Legacy GP frequently collapses to near-delta-spike surfaces (global RMSE \m{COraFullAddHeteroGpLeg} on heteroscedastic additive, \m{COraFullShiftHeteroGpLeg} on heteroscedastic interior shifted, \m{COraFullIntHighGpLeg} on high-noise interaction), whereas the revised GP cuts global RMSE by six- to thirtyfold (\m{COraFullAddHeteroGpStab}, \m{COraFullShiftHeteroGpStab}, and \m{COraFullIntHighGpStab}) and replicates those gains on held-out confirmation (\m{COraFullAddHeteroGpConf}, \m{COraFullShiftHeteroGpConf}, and \m{COraFullIntHighGpConf}).
+\item \textbf{Smooth versus discontinuous optimization regimes.} Across all four smooth functions (additive, interaction, interior shifted, nonlinear), Sequential CCD--GP defeats Planned CCD on \m{COraSmoothWins} of \m{COraSmoothTotal} paired confirmation instances, reducing mean regret by seventy-five to ninety-four percent. On the discontinuous threshold surface, however, the advantage narrows sharply (\m{COraCaseThreshWins}/\m{COraCaseThreshTotal} wins, mean difference $\m{COraCaseThreshDiff}$), tying at zero regret under noiseless evaluations. Across noise levels, sequential GP retains high win rates from noiseless (\m{COraRegNoiselessWins}/\m{COraRegNoiselessTotal}) through high (\m{COraRegHighWins}/\m{COraRegHighTotal}) and heteroscedastic noise (\m{COraRegHeteroWins}/\m{COraRegHeteroTotal}), while absolute regret increases under high noise (\m{COraRegHighSeq} vs.\ \m{COraRegNoiselessSeq}).
+\end{itemize}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.96\textwidth]{figures/phase_c_oracle_regimes.pdf}
+\caption{Held-out confirmation oracle regret disaggregated by response structure (left) and evaluation noise regime (right). Sequential GP--EI dominates all four smooth structures (\m{COraSmoothWins}/\m{COraSmoothTotal} paired wins) while narrowing sharply on the discontinuous threshold surface.}
+\label{fig:coraregimes}
+\end{figure}
+
+\subsection{Factorial decomposition of revised kernel parameterization versus optimizer restarts}\label{sec:ablation}
+To disentangle the revised kernel parameterization (bundled signal-variance, length-scale, and white-noise bounds plus interior noise initialization) from multi-start optimizer restarts in~\eqref{eq:gp_specs}, we ran a separate, independently seeded $2\times 2$ factorial ablation (\m{CAblInstances} fresh matched instances per arm across the same \m{COracleStrata} strata; \m{CAblTotalTraj} trajectories including matched Planned CCD; Table~\ref{tab:cablation}, Figure~\ref{fig:cablation}). The four GP arms cross legacy versus revised kernel parameterization with zero versus two optimizer restarts; accordingly, the experiment isolates this bundled kernel parameterization from restarts rather than separating the individual contribution of length-scale tightening alone.
+
+\begin{table}[!htbp]
+\centering
+\caption{Controlled $2\times 2$ factorial GP stabilization ablation on \m{CAblInstances} fresh matched oracle instances (budget \m{CCkptMax}), crossing the legacy versus revised kernel parameterization with zero versus two optimizer restarts. Bound hit is the \texttt{scikit-learn} lower-bound warning rate; Micro ($<\m{CAblMicroCut}$) and Near ($\le\m{CAblNearCut}$) are bound-independent minimum ARD length-scale rates; Prop.\ is cumulative sequential proposal time per trajectory.}
+\label{tab:cablation}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{\input{tables/c_ablation.tex}}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.96\textwidth]{figures/phase_c_ablation.pdf}
+\caption{Two-by-two factorial GP stabilization ablation (\m{CAblInstances} fresh instances). Left: arm mean errors (median Sobol RMSE shown because restarts-only suffers \m{CAblRstSobolBlowups} variance-denominator explosions exceeding unity). Right: bound-independent distributions of learned minimum ARD length scale (tenth--ninetieth percentile whiskers, IQR box, median circle).}
+\label{fig:cablation}
+\end{figure}
+
+The factorial decomposition yields three clear mechanistic findings:
+\begin{enumerate}
+\item \textbf{The revised kernel parameterization drives virtually all accuracy and attribution gains.} Moving from legacy GP to the revised-kernel arm (zero restarts) cuts global latent RMSE by eighty-four percent (\m{CAblLegGlobal} to \m{CAblBndGlobal}), local RMSE by ninety-three percent (\m{CAblLegLocal} to \m{CAblBndLocal}), oracle SHAP RMSE by eighty-three percent (\m{CAblLegShap} to \m{CAblBndShap}), and mean regret from \m{CAblLegRegret} to \m{CAblBndRegret} (revised-kernel main effects: global RMSE $\m{CAblEffBoundsGlobal}$, \m{CIntervalLevel}\% CI $[\m{CAblEffBoundsGlobalLo},\,\m{CAblEffBoundsGlobalHi}]$; SHAP RMSE $\m{CAblEffBoundsShap}$, $[\m{CAblEffBoundsShapLo},\,\m{CAblEffBoundsShapHi}]$).
+\item \textbf{Multi-start restarts add negligible accuracy once the revised kernel parameterization is active, yet triple proposal cost.} The revised-kernel arm and full stabilized GP match closely on regret (\m{CAblBndRegret} vs.\ \m{CAblStabRegret}), global RMSE (\m{CAblBndGlobal} vs.\ \m{CAblStabGlobal}), local RMSE (\m{CAblBndLocal} vs.\ \m{CAblStabLocal}), SHAP RMSE (\m{CAblBndShap} vs.\ \m{CAblStabShap}), and median Sobol RMSE (\m{CAblBndSobolMed} vs.\ \m{CAblStabSobolMed}), yielding strong antagonistic interactions on global ($\m{CAblEffInterGlobal}$) and local RMSE ($\m{CAblEffInterLocal}$). Meanwhile, restarts more than triple cumulative proposal time (\m{CAblBndPropSec}\,s to \m{CAblStabPropSec}\,s; main effect $\m{CAblEffRestartsPropSec}$\,s) and final GP fit time (\m{CAblBndFitSec}\,s to \m{CAblStabFitSec}\,s).
+\item \textbf{Restarts alone fail to prevent micro-length-scale collapse and warning rates can mislead.} Under the legacy kernel parameterization, adding restarts lowers the \texttt{scikit-learn} boundary warning from \m{CAblLegHitPct}\% to \m{CAblRstHitPct}\%, yet the bound-independent diagnostic $\min_j \hat{\ell}_j < \m{CAblMicroCut}$ shows that \m{CAblRstMicroPct}\% of fits still collapse (led by discrete tree depth at \m{CAblRstDepthMicroPct}\%), leaving global RMSE at \m{CAblRstGlobal} and triggering \m{CAblRstSobolBlowups} unclipped Sobol explosions (max RMSE \m{CAblRstSobolMax}) versus zero under the revised-kernel and full stabilized GP arms. Conversely, the revised kernel parameterization does not merely pile fits against the \texttt{0.1} floor: micro-collapse drops to \m{CAblBndMicroPct}\% and \m{CAblStabMicroPct}\%, near-floor fits ($\le\m{CAblNearCut}$) occur in only \m{CAblBndNearPct}\% and \m{CAblStabNearPct}\%, and the tenth-percentile minimum length scale rises from \m{CAblLegLsQten} (legacy) to \m{CAblBndLsQten} (revised-kernel) and \m{CAblStabLsQten} (stabilized; median \m{CAblStabLsMed}). Because the revised-kernel arm lifts its tenth-percentile minimum length scale far above \texttt{0.1} with \m{CAblBndNearPct}\% near-floor fits, the stabilization gain does not arise merely from hard clamping at the lower length-scale bound; instead, moving initial white noise into the interior ($10^{-2}$ rather than on the $10^{-5}$ boundary) and narrowing signal-variance bounds appear to keep L-BFGS out of the degenerate delta-spike local optimum from iteration zero, with the \texttt{0.1} floor serving as a hard guardrail. Under legacy fits, collapsed runs suffer mean global RMSE \m{CAblLegRmseMicro} versus \m{CAblLegRmseNonMicro} for non-collapsed runs ($\rho = \m{CAblLegLsRho}$).
+\end{enumerate}
+On this fresh suite, stabilized Sequential CCD--GP (\m{CAblStabRegret}) again beats Planned CCD (\m{CAblPlanRegret}) by $\m{CAblStabPlanDiff}$ (\m{CIntervalLevel}\% CI $[\m{CAblStabPlanLo},\,\m{CAblStabPlanHi}]$; \m{CAblStabPlanWins} wins, \m{CAblStabPlanTies} ties, \m{CAblStabPlanLosses} losses) and improves noisy \m{CIntervalLevel}\% coverage from over-conservative \m{CAblLegNoisyCov}\% (legacy) to \m{CAblStabNoisyCov}\% (stabilized) and \m{CAblBndNoisyCov}\% (revised-kernel). While the primary tabular study used the full stabilized specification, these ablation results indicate that the revised kernel parameterization alone (without multi-start restarts) suffices for faster future deployments.
+
+\section{Confirmatory Tabular Results}\label{sec:real_confirmatory}
+\subsection{Primary Holm-adjusted comparison on sealed holdouts}
+Table~\ref{tab:cprimary} and Figure~\ref{fig:cforest} report the primary confirmatory family (Sequential CCD--GP minus Planned CCD at budget \m{CCkptMax}; negative values favor Sequential CCD--GP) on the outer sealed holdouts. All four datasets exhibited the same directional sign on the intermediate assessment split (Abalone $\m{CTierTwoAbaloneDiff}$, Bike Sharing $\m{CTierTwoBikeSharingDiff}$, MAGIC $\m{CTierTwoMagicDiff}$, QSAR $\m{CTierTwoQsarDiff}$), confirming consistent out-of-sample transfer.
+
+\begin{table}[!htbp]
+\centering
+\caption{Primary confirmatory comparison at budget \m{CCkptMax}: Sequential CCD--GP minus Planned CCD on outer sealed holdouts (negative values favor Sequential CCD--GP). Search SE reflects crossed optimizer/model variance conditional on the \m{CPartitions} overlapping partitions; Final SE reflects \m{CBootstrapResamples} paired model-conditional test resamples; $p_{\mathrm{Holm}}$ and $p_{\mathrm{TOST}}$ are Holm-adjusted across the \m{CDatasetCount} datasets.}
+\label{tab:cprimary}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{\input{tables/c_primary.tex}}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/phase_c_forest.pdf}
+\caption{Margin-normalized confirmatory forest plot for Sequential CCD--GP minus Planned CCD at budget \m{CCkptMax}. The shaded band marks the $\pm$ one-margin practical equivalence region. Decomposed fixed-fit search-only and final-sample intervals alongside assessment-split means show why Bike Sharing is search-variance-limited whereas QSAR is finite-sample-limited. Equal-wall-clock intervals (dashed lines with open squares) are search-conditional only (omitting finite holdout bootstrap variance) and are placed directly above the fixed-fit search-only intervals for apples-to-apples comparison rather than direct width comparison against the solid combined fixed-fit intervals.}
+\label{fig:cforest}
+\end{figure}
+
+Overall, the Holm-adjusted analysis supports a statistically reproducible difference on Abalone and practical equivalence on MAGIC Gamma, while Bike Sharing and QSAR Biodegradation remain inconclusive:
+\begin{itemize}
+\item \textbf{Abalone (statistically significant improvement; pointwise interval versus Holm-adjusted equivalence).} Sequential CCD--GP (\m{CMethAbaloneSeqCcd} RMSE) improves upon Planned CCD (\m{CMethAbalonePlanCcd}) by an estimated \m{CPrimAbaloneImp} RMSE ($\m{CPrimAbaloneDiff}$ in Table~\ref{tab:cprimary}, $p_{\mathrm{Holm}}=\m{CPrimAbalonePHolm}$). Distinguishing pointwise from multiplicity-adjusted inference is essential here: the pointwise combined \m{CIntervalLevel}\% CI $[\m{CPrimAbaloneCiLoFour},\,\m{CPrimAbaloneCiHiFour}]$ and pointwise ninety-percent TOST CI $[\m{CPrimAbaloneCiNinetyLo},\,\m{CPrimAbaloneCiNinetyHi}]$ both lie completely inside the $\pm\m{CPrimAbaloneMarginFour}$ practical margin (unadjusted TOST $p_{\mathrm{TOST,raw}} = \m{CPrimAbalonePTostRaw}$), yet after Holm step-down adjustment across the four-dataset equivalence family (scaling the second-smallest raw TOST $p$-value by three), formal equivalence is not established ($p_{\mathrm{TOST}}=\m{CPrimAbalonePTost}$). Thus Abalone demonstrates a reliable but modest improvement whose size relative to the one-percent practical threshold remains unresolved under familywise error control.
+\item \textbf{MAGIC Gamma Telescope (practically equivalent).} On \m{CDsMagicFinalRows} holdout observations, Sequential CCD--GP (\m{CMethMagicSeqCcd}) and Planned CCD (\m{CMethMagicPlanCcd}) differ by $\m{CPrimMagicDiff}$ macro-F1 loss (combined half-width \m{CPrimMagicHalfW} vs.\ \m{CDsMagicMargin} margin; $p_{\mathrm{Holm}}=\m{CPrimMagicPHolm}$, $p_{\mathrm{TOST}} =$~\m{CPrimMagicPTost}), formally confirming practical equivalence near default XGBoost (\m{CMethMagicBaseDef}). Notably, untuned default XGBoost already sits within \m{CMagicDefSeqGap} of Sequential CCD--GP and within \m{CMagicDefBestGap} of the best tuned comparator across all arms (Sequential LHS--GP, \m{CMethMagicSeqLhs}), so practical equivalence on MAGIC Gamma occurs in a flat regime where the entire observed tunable gain over defaults is narrower than the predeclared \m{CDsMagicMargin} practical margin.
+\item \textbf{Bike Sharing (inconclusive, search-variance-limited).} The point estimate favors Sequential CCD--GP ($\m{CPrimBikeSharingDiff}$ RMSE; \m{CMethBikeSharingSeqCcd} vs.\ \m{CMethBikeSharingPlanCcd}), consistent with equal-wall-clock search, but crossed search and temporal-partition variability (Search SE \m{CPrimBikeSharingSeSearch} vs.\ Final SE \m{CPrimBikeSharingSeFinal}) widens the combined \m{CIntervalLevel}\% CI to $[\m{CPrimBikeSharingCiLo},\,\m{CPrimBikeSharingCiHi}]$, leaving both difference ($p_{\mathrm{Holm}}=\m{CPrimBikeSharingPHolm}$) and equivalence ($p_{\mathrm{TOST}}=\m{CPrimBikeSharingPTost}$) inconclusive.
+\item \textbf{QSAR Biodegradation (inconclusive, finite-sample-limited, adaptive selection overfitting).} Sequential CCD--GP (\m{CMethQsarSeqCcd}) trails Planned CCD (\m{CMethQsarPlanCcd}) by $\m{CPrimQsarDiff}$ macro-F1 loss (combined half-width \m{CPrimQsarHalfW} exceeding the \m{CDsQsarMargin} margin on \m{CDsQsarFinalRows} holdout rows; $p_{\mathrm{Holm}}=\m{CPrimQsarPHolm}$, $p_{\mathrm{TOST}}=\m{CPrimQsarPTost}$). Across budgets \m{CCkptInit}, \m{CCkptMid}, and \m{CCkptMax}, Sequential CCD--GP steadily lowers development CV loss (\m{CGenQsarSeqValInit} to \m{CGenQsarSeqValMid} to \m{CGenQsarSeqValMax}) while holdout loss monotonically \emph{worsens} (\m{CGenQsarSeqTestInit} to \m{CGenQsarSeqTestMid} to \m{CGenQsarSeqTestMax}). Sequential LHS--GP shows the same holdout degradation (\m{CGenQsarSeqLhsTestInit} to \m{CGenQsarSeqLhsTestMax}), whereas Planned CCD (\m{CGenQsarPlanTestInit} to \m{CGenQsarPlanTestMax}) and Planned LHS (\m{CGenQsarPlanLhsTestInit} to \m{CGenQsarPlanLhsTestMax}) do not---a pattern consistent with selection-induced overfitting~\cite{cawley,optimizerscurse} under noisy small-sample CV. Moreover, untuned logistic regression (\m{CMethQsarBaseLin}) beats Planned CCD (by $\m{CGenQsarPlanLinDiff}$), Sequential CCD--GP (by $\m{CGenQsarSeqLinDiff}$), and default XGBoost (\m{CMethQsarBaseDef}), showing that model-family choice dominates HPO on small noisy datasets.
+\end{itemize}
+
+\subsection{Secondary comparators and nested checkpoint trajectories}
+Table~\ref{tab:cmethods} and Figure~\ref{fig:ccheckpoints} compare all eight search arms, equal-wall-clock runs, and untuned baselines. Sequential LHS--GP (standard LHS-initialized GP--EI Bayesian optimization) tracks Sequential CCD--GP closely on Abalone (\m{CMethAbaloneSeqLhs} vs.\ \m{CMethAbaloneSeqCcd}) and MAGIC (\m{CMethMagicSeqLhs} vs.\ \m{CMethMagicSeqCcd}) and similarly improves over Planned LHS (\m{CMethAbalonePlanLhs}, \m{CMethMagicPlanLhs}), confirming that the adaptive behavior does not depend uniquely on CCD initialization. Because secondary comparators ran on \m{CSecCells} crossed cells versus \m{CPrimaryCells} for primary arms, these values provide descriptive context rather than formal Holm-adjusted tests. On Bike Sharing, Native LHS (\m{CMethBikeSharingNatLhs}) and Random Search (\m{CMethBikeSharingRandSearch}) are competitive with Sequential CCD--GP, while all tuned tree arms substantially beat default XGBoost (\m{CMethBikeSharingBaseDef}) and linear regression (\m{CMethBikeSharingBaseLin}).
+
+\begin{table}[!htbp]
+\centering
+\caption{Final holdout loss across fixed-fit comparators at budget \m{CCkptMax} (\m{CPrimaryCells} crossed cells per primary arm; \m{CSecCells} per secondary arm), equal-wall-clock runs (\m{CTimedCells} cells per arm), and untuned baselines (\m{CPartitions} partition refits). Lower is better.}
+\label{tab:cmethods}
+\small
+\input{tables/c_methods.tex}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/phase_c_checkpoints.pdf}
+\caption{Nested checkpoint trajectories (\m{CCkptInit}, \m{CCkptMid}, \m{CCkptMax} complete evaluations) on sealed final holdouts across all four datasets. Horizontal reference lines show untuned baselines where within axis range.}
+\label{fig:ccheckpoints}
+\end{figure}
+
+\section{Configuration Selection Versus Global Response Modeling}\label{sec:tradeoffs}
+\subsection{Global and local surrogate accuracy on unseen evaluation panels}
+On the \m{CRespPanels} common unseen evaluation panels (\m{CRespGlobalPts} global and \m{CRespLocalPts} balanced local coordinates evaluated across \m{CRespReplicates} replicates on development CV; Table~\ref{tab:cresponses}, Figure~\ref{fig:cresponses}), two robust conclusions emerge:
+\begin{enumerate}
+\item \textbf{Planned space-filling designs dominate global response-surface estimation on every dataset.} Across all four datasets, stabilized GPs fitted to Planned CCD trajectories achieve strictly lower global RMSE than GPs fitted to Sequential CCD--GP trajectories: \m{CRespAbalonePlanGpG} vs.\ \m{CRespAbaloneSeqGpG} on Abalone (\m{CRespAbalonePlanSeqGpGWins}/\m{CRespCellsPerTask} paired wins), \m{CRespBikeSharingPlanGpG} vs.\ \m{CRespBikeSharingSeqGpG} on Bike Sharing (\m{CRespBikeSharingPlanSeqGpGWins}/\m{CRespCellsPerTask}), \m{CRespMagicPlanGpG} vs.\ \m{CRespMagicSeqGpG} on MAGIC (\m{CRespMagicPlanSeqGpGWins}/\m{CRespCellsPerTask}), and \m{CRespQsarPlanGpG} vs.\ \m{CRespQsarSeqGpG} on QSAR (\m{CRespQsarPlanSeqGpGWins}/\m{CRespCellsPerTask}). Conversely, dense local sampling near the smooth Abalone optimum gives Sequential CCD--GP the lowest local GP RMSE on Abalone (\m{CRespAbaloneSeqGpL} vs.\ \m{CRespAbalonePlanGpL}), illustrating the exact trade-off between local refinement and global surface estimation.
+\item \textbf{Stabilized GPs outperform quadratic OLS on three of four datasets, but tie on noisy small-sample QSAR.} Under Planned CCD, stabilized GP reduces global RMSE relative to quadratic OLS by $\m{CRespAbalonePlanGpQuadGPct}\%$ on Abalone (\m{CRespAbalonePlanGpQuadGWins}/\m{CRespCellsPerTask} wins), $\m{CRespBikeSharingPlanGpQuadGPct}\%$ on Bike Sharing (\m{CRespBikeSharingPlanGpQuadGWins}/\m{CRespCellsPerTask}), and $\m{CRespMagicPlanGpQuadGPct}\%$ on MAGIC (\m{CRespMagicPlanGpQuadGWins}/\m{CRespCellsPerTask}), with even larger local reductions ($\m{CRespAbalonePlanGpQuadLPct}\%$, $\m{CRespBikeSharingPlanGpQuadLPct}\%$, $\m{CRespMagicPlanGpQuadLPct}\%$). Under Sequential CCD--GP, GP likewise beats quadratic OLS globally on those three tasks ($\m{CRespAbaloneSeqGpQuadGPct}\%$, $\m{CRespBikeSharingSeqGpQuadGPct}\%$, $\m{CRespMagicSeqGpQuadGPct}\%$) and locally on Abalone ($\m{CRespAbaloneSeqGpQuadLPct}\%$, \m{CRespAbaloneSeqGpQuadLWins}/\m{CRespCellsPerTask}), while tying locally on Bike Sharing ($\m{CRespBikeSharingSeqGpQuadLPct}\%$) and MAGIC ($\m{CRespMagicSeqGpQuadLPct}\%$). On noisy small-sample QSAR, quadratic OLS and stabilized GP are indistinguishable both globally ($\m{CRespQsarPlanGpQuadGPct}\%$ planned, $\m{CRespQsarSeqGpQuadGPct}\%$ sequential) and locally ($\m{CRespQsarPlanGpQuadLPct}\%$, $\m{CRespQsarSeqGpQuadLPct}\%$).
+\end{enumerate}
+
+\begin{table}[!htbp]
+\centering
+\caption{Unseen response-panel fidelity (\m{CRespPanels} panels, \m{CRespGlobalPts} global and \m{CRespLocalPts} balanced local coordinates evaluated via \m{CRespReplicates} development-CV replicates; \m{CRespCellsPerTask} paired trajectories per dataset) comparing quadratic OLS and stabilized GP alongside empirical \m{CIntervalLevel}\% coverage against the observed \m{CRespReplicates}-replicate panel mean and mean GP interval widths under the latent-mean formula ($R=\infty$) versus the \m{CRespReplicates}-replicate predictive formula ($R=\m{CRespReplicates}$).}
+\label{tab:cresponses}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{\input{tables/c_responses.tex}}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.96\textwidth]{figures/phase_c_responses.pdf}
+\caption{Unseen response-panel surrogate evaluation across all four datasets. Left: RMSE normalized to Planned CCD quadratic global RMSE across global and local panels. Right: empirical \m{CIntervalLevel}\% coverage of the observed \m{CRespReplicates}-replicate panel mean under stabilized GP using the denoised latent-mean interval ($R=\infty$) versus the \m{CRespReplicates}-replicate predictive interval ($R=\m{CRespReplicates}$), shown against the nominal dashed line.}
+\label{fig:cresponses}
+\end{figure}
+
+\subsection{Latent-mean intervals versus observed replicate-mean coverage}
+Interpreting predictive interval coverage on real tabular datasets requires separating three distinct targets in~\eqref{eq:gp_intervals}: the unobserved noise-free mean response ($R = \infty$), a single future stochastic replicate (unit $R$), and the observed panel target---the average of \m{CRespReplicates} independent model-seed replicates ($R = \m{CRespReplicates}$). Because the true noise-free latent mean is unobserved on real datasets, both interval formulas in Table~\ref{tab:cresponses} are evaluated empirically against the observed \m{CRespReplicates}-replicate average. That average is itself a noisy finite-sample estimate of the true mean carrying a fraction (one divided by \m{CRespReplicates}) of the single-replicate noise variance, so testing the $R = \infty$ interval against the observed \m{CRespReplicates}-replicate average does not directly measure its coverage of the true latent mean; the low empirical rates (\m{CRespBikeSharingSeqCovLat}\% to \m{CRespAbalonePlanCovLat}\%) combine omitted replicate sampling noise with plug-in kernel uncertainty.
+
+Using the target-matched \m{CRespReplicates}-replicate interval ($R = \m{CRespReplicates}$) separates planned from adaptive sampling decisively (Table~\ref{tab:cresponses}). Under Planned CCD, stabilized GP achieves substantially higher and near-nominal \m{CRespReplicates}-replicate global coverage across all four datasets---Abalone \m{CRespAbalonePlanCovRep}\%, Bike Sharing \m{CRespBikeSharingPlanCovRep}\%, MAGIC \m{CRespMagicPlanCovRep}\%, and QSAR \m{CRespQsarPlanCovRep}\%---while simultaneously producing \emph{narrower} intervals than quadratic OLS on all three larger datasets (Abalone \m{CRespAbalonePlanGpWRep} vs.\ \m{CRespAbalonePlanQuadWRep}, quadratic coverage \m{CRespAbalonePlanQuadCovRep}\%; Bike Sharing \m{CRespBikeSharingPlanGpWRep} vs.\ \m{CRespBikeSharingPlanQuadWRep}, coverage \m{CRespBikeSharingPlanQuadCovRep}\%; MAGIC \m{CRespMagicPlanGpWRep} vs.\ \m{CRespMagicPlanQuadWRep}, coverage \m{CRespMagicPlanQuadCovRep}\%). Under Sequential CCD--GP, however, pronounced global undercoverage persists even for the target-matched \m{CRespReplicates}-replicate interval: \m{CRespAbaloneSeqCovRep}\% on Abalone, \m{CRespMagicSeqCovRep}\% on MAGIC, \m{CRespQsarSeqCovRep}\% on QSAR, and only \m{CRespBikeSharingSeqCovRep}\% on Bike Sharing (versus \m{CRespBikeSharingPlanCovRep}\% under Planned CCD). Even under planned sampling, mild undercoverage relative to the nominal \m{CIntervalLevel}\% level remains because plug-in MLE length scales omit hyperparameter uncertainty and tree-ensemble CV noise can be mildly non-Gaussian.
+
+\subsection{Real-data surrogate explanation stability}
+Whereas Section~\ref{sec:oracles} verified surrogate attribution accuracy against exact closed-form ground truth, true hyperparameter attributions are unobserved on real tabular datasets. We therefore audit \emph{cross-trajectory explanation stability} across all \m{CRespCellsPerTask} paired trajectories per dataset using the post-hoc interventional SHAP shares (mean absolute SHAP normalized to sum to one hundred percent per fit) and total-order functional-ANOVA Sobol indices $S_T$ evaluated on the stabilized GP surrogates over the unseen response panels (Table~\ref{tab:cexplanations}).
+
+Both designs agree qualitatively on the dominant hyperparameter for every dataset---learning rate $\eta$ on Abalone, MAGIC Gamma, and QSAR Biodegradation, and tree depth $d$ on Bike Sharing. However, across all four benchmarks, Planned CCD produces strictly lower cross-trajectory dispersion than Sequential CCD--GP in both normalized SHAP shares (mean across-factor SD: \m{CExpAbalonePlanShapSd} vs.\ \m{CExpAbaloneSeqShapSd} on Abalone, \m{CExpBikeSharingPlanShapSd} vs.\ \m{CExpBikeSharingSeqShapSd} on Bike Sharing, \m{CExpMagicPlanShapSd} vs.\ \m{CExpMagicSeqShapSd} on MAGIC, and \m{CExpQsarPlanShapSd} vs.\ \m{CExpQsarSeqShapSd} on QSAR) and total-order Sobol indices (\m{CExpAbalonePlanSobolSd} vs.\ \m{CExpAbaloneSeqSobolSd}, \m{CExpBikeSharingPlanSobolSd} vs.\ \m{CExpBikeSharingSeqSobolSd}, \m{CExpMagicPlanSobolSd} vs.\ \m{CExpMagicSeqSobolSd}, and \m{CExpQsarPlanSobolSd} vs.\ \m{CExpQsarSeqSobolSd}). Rank stability separates most noticeably on the two classification tasks: dominant-factor agreement falls from \m{CExpMagicPlanTopPct}\% under Planned CCD to \m{CExpMagicSeqTopPct}\% under Sequential CCD--GP on MAGIC Gamma (where adaptive clustering also shifts mean tree-depth $S_T$ from \m{CExpMagicPlanSobolDepth} to \m{CExpMagicSeqSobolDepth}) and from \m{CExpQsarPlanTopPct}\% to \m{CExpQsarSeqTopPct}\% on noisy small-sample QSAR.
+
+\begin{table}[!htbp]
+\centering
+\caption{Post-hoc stabilized GP explanation stability on the four real tabular benchmarks (\m{CRespCellsPerTask} paired trajectories per arm per dataset, computed from the archived unseen response panels): dominant hyperparameter and cross-trajectory top-rank agreement, mean normalized interventional SHAP shares (\%; order $\eta / d / s / \lambda$), mean across-factor SHAP-share SD, mean total-order functional-ANOVA Sobol indices $S_T$, and mean across-factor $S_T$ SD.}
+\label{tab:cexplanations}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{\input{tables/c_explanations.tex}}
+\end{table}
+
+\subsection{Coded-space design geometry and practitioner guidance}
+Table~\ref{tab:cgeometry} and Figure~\ref{fig:ctradeoff} characterize coded-space sampling geometry across all \m{CRespCellsPerTask} paired trajectories per dataset. Planned CCD maintains tight domain fill distance (\m{CGeomQsarPlanFill}--\m{CGeomMagicPlanFill}) and global-panel distance (\m{CGeomMagicPlanGlobDist}--\m{CGeomQsarPlanGlobDist}), placing only \m{CGeomQsarPlanConcOne}\%--\m{CGeomMagicPlanConcOne}\% of infill within coded radius \m{CGeomRadOne} of the selected optimum. By contrast, Sequential CCD--GP increases domain fill distance by more than forty percent (\m{CGeomMagicSeqFill}--\m{CGeomAbaloneSeqFill}) and global-panel distance by more than fifty percent (\m{CGeomQsarSeqGlobDist}--\m{CGeomBikeSharingSeqGlobDist}), placing \m{CGeomMagicSeqBnd}\%--\m{CGeomAbaloneSeqBnd}\% of infill near box boundaries and clustering \m{CGeomQsarSeqConcOne}\%--\m{CGeomAbaloneSeqConcOne}\% within radius \m{CGeomRadOne}. Pooled across both arms within each dataset, greater fill distance is consistently associated with higher global surrogate prediction error ($\rho_{\mathrm{pool}} = \m{CGeomAbaloneRhoFill}$ Abalone, $\m{CGeomBikeSharingRhoFill}$ Bike Sharing, $\m{CGeomMagicRhoFill}$ MAGIC, $\m{CGeomQsarRhoFill}$ QSAR). Computing Spearman correlations separately within each arm clarifies the nature of this association: within-arm correlations are weak and inconsistent in sign (Planned CCD: $\m{CGeomQsarPlanRhoFill}$ to $\m{CGeomMagicPlanRhoFill}$; Sequential CCD--GP: $\m{CGeomMagicSeqRhoFill}$ to $\m{CGeomAbaloneSeqRhoFill}$). The strong pooled association therefore primarily reflects the between-arm structural contrast between space-filling planned sampling and locally clustered adaptive sampling rather than a consistent monotone within-arm gradient, so this geometry analysis should be interpreted as associational rather than causal. Figure~\ref{fig:ctradeoff} (right) summarizes the resulting complementary regime map: all four datasets lie above unity on global GP RMSE ratio (favoring planned designs for global modeling), while only smooth larger-sample regression (Abalone) shows a statistically clear optimization gain.
+
+\begin{table}[!htbp]
+\centering
+\caption{Coded-space design-geometry diagnostics at budget \m{CCkptMax} across all \m{CRespCellsPerTask} paired trajectories per arm per dataset: domain fill distance (maximum distance from a uniform mixed-integer grid), mean distance to global and local panels, fraction of infill within coded radius \m{CGeomRadHalf} and \m{CGeomRadOne} of the selected optimum, near-boundary infill share, and Spearman correlation between fill distance and global GP RMSE computed separately within each arm ($\rho_{\mathrm{arm}}$) and pooled across both arms ($\rho_{\mathrm{pool}}$).}
+\label{tab:cgeometry}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{\input{tables/c_geometry.tex}}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.96\textwidth]{figures/phase_c_tradeoff.pdf}
+\caption{Sampling geometry and the optimization versus global response-modeling trade-off. Left: adaptive EI increases coded-space fill distance and global-panel distance on all four datasets. Right: margin-normalized holdout optimization contrast versus global GP RMSE ratio.}
+\label{fig:ctradeoff}
+\end{figure}
+
+In regimes resembling these four benchmarks, the observed patterns translate into practical guidance: (i)~when the goal is global response modeling, stable factor-importance explanation, or calibrated replicate-mean predictive uncertainty, pair space-filling Planned CCD (or Planned LHS) with a stabilized Mat\'ern-$5/2$ GP (using the revised kernel parameterization without restarts when runtime is tight); (ii)~when the primary goal is predictive accuracy on larger smooth tabular tasks, stabilized Sequential CCD--GP or Sequential LHS--GP may offer modest gains at the expense of weaker global surrogate fidelity and higher explanation variance; and (iii)~on small noisy datasets, prioritize baseline model-family screening and restrained space-filling exploration before investing in aggressive adaptive tuning. Because Sequential CCD--GP uses standard Expected Improvement with zero exploration offset, it occupies the purely exploitative pole of adaptive design; exploration-weighted criteria (such as positive-offset EI or GP upper confidence bounds) and explanation-aware acquisitions such as Moosbauer et al.'s Bayesian algorithm execution~\cite{moosbauerbax} provide natural ways to interpolate between space-filling planned sampling and pure EI.
+
+\section{Equal-Wall-Clock Efficiency and Separated CPU Latency}\label{sec:compute}
+Table~\ref{tab:ctimedlat} pairs the equal-wall-clock search results (left) with separated three-session pinned CPU inference latencies (right). Under per-dataset time caps (\m{CTimedAbaloneLimit}\,s Abalone, \m{CTimedBikeSharingLimit}\,s Bike Sharing, \m{CTimedMagicLimit}\,s MAGIC, \m{CTimedQsarLimit}\,s QSAR), equal-wall-clock holdout contrasts match fixed-fit directions: Sequential CCD--GP improves Abalone by $\m{CTimedAbaloneDiff}$ RMSE (search-conditional \m{CIntervalLevel}\% CI $[\m{CTimedAbaloneCiLo},\,\m{CTimedAbaloneCiHi}]$, raw $p = \m{CTimedAbalonePVal}$), while Bike Sharing ($\m{CTimedBikeSharingDiff}$, $p = \m{CTimedBikeSharingPVal}$), MAGIC ($\m{CTimedMagicDiff}$, $p = \m{CTimedMagicPVal}$), and QSAR ($\m{CTimedQsarDiff}$, $p = \m{CTimedQsarPVal}$) remain statistically indistinguishable from zero. Unlike the combined search-plus-holdout intervals in Table~\ref{tab:cprimary}, the equal-wall-clock intervals in Table~\ref{tab:ctimedlat} are strictly \emph{search-conditional}, reflecting crossed optimizer and model-schedule variance across the \m{CTimedCells} paired cells without adding finite holdout bootstrap resampling variance.
+
+\begin{table}[!htbp]
+\centering
+\caption{Equal-wall-clock search efficiency (\m{CTimedCells} paired cells) and separated \m{CTimingSessions}-session single-row CPU inference latency (\m{CPrimaryCells} paired cells), reported as Sequential CCD--GP minus Planned CCD: timed holdout contrast with search-conditional \m{CIntervalLevel}\% CI (omitting finite holdout resampling variance), eligible evaluation difference, GP proposal share of charged wall-clock time, Spearman correlation between evaluated depth and throughput, paired CPU latency difference with search-conditional \m{CIntervalLevel}\% CI, mean between-session SD, and selected depth difference.}
+\label{tab:ctimedlat}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\textwidth}{!}{\input{tables/c_timed_latency.tex}}
+\end{table}
+
+Decomposing charged wall-clock time~\eqref{eq:timed_charge} reveals that stabilized GP fitting and EI pool evaluation consume only \m{CTimedBikeSharingPropSec}\,s to \m{CTimedMagicPropSec}\,s per trajectory---\m{CTimedBikeSharingPropPct}\% to \m{CTimedAbalonePropPct}\% of total time---with over ninety-five percent spent fitting XGBoost models. Throughput swings between arms are therefore governed by tree-depth fit cost rather than GP overhead: on Abalone, Sequential CCD--GP concentrates on shallower trees (mean evaluated depth \m{CTimedAbaloneEvalDepthSeq} vs.\ \m{CTimedAbaloneEvalDepthPlan}), completing $\m{CTimedAbaloneEvalDiff}$ \emph{more} eligible evaluations (\m{CTimedAbaloneSeqElig} vs.\ \m{CTimedAbalonePlanElig}; depth--throughput $\rho = \m{CTimedAbaloneDepthRho}$). Conversely, on QSAR Biodegradation adaptive search probes deeper trees (\m{CTimedQsarEvalDepthSeq} vs.\ \m{CTimedQsarEvalDepthPlan}), completing $\m{CTimedQsarEvalDiff}$ fewer evaluations (\m{CTimedQsarSeqElig} vs.\ \m{CTimedQsarPlanElig}; $\rho = \m{CTimedQsarDepthRho}$), with a similar reduction on Bike Sharing ($\m{CTimedBikeSharingEvalDiff}$ evaluations; \m{CTimedBikeSharingSeqElig} vs.\ \m{CTimedBikeSharingPlanElig}).
+
+Across \m{CPrimaryCells} final models per dataset timed over \m{CTimingSessions} separated CPU sessions, observed single-row latencies are close across arms: mean session-median latencies are \m{CLatAbalonePlan} vs.\ \m{CLatAbaloneSeq}\,$\mu$s on Abalone ($\m{CLatAbaloneDiff}\,\mu$s, $\m{CLatAbaloneDiffPct}\%$; median \m{CLatAbalonePlanMed} vs.\ \m{CLatAbaloneSeqMed}\,$\mu$s; ninety-fifth percentile \m{CLatAbalonePlanPnf} vs.\ \m{CLatAbaloneSeqPnf}\,$\mu$s), \m{CLatBikeSharingPlan} vs.\ \m{CLatBikeSharingSeq}\,$\mu$s on Bike Sharing ($\m{CLatBikeSharingDiff}\,\mu$s, $\m{CLatBikeSharingDiffPct}\%$), \m{CLatMagicPlan} vs.\ \m{CLatMagicSeq}\,$\mu$s on MAGIC ($\m{CLatMagicDiff}\,\mu$s, $\m{CLatMagicDiffPct}\%$), and \m{CLatQsarPlan} vs.\ \m{CLatQsarSeq}\,$\mu$s on QSAR ($\m{CLatQsarDiff}\,\mu$s, $\m{CLatQsarDiffPct}\%$). All four search-conditional \m{CIntervalLevel}\% CIs include zero, every observed mean difference is well below between-session repeatability SD (\m{CLatQsarSessSdMean}--\m{CLatBikeSharingSessSdMean}\,$\mu$s), and selected depths differ by only $\m{CLatBikeSharingDepthDiff}$ to $\m{CLatQsarDepthDiff}$ levels. Because failing to reject zero does not establish statistical equivalence, the appropriate conclusion is that observed single-row CPU latency differences were small, with confidence intervals including zero under these isolated microbenchmark conditions, rather than asserting formal latency equivalence.
+
+\section{Discussion, Limitations, and Conclusion}\label{sec:discussion}
+\subsection{Understanding the synthetic-to-real transfer gap}
+A striking lesson across Sections~\ref{sec:oracles} and~\ref{sec:real_confirmatory} is the contrast between smooth synthetic oracles---where Sequential CCD--GP wins \m{COraSmoothWins}/\m{COraSmoothTotal} confirmation instances and \m{CAblStabPlanWins}/\m{CAblInstances} fresh ablation instances---and sealed real-world tabular datasets, where the same algorithm achieves a modest statistically reproducible improvement on Abalone, practical equivalence on MAGIC Gamma, a variance-limited favorable trend on Bike Sharing, and slight holdout degradation on QSAR Biodegradation. Four plausible, non-exclusive explanations are consistent with these observed patterns, although four datasets do not establish universal causal laws relating dataset properties to adaptive-search efficacy: (i)~\emph{plateau flatness}, consistent with MAGIC Gamma where default XGBoost already sits within \m{CDsMagicMargin} of the optimum and space-filling designs readily enter the near-optimal basin; (ii)~\emph{tree-splitting non-smoothness and discrete depth}, analogous to the discontinuous threshold oracle where sequential GP's win rate fell to \m{COraCaseThreshWins}/\m{COraCaseThreshTotal}; (iii)~\emph{temporal nonstationarity}, consistent with Bike Sharing where expanding chronological windows inflate between-partition search variance; and (iv)~\emph{small-sample validation-to-test divergence}, consistent with QSAR (\m{CDsQsarFinalRows} holdout rows) where repeatedly optimizing noisy CV scores aligns with selection-induced overfitting. Determining how broadly each mechanism generalizes across sample sizes, feature types, and loss landscapes requires larger multi-dataset benchmark suites.
+
+\subsection{Limitations}
+Several methodological boundaries qualify our conclusions. First, the \m{CPartitions} development partitions within each dataset overlap; as verified by our \m{CExpCalTrials}-trial simulation (\m{CExpCalPartShiftCondCov}\% conditional vs.\ \m{CExpCalPartShiftUncondCov}\% unconditional coverage under partition shifts), crossed ANOVA inference conditions on those realized partitions, and four datasets provide regime evidence rather than a universal benchmark law. Second, all confirmatory experiments vary four hyperparameters with tree count calibrated beforehand on development data; in four dimensions, a face-centered CCD needs only \m{CCcdUniqueInit} distinct core points and \m{CCkptMax} evaluations preserve tight coded-space fill distance (\m{CGeomQsarPlanFill}--\m{CGeomMagicPlanFill}). In higher-dimensional HPO spaces (for example, eight to fifteen hyperparameters adding column subsampling, minimum child weight, split-loss penalties, and lasso regularization), full two-level factorial cores scale exponentially in dimension (requiring fractional factorial, definitive screening, or pure space-filling alternatives) and space-filling fill distance degrades rapidly, so the observed trade-off between planned and adaptive designs cannot be assumed invariant to dimensionality. Third, the paired holdout bootstrap holds refitted models fixed and combines search and test variance in quadrature assuming approximate orthogonality, while the equal-wall-clock and CPU latency intervals in Table~\ref{tab:ctimedlat} are strictly search-conditional. Fourth, QSAR Biodegradation remains underpowered for a \m{CDsQsarMargin} macro-F1 margin, Bike Sharing's daily autocorrelation (\m{CBikeBlockUnits} contiguous \m{CBikeBlockHours}-hour blocks) limits precision, and secondary comparators ran at \m{CSecCells} rather than \m{CPrimaryCells} cells. Fifth, the $2\times 2$ GP ablation (Section~\ref{sec:ablation}) and the coded-space geometry and efficiency decompositions (Tables~\ref{tab:cgeometry} and~\ref{tab:ctimedlat}) were performed as follow-up mechanistic analyses after the main tabular campaign (with zero new real-data retraining), and the $2\times 2$ ablation isolates the bundled revised kernel parameterization from restarts rather than individual kernel hyperparameters. Sixth, CPU timings measure isolated single-row \texttt{DMatrix} construction and tree traversal rather than end-to-end production serving pipelines, and SHAP and Sobol attributions serve as post-hoc diagnostics rather than active acquisition rules. Preliminary Studies~A and~B carried prior test-split exposure and small adaptive budgets, as documented in Supplementary Sections~\ref{supp:phase_a} and~\ref{supp:phase_b}.
+
+\subsection{Conclusion}
+Planned and adaptive experimental designs play complementary rather than interchangeable roles in XGBoost hyperparameter experimentation. On smooth analytical oracles, adopting the revised GP specification eliminates micro-length-scale collapse, prevents Sobol variance-denominator explosions, cuts global surrogate and Shapley attribution error by over eighty percent, and enables Sequential CCD--GP to outperform Planned CCD decisively on smooth surfaces (\m{COraSmoothWins}/\m{COraSmoothTotal} wins) while narrowing on discontinuous surfaces (\m{COraCaseThreshWins}/\m{COraCaseThreshTotal}); moreover, our $2\times 2$ ablation shows that the revised kernel parameterization alone delivers these gains at one-third the proposal cost of adding multi-start restarts.
+
+On four freshly sealed real-world tabular datasets, configuration selection and global response modeling separate cleanly. At budget \m{CCkptMax}, Sequential CCD--GP improves Abalone holdout RMSE by \m{CPrimAbaloneImp} with low wall-clock proposal overhead and small single-row CPU latency differences whose search-conditional confidence intervals include zero, is practically equivalent to Planned CCD on MAGIC Gamma (where default XGBoost already sits within \m{CMagicDefBestGap} of the best tuned arm), remains variance-limited on Bike Sharing, and trails both Planned CCD and logistic regression on small-sample QSAR Biodegradation. Across all four datasets, however, space-filling Planned CCD produces strictly lower global surrogate RMSE (e.g., Bike Sharing \m{CRespBikeSharingPlanGpG} vs.\ \m{CRespBikeSharingSeqGpG}), substantially better \m{CRespReplicates}-replicate interval coverage (\m{CRespBikeSharingPlanCovRep}\% vs.\ \m{CRespBikeSharingSeqCovRep}\%), and strictly lower cross-trajectory dispersion in GP SHAP shares and total-order Sobol indices, while stabilized GPs outperform quadratic polynomials on three of four tasks. While four datasets in four dimensions cannot establish universal laws across all machine-learning workloads, the consistent patterns observed here suggest clear guidance for similar low-dimensional tree-tuning regimes: practitioners prioritizing global response modeling, stable statistical explanation, and calibrated replicate-mean uncertainty should favor space-filling planned designs with stabilized GPs, whereas practitioners targeting predictive accuracy on larger, smoother tabular tasks may gain modestly from stabilized sequential CCD--GP with low proposal overhead and small observed single-row CPU latency differences.
+
+\paragraph{Data and code availability.}
+All source code, lossless observation archives, independent numerical verification scripts, and replication instructions (including full unit tests, synthetic validations, and tabular campaign scripts) are publicly available at \url{https://github.com/ChristosHussein/xgboost-doe-rsm}.
+
+\begingroup\small
+\setlength{\itemsep}{2pt}
+\input{references.tex}
+\endgroup
+
+% =========================================================================
+% SUPPLEMENTARY MATERIAL
+% =========================================================================
+\clearpage
+\appendix
+\setcounter{section}{0}
+\setcounter{table}{0}
+\setcounter{figure}{0}
+\setcounter{equation}{0}
+\renewcommand{\thesection}{S.\arabic{section}}
+\renewcommand{\thesubsection}{S.\arabic{section}.\arabic{subsection}}
+\renewcommand{\thetable}{S.\arabic{table}}
+\renewcommand{\thefigure}{S.\arabic{figure}}
+\renewcommand{\theequation}{S.\arabic{equation}}
+\renewcommand{\theHsection}{S.\arabic{section}}
+\renewcommand{\theHsubsection}{S.\arabic{section}.\arabic{subsection}}
+\renewcommand{\theHtable}{S.\arabic{table}}
+\renewcommand{\theHfigure}{S.\arabic{figure}}
+\renewcommand{\theHequation}{S.\arabic{equation}}
+
+\begin{center}
+  {\Large\bfseries Supplementary Material}\\[0.3em]
+  {\normalsize\itshape Planned Versus Adaptive Experimental Designs for XGBoost}\\[0.25em]
+  {\small\bfseries Christos Chousein, Christos Koukouvinos, and Stelios Georgiou}
+\end{center}
+\noindent\rule{\textwidth}{0.45pt}
+
+\vspace{0.2em}
+
+\section{Synthetic Oracle Breakdown by Response Structure and Noise Level}\label{supp:oracles}
+Table~\ref{tab:corafull} disaggregates the synthetic oracle benchmark (Section~\ref{sec:oracles}) across all \m{COracleStrata} combinations of response structure and evaluation noise regime at budget \m{CCkptMax}. Comparing the legacy and stabilized GP RMSE columns pinpoints where the revised GP specification~\eqref{eq:gp_specs} helps: on noiseless and low-noise surfaces, legacy and stabilized GP achieve nearly identical global RMSE, whereas under high noise and heteroscedastic noise across the four smooth structures, legacy GP collapses severely (global RMSE \m{COraFullIntHeteroGpLeg}--\m{COraFullShiftHeteroGpLeg}) and the revised specification reduces global RMSE by six- to thirtyfold (\m{COraFullAddHeteroGpStab}--\m{COraFullNonlinHighGpStab}), replicating cleanly on disjoint held-out confirmation instances (final column). Table~\ref{tab:corabreakdown} summarizes the corresponding marginal confirmation regrets and paired win counts.
+
+\begin{table}[!htbp]
+\centering
+\caption{Full $\m{COracleCases}\times\m{COracleNoiseRegimes}$ synthetic oracle results by response structure and noise regime at budget \m{CCkptMax}: Planned CCD confirmation regret, Sequential CCD--GP regret under legacy development, stabilized development, and held-out confirmation suites, and corresponding Sequential CCD--GP global latent RMSE.}
+\label{tab:corafull}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{\input{tables/c_oracle_full_strata.tex}}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\caption{Marginal held-out confirmation oracle regret at budget \m{CCkptMax} by individual response structure and by evaluation noise regime, with paired Sequential CCD--GP minus Planned CCD win counts.}
+\label{tab:corabreakdown}
+\small
+\input{tables/c_oracle_breakdown.tex}
+\end{table}
+
+\FloatBarrier
+\section{Monte Carlo Calibration of Crossed and Paired-Bootstrap Inference}\label{supp:calibration}
+We audit the finite-sample operating characteristics of the exact crossed ANOVA plus paired-bootstrap estimator~\eqref{eq:se_search}--\eqref{eq:tost} using two distinct synthetic simulation layers that are preserved separately: an \emph{initial pre-release calibration} executed prior to opening sealed holdouts (\m{CCalTrials} trials per scenario, NumPy \texttt{default\_rng} seed \texttt{20261119}), and an \emph{expanded post-release methodological validation} (\m{CExpCalTrials} trials per scenario, seed \texttt{20261206}) designed to stress-test variance imbalance, heavy tails, heteroscedasticity, overlapping-partition shifts, temporal autocorrelation, small-sample classification, and four-task Holm multiplicity control without modifying or replacing the pre-release check.
+
+In both layers, each synthetic trial generates a $P \times O \times M$ array of paired contrasts ($P = \m{CPartitions}$ partitions, $O = \m{COptSeeds}$ optimizer seeds, $M = \m{CModelSchedules}$ model schedules) from the additive crossed random-effects data-generating process
+\begin{equation}\label{eq:mc_dgp}
+D_{pom} = \Delta + u_p + u_{po} + u_{pm} + u_{pom} + \bar{e}_{\mathrm{final}},
+\qquad
+\theta_{\mathrm{cond}} = \Delta + \frac{1}{P}\sum_{p=1}^{P} u_p,
+\end{equation}
+where $u_p, u_{po}, u_{pm}, u_{pom}$ are mutually independent zero-mean draws with marginal standard deviations $(\sigma_P, \sigma_O, \sigma_M, \sigma_{OM})$, independent of the holdout-sample error mean $\bar{e}_{\mathrm{final}}$. Each trial evaluates~\eqref{eq:se_search}--\eqref{eq:tost} at two-sided nominal level $\alpha$ against both the unconditional parameter $\Delta$ and the partition-conditional target $\theta_{\mathrm{cond}}$.
+
+\paragraph{Original pre-release calibration.}
+The pre-release check (\m{CCalTrials} trials per scenario, seed \texttt{20261119}) evaluated only two Gaussian regimes (null and two-margin alternative) using a scalar holdout error paired with a chi-square-sampled standard-error estimate:
+\begin{equation}\label{eq:mc_prerelease}
+\begin{aligned}
+\Delta &\in \{0,\;-2\Delta_{\mathrm{prac}}\},\quad \Delta_{\mathrm{prac}} = 0.05,\quad \sigma_P = 0,\quad \sigma_O = \sigma_M = 0.015,\quad \sigma_{OM} = 0.025, \\
+\bar{e}_{\mathrm{final}} &\sim \mathcal{N}(0,\,\sigma_{\mathrm{final}}^2),\quad \sigma_{\mathrm{final}} = 0.012,\quad \hat{\mathrm{SE}}_{\mathrm{final}} = \sigma_{\mathrm{final}}\sqrt{\chi^2_{n_{\mathrm{test}}-1}/(n_{\mathrm{test}}-1)},\quad n_{\mathrm{test}} = U = 1000.
+\end{aligned}
+\end{equation}
+Across those \m{CCalTrials} trials it achieved \m{CCalNullCov}\% null coverage, \m{CCalNullRej}\% false rejection, \m{CCalNullTost}\% null equivalence, \m{CCalNonzeroCov}\% nonzero coverage, and \m{CCalNonzeroRej}\% power.
+
+\paragraph{Expanded post-release stress validation.}
+To mirror explicit test-row and block-level uncertainty across realistic stress regimes, the \m{CExpCalTrials}-trial follow-up validation (seed \texttt{20261206}) generates explicit test-sample error vectors $\{e_r\}$ with sample mean $\bar{e}_{\mathrm{final}}$ and empirical unit standard error $\hat{\mathrm{SE}}_{\mathrm{final}} = s_{\mathrm{unit}}/\sqrt{U}$. Default parameters (\emph{Null zero}) are
+\begin{equation}\label{eq:mc_defaults}
+\begin{aligned}
+P &= 4,\quad O = 20,\quad M = 3,\quad \alpha = 0.05,\quad \Delta = 0,\quad \Delta_{\mathrm{prac}} = 0.05,\quad \sigma_P = 0, \\
+\sigma_O &= 0.015,\quad \sigma_M = 0.015,\quad \sigma_{OM} = 0.025,\quad e_r \stackrel{\text{i.i.d.}}{\sim} \mathcal{N}(0, 0.30^2),\quad n_{\mathrm{test}} = U = 1000.
+\end{aligned}
+\end{equation}
+The eight remaining stress scenarios override these defaults as follows:
+\begin{equation}\label{eq:mc_scenarios}
+\begin{aligned}
+\text{Margin boundary:}\; & \Delta = -\Delta_{\mathrm{prac}} = -0.05, \\
+\text{Two-margin alt.:}\; & \Delta = -2\Delta_{\mathrm{prac}} = -0.10, \\
+\text{Model-sched.\ dom.:}\; & \sigma_O = 0.005,\; \sigma_M = 0.035,\; \sigma_{OM} = 0.015, \\
+\text{Heavy-tailed ($t_3$):}\; & \text{all random draws use variance-standardized } t_3 \text{ (scaled by } \sigma / \sqrt{3}\text{)}, \\
+\text{Heteroscedastic:}\; & u_{pom} = s_o\,\tilde{u}_{pom},\; s_o = 0.5 + (o-1)/(O-1) \in [0.5, 1.5], \\
+\text{Partition shift:}\; & \sigma_P = 0.025 \;\;(\text{separates } \theta_{\mathrm{cond}} = \Delta + \bar{u}_P \text{ from } \Delta), \\
+\text{Temporal AR(1):}\; & \Delta_{\mathrm{prac}} = 0.719,\; \sigma_O = 0.10,\; \sigma_M = 0.25,\; \sigma_{OM} = 1.50,\; \sigma_{\mathrm{row}} = 4.0,\; n_{\mathrm{test}} = 3476, \\
+& e_1 \sim \mathcal{N}(0,\sigma_{\mathrm{row}}^2),\; e_r = 0.70\,e_{r-1} + \sqrt{1 - 0.70^2}\,\sigma_{\mathrm{row}}\eta_r,\; U = \lceil 3476/24 \rceil = 145, \\
+\text{Small sample:}\; & \Delta_{\mathrm{prac}} = 0.005,\; \sigma_O = 0.004,\; \sigma_M = 0.006,\; \sigma_{OM} = 0.016,\; \sigma_{\mathrm{row}} = 0.062,\; n_{\mathrm{test}} = 212.
+\end{aligned}
+\end{equation}
+In addition, three independent four-task Holm--Bonferroni families (\m{CExpCalTrials} trials each, using the default variance settings of~\eqref{eq:mc_defaults}) evaluate global-null difference control, global-boundary TOST control, and mixed-alternative FWER/power:
+\begin{equation}\label{eq:mc_holm}
+\begin{aligned}
+\text{Global null:}\quad & (\Delta_1,\Delta_2,\Delta_3,\Delta_4) = (0,\,0,\,0,\,0), \\
+\text{Global boundary TOST:}\quad & (\Delta_1,\Delta_2,\Delta_3,\Delta_4) = (-\Delta_{\mathrm{prac}},\,-\Delta_{\mathrm{prac}},\,-\Delta_{\mathrm{prac}},\,-\Delta_{\mathrm{prac}}), \\
+\text{Mixed (one active, three null):}\quad & (\Delta_1,\Delta_2,\Delta_3,\Delta_4) = (-2\Delta_{\mathrm{prac}},\,0,\,0,\,0).
+\end{aligned}
+\end{equation}
+
+Table~\ref{tab:ccalibration} reports the resulting operating characteristics. Conditional \m{CIntervalLevel}\% CI coverage remains tightly calibrated (\m{CExpCalNullCondCov}\%--\m{CExpCalSmallCondCov}\%), boundary TOST Type~I error is \m{CExpCalBndTost}\%, and four-task Holm familywise error rates remain controlled (global-null difference FWER \m{CExpCalHolmNullFwer}\%, boundary TOST FWER \m{CExpCalHolmTostFwer}\%, mixed one-active/three-null FWER \m{CExpCalHolmMixedFwer}\% with \m{CExpCalHolmMixedPower}\% power). The partition-overlap shift scenario directly isolates conditional versus unconditional coverage (\m{CExpCalPartShiftCondCov}\% vs.\ \m{CExpCalPartShiftUncondCov}\%; unconditional false rejection \m{CExpCalPartShiftDiffRej}\%).
+
+\begin{table}[!htbp]
+\centering
+\caption{Expanded post-release Monte Carlo validation (\m{CExpCalTrials} trials per scenario, seed \texttt{20261206}, DGPs~\eqref{eq:mc_dgp}--\eqref{eq:mc_scenarios}) of empirical \m{CIntervalLevel}\% CI coverage (conditional on realized partitions $\theta_{\mathrm{cond}}$ vs.\ unconditional $\Delta$), difference rejection, TOST equivalence confirmation, and precision adequacy across nine stress regimes.}
+\label{tab:ccalibration}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\input{tables/c_calibration.tex}
+\end{table}
+
+\FloatBarrier
+\section{Preliminary Study A: California Housing Blocked CCD, Diagnostics, and Benchmarks}\label{supp:phase_a}
+Preliminary Study~A examined California Housing regression~\cite{housing} (\m{ASplittrain}\%/\m{ASplitval}\%/\m{ASplittest}\% train/validation/test splits, \m{ACapacity} trees, \m{ADesign} runs across \m{ABlocks} seeded data-split blocks) under the blocked quadratic RSM
+\begin{equation}\label{eq:rsm}
+Y_{ib}=\beta_0+\delta_b+\sum_j\beta_jx_{ij}+\sum_j\beta_{jj}x_{ij}^2+\sum_{j<m}\beta_{jm}x_{ij}x_{im}+\varepsilon_{ib},
+\end{equation}
+with factor coding between limits $L, U$ defined by
+\begin{equation}\label{eq:coding_hist}
+x=2\frac{g(z)-g(L)}{g(U)-g(L)}-1,\qquad d(x_2)=\operatorname{round}\!\left(\frac{L_d+U_d}{2}+\frac{U_d-L_d}{2}x_2\right),
+\end{equation}
+where $g$ is logarithmic for Study~A learning rate and regularization and linear otherwise (Table~\ref{tab:factors}). Multi-objective compromise selection maximized Derringer--Suich desirability~\cite{desirability},
+\begin{equation}\label{eq:desirability}
+d_m(y)=\begin{cases}1,&y\le L_m,\\ \left(\dfrac{U_m-y}{U_m-L_m}\right)^{s_m},&L_m<y<U_m,\\0,&y\ge U_m,\end{cases}
+\qquad
+D(\mathbf{x})=\left[\prod_m d_m(\widehat Y_m(\mathbf{x}))^{w_m}\right]^{1/\sum_m w_m},
+\end{equation}
+with RMSE bounds \m{DesirabilityErrorLow}--\m{DesirabilityErrorHigh}, latency bounds \m{DesirabilityLatencyLow}--\m{DesirabilityLatencyHigh}\,$\mu$s, and unit exponents and weights (\m{DesirabilityExponent}).
+
+Blocked CCD analysis revealed strong curvature ($F=\m{ACurvature}$) and substantial split-block variance (REML intraclass correlation \m{AIcc}\%), confirming that random data splits should be blocked. However, quadratic lack of fit was severe ($F=\m{ALof}$) and persisted after log-transforming RMSE ($F=\m{PostLogLof}$) or omitting the lowest learning-rate face (\m{ALowRate}, appearing in \m{ALowCount}/\m{ADesign} runs, \m{ALowPct}\%; restricted $F=\m{PostRestrictedLof}$, $R^2=\m{PostRestrictedRtwo}$ with rank \m{PostRestrictedRank}/\m{PostRestrictedColumns}; Figure~\ref{fig:adiagnostics}). On separate split-seed confirmation (\m{AConfirmationCount} runs per candidate; Tables~\ref{tab:aconfirm}--\ref{tab:acoordinates}), the accuracy-focused RSM candidate showed optimistic bias of \m{AAccuracyBias} RMSE above its nominal \m{AIntervalLevel}\% prediction interval~\cite{optimizerscurse}. In a repeated \m{ARepeats}-search benchmark (\m{AEvaluationCount} retraining seeds per selection; Table~\ref{tab:abench}, Figures~\ref{fig:aeff}--\ref{fig:apareto}), Constrained TPE met the \m{ACap}\,$\mu$s threshold online in \m{ASearchFeasible}/\m{ARepeats} searches yet only \m{AVerifiedFeasible} survived dedicated CPU verification. Early exploratory access also exposed the housing test split. These limitations motivated the sealed, single-objective-plus-separated-latency design of the primary study.
+
+\begin{table}[!htbp]
+\centering
+\caption{Hyperparameter ranges in Preliminary Studies~A and~B. Learning rate uses logarithmic coding in Study~A and linear coding in Study~B; regularization uses logarithmic coding in both.}
+\label{tab:factors}
+\small
+\input{tables/factors.tex}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\caption{Preliminary Study~A validation-RMSE confirmation. Model-based \m{AIntervalLevel}\% prediction intervals target the mean of \m{AConfirmationCount} confirmation runs per candidate.}
+\label{tab:aconfirm}
+\small
+\input{tables/a_confirmation.tex}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\caption{Coded candidate coordinates from the Preliminary Study~A confirmation record.}
+\label{tab:acoordinates}
+\small
+\input{tables/a_coordinates.tex}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\caption{Preliminary Study~A repeated selected-model benchmark across \m{ARepeats} searches (\m{AEvaluationCount} retraining evaluations per selection; CPU latency in microseconds).}
+\label{tab:abench}
+\small
+\input{tables/a_benchmark.tex}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/phase_a_workflow.pdf}
+\caption{Preliminary Study~A workflow: planned blocked design, hierarchical response analysis, compromise selection, and split-seed confirmation.}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.47\textwidth]{figures/phase_a_design.pdf}\hfill
+\includegraphics[width=0.47\textwidth]{figures/phase_a_blocking.pdf}
+\caption{Preliminary Study~A design and blocking. Left: CCD projection onto learning rate and tree depth. Right: center-point validation RMSE across the \m{ABlocks} data-split blocks.}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/phase_a_diagnostics.pdf}
+\caption{Preliminary Study~A residual and Q--Q diagnostics of the blocked quadratic model on raw and log RMSE scales.}
+\label{fig:adiagnostics}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/phase_a_error_surface.png}
+\caption{Preliminary Study~A fitted validation-error surface across coded learning rate and depth, showing the out-of-domain stationary point.}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/phase_a_latency.png}
+\caption{Preliminary Study~A CPU inference latency scaling across integer tree depths.}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.88\textwidth]{figures/phase_a_tradeoff.png}
+\caption{Preliminary Study~A accuracy--latency trade-off among initial CCD configurations.}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/phase_a_efficiency.pdf}
+\caption{Preliminary Study~A descriptive search trajectories under equal fit budgets.}
+\label{fig:aeff}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/phase_a_pareto.png}
+\caption{Preliminary Study~A Pareto fronts on development trials (left) and frozen test selections with retraining and timing-session SD bars (right).}
+\label{fig:apareto}
+\end{figure}
+
+\FloatBarrier
+\section{Preliminary Study B: IMDb Sentiment Study, Explanations, and Local Word Analysis}\label{supp:phase_b}
+\subsection{Calibration, exploratory acquisition, and budget}
+Preliminary Study~B evaluated sparse TF-IDF sentiment classification on IMDb~\cite{imdb} (\m{BDev} development and \m{BTest} test documents, at most \m{BVocab} unigram/bigram features, \m{BBlocks} stratified folds). Capacity calibration at low learning rate (\m{BRateLow}) raised macro F1 from \m{CalSmall} at \m{CalSmallTrees} trees to \m{CalLarge} at \m{BTrees} trees under tolerance \m{BCalTolerance} (Table~\ref{tab:bcal}). Static CCD, sequential CCD (\m{PostAdaptiveCoordinates} adaptive infill coordinates across \m{PostProposalBudget} complete evaluations), and MO-TPE~\cite{motpe,optuna} each received \m{BFitsPerSearch} fits per repeat across \m{BRepeats} repeats (\m{BSearch} search fits, \m{BConfirmationFits} confirmation fits, \m{BFinalFits} final refits plus the local word model = \m{BTotal} fits in \m{BHours}\,hours; Table~\ref{tab:bdesign}). Unlike the confirmatory study's optimization-oriented EI~\eqref{eq:ei}, Study~B's sequential arm maximized a purely exploratory uncertainty--distance score with asymmetric repulsion from reserved coordinates $\mathcal{D}$ (Figure~\ref{fig:bseq}):
+\begin{equation}\label{eq:acquisition}
+a(\mathbf{x})=\sqrt{\left(\frac{\sigma_\ell(\mathbf{x})}{r_\ell}\right)^2+\left(\frac{\sigma_t(\mathbf{x})}{r_t}\right)^2}\;\sqrt{d_{\min}(\mathbf{x})},\qquad
+d_{\min}(\mathbf{x})=\min_{\mathbf{z}\in\mathcal D}\|\mathbf{x}-\mathbf{z}\|_2,
+\end{equation}
+and selected an observed compromise maximizing the hypervolume rectangle score relative to loss reference \m{BReferenceLoss} and latency reference \m{BReference}\,$\mu$s:
+\begin{equation}\label{eq:selection}
+S(\ell,t)=\max(0,r_\ell-\ell)\max(0,r_t-t).
+\end{equation}
+Single-document CPU timings used \m{BWarmups} warmups and \m{BCalls} timed fresh \texttt{DMatrix} predictions.
+
+\begin{table}[!htbp]
+\centering
+\caption{Preliminary Study~B development capacity calibration across tree budgets.}
+\label{tab:bcal}
+\small
+\input{tables/b_calibration.tex}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\caption{Preliminary Study~B fit allocation per method and search repeat across all development folds.}
+\label{tab:bdesign}
+\small
+\input{tables/b_design.tex}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/sequential_design.pdf}
+\caption{Preliminary Study~B sequential design workflow using exploratory GP uncertainty--distance acquisition.}
+\label{fig:bseq}
+\end{figure}
+
+\subsection{ANOVA versus surrogate SHAP diagnostics and symmetric confirmation}
+Using the \m{BBackground} distinct initial CCD coordinates as a shared background, normalized linear-effect partial sums of squares and total Shapley shares are
+\begin{equation}\label{eq:shares}
+w_j^{A}=\frac{\mathrm{SS}_j}{\sum_h\mathrm{SS}_h},\qquad
+w_j^{S}=\frac{M^{-1}\sum_r|\phi_j(\mathbf{x}_r)|}{\sum_h M^{-1}\sum_r|\phi_h(\mathbf{x}_r)|},\qquad
+v_{jm}=\frac{a_{jm}}{\sum_{h<q}a_{hq}},
+\end{equation}
+reported across Tables~\ref{tab:agreement}--\ref{tab:leverage} and Figures~\ref{fig:bimp}--\ref{fig:bcurv} (\m{PostPairCount} interaction pairs). Table~\ref{tab:bconfirm} and Figure~\ref{fig:bconf} report symmetric confirmation of RSM and GP predictions on \m{PostMeanConfirmationN} block-mean outcomes from \m{BConfirm} reserved boundary-enriched coordinates (boundary cutoff \m{BBoundaryCutoff}, nominal \m{BIntervalLevel}\% working intervals).
+
+\begin{table}[!htbp]
+\centering
+\caption{Preliminary Study~B ANOVA versus GP-surrogate SHAP agreement averaged across repeats.}
+\label{tab:agreement}
+\small
+\input{tables/b_agreement.tex}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\caption{Descriptive grouped partial sums of squares for a representative Study~B sequential-CCD search.}
+\label{tab:banova}
+\small
+\input{tables/b_anova.tex}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\caption{Study~B classification-loss ANOVA agreement holding the surrogate fixed (RSM SHAP alongside GP SHAP).}
+\label{tab:bsamemodel}
+\small
+\input{tables/b_same_model.tex}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\caption{Study~B interaction rank and top-two-pair omission checks over \m{PostPairCount} pairs.}
+\label{tab:leverage}
+\small
+\input{tables/b_interaction_checks.tex}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\caption{Study~B symmetric confirmation of RSM and GP predictions against the same block-mean target (\m{PostMeanConfirmationN} outcomes from \m{BConfirm} coordinates; boundary cutoff \m{BBoundaryCutoff}; \m{BIntervalLevel}\% intervals).}
+\label{tab:bconfirm}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\input{tables/b_validation.tex}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.94\textwidth]{figures/phase_b_importance.pdf}
+\caption{Study~B normalized ANOVA main effects and GP-surrogate SHAP contributions for classification loss and latency.}
+\label{fig:bimp}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{figures/phase_b_interactions.pdf}
+\caption{Study~B normalized pairwise interaction matrices for sequential CCD (ANOVA vs.\ GP SHAP).}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.90\textwidth]{figures/phase_b_curvature.pdf}
+\caption{Study~B nonlinear GP SHAP main-effect profiles before and after sequential augmentation.}
+\label{fig:bcurv}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.90\textwidth]{figures/phase_b_confirmation.pdf}
+\caption{Study~B symmetric confirmation comparing predicted versus observed fold-mean loss and latency.}
+\label{fig:bconf}
+\end{figure}
+
+\subsection{Local word-perturbation study, test outcomes, and sensitivity checks}
+Mean test macro F1 in Study~B was nearly indistinguishable across methods (\m{BAFone} Static CCD, \m{BBFone} Sequential CCD, \m{BCFone} MO-TPE; every \m{PostBootstrapCount}-resample paired document bootstrap interval included zero; Tables~\ref{tab:bbench}--\ref{tab:bootstrap}), every frozen selection landed on the shallowest depth boundary (\m{BSelectedDepth}; Table~\ref{tab:bselected}), and no arm met the pooled calibration latency threshold (\m{BCap}\,$\mu$s) although all fell below the capacity-matched threshold (\m{PostCapacity}\,$\mu$s; Table~\ref{tab:operational}). Figures~\ref{fig:bpareto}--\ref{fig:sensitivity} report development Pareto fronts, complete-block hypervolume trajectories, and development-only reference sensitivity.
+
+The local word-perturbation study varied the four strongest unigrams across \m{BWordDocs} development-validation documents around one frozen classifier and checked quadratic fidelity on \m{BWordConfirm} unused perturbations per document (largest RMSE \m{BWordMaxError} at document \m{WordExampleIndex}, maximum endpoint-game pair interaction \m{PostWordInteractionMax}; Figure~\ref{fig:bwords}). A separate TreeSHAP check across \m{TreeShapDocuments} development inputs confirmed raw-margin additivity within \m{TreeShapAdditivity} without validating the unigram probability game or comparing directly with LIME~\cite{lime}. Prior IMDb test exposure, \m{BRepeats} repeats over \m{PostAdaptiveCoordinates} adaptive coordinates, and asymmetric repulsion from reserved coordinates motivated moving to the sealed, larger-budget confirmatory study in the main paper.
+
+\begin{table}[!htbp]
+\centering
+\caption{Preliminary Study~B frozen test performance and development hypervolume across \m{BRepeats} repeats.}
+\label{tab:bbench}
+\small
+\input{tables/b_benchmark.tex}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\caption{Study~B \m{PostBootstrapCount}-resample paired document bootstrap differences in mean test macro F1 (\m{BIntervalLevel}\% percentile intervals).}
+\label{tab:bootstrap}
+\small
+\input{tables/b_bootstrap.tex}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\caption{Frozen Study~B selections in natural units (all at lower depth boundary \m{BSelectedDepth}).}
+\label{tab:bselected}
+\small
+\input{tables/b_selected.tex}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\caption{Study~B operational threshold comparisons (original \m{BCap}\,$\mu$s vs.\ capacity-matched \m{PostCapacity}\,$\mu$s) and search wall-clock seconds.}
+\label{tab:operational}
+\small
+\input{tables/b_operational.tex}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.96\textwidth]{figures/phase_b_words.pdf}
+\caption{Study~B local word-perturbation responses: fidelity across \m{BWordDocs} documents (left), highest-RMSE document \m{WordExampleIndex} (center), and highest-interaction document (right).}
+\label{fig:bwords}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.94\textwidth]{figures/phase_b_pareto.pdf}
+\caption{Study~B development trade-off fronts (left) and frozen selected test models (right).}
+\label{fig:bpareto}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.94\textwidth]{figures/phase_b_progress.pdf}
+\caption{Study~B complete-block hypervolume availability versus cumulative fits (left) and repeat dispersion (right).}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.94\textwidth]{figures/phase_b_sensitivity.pdf}
+\caption{Study~B development-only reference sensitivity for selected depth and changed selections out of \m{BRepeats} repeats.}
+\label{fig:sensitivity}
+\end{figure}
+
+\end{document}

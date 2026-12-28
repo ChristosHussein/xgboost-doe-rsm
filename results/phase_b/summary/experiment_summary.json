@@ -1,0 +1,8 @@
+{
+  "status": "COMPLETED_AND_VERIFIED",
+  "completed_at_utc": "2026-10-28T21:08:46.678552+00:00",
+  "wall_seconds": 26628.9335433,
+  "study_fits": 1809,
+  "word_model_fits": 1,
+  "findings": "findings/phase_b"
+}

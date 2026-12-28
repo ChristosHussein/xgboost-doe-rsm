@@ -1,0 +1,431 @@
+{
+  "config": {
+    "latency_threshold_us": 162.8,
+    "warmup_inferences": 100,
+    "timed_inferences": 500,
+    "n_trees": 600,
+    "holdout_ratio": 0.2,
+    "n_nuisance_blocks": 5,
+    "hv_ref_loss": 1.0,
+    "hv_ref_latency_us": 358.29999999999995,
+    "random_seed": 42,
+    "center_replicates": 2,
+    "adaptive_cycles": 2,
+    "infill_per_cycle": 1,
+    "confirmation_points": 12,
+    "search_replicates": 3,
+    "acquisition": "hybrid",
+    "mode": "research",
+    "include_static_baseline": true,
+    "training_threads": 4,
+    "max_features": 10000,
+    "device": "cuda"
+  },
+  "methods": [
+    "static_doe",
+    "doe",
+    "tpe"
+  ],
+  "factors": {
+    "x1": {
+      "name": "learning_rate",
+      "code_name": "x1",
+      "low": 0.05,
+      "center": 0.175,
+      "high": 0.3,
+      "is_integer": false,
+      "log_scale": false
+    },
+    "x2": {
+      "name": "max_depth",
+      "code_name": "x2",
+      "low": 3.0,
+      "center": 6.0,
+      "high": 9.0,
+      "is_integer": true,
+      "log_scale": false
+    },
+    "x3": {
+      "name": "subsample",
+      "code_name": "x3",
+      "low": 0.5,
+      "center": 0.75,
+      "high": 1.0,
+      "is_integer": false,
+      "log_scale": false
+    },
+    "x4": {
+      "name": "reg_lambda",
+      "code_name": "x4",
+      "low": 0.1,
+      "center": 1.0,
+      "high": 10.0,
+      "is_integer": false,
+      "log_scale": true
+    }
+  },
+  "dataset_id": "imdb-experiment-v1",
+  "dataset_sha256": "201fdc0b1765174afe6fde3feb39d0bdfced2762e6dac6f7811936e842d3abdf",
+  "evidence_kind": "research",
+  "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "device": "cuda",
+  "accelerator": "NVIDIA GeForce RTX 5080, 617.42, 16303 MiB",
+  "declared_at_utc": "2026-10-28T13:45:25.762322+00:00",
+  "git_revision": "70cf9aff11c33fd86f8f6ef74c84d6095fa78e15",
+  "git_worktree_dirty": true,
+  "dependencies": {
+    "numpy": "2.4.4",
+    "scipy": "1.17.1",
+    "pandas": "3.0.2",
+    "scikit-learn": "1.8.0",
+    "xgboost": "3.2.0",
+    "optuna": "5.0.0",
+    "matplotlib": "3.10.8"
+  },
+  "source_hashes": {
+    "xgb_doe_xai/benchmarks.py": "e3db424ad8eff926e84f3744b816f854b4026a25f92277131e6e1354dbc4ab33",
+    "xgb_doe_xai/config.py": "363ffdcb703d309bf215798dd721fffd94020eea05d12cc281ba8fb6f3257075",
+    "xgb_doe_xai/data.py": "1d2f590e06dd568be3202ab9d757457cc0384ad0044afc8f290726b05b663d79",
+    "xgb_doe_xai/design.py": "78c89ecbb1b3f68383a2357cc4c3a942394d94cff376f97575fdf6daa652a5b3",
+    "xgb_doe_xai/execution.py": "bcffc3abfb7c390edf8a0f5009ba92df9460d1f8aee6f65fa65bde01fd3f0f22",
+    "xgb_doe_xai/features.py": "3f13fc68cffef73d6c0030a946c5e6516af55279882d2f1aca6087f5ad594914",
+    "xgb_doe_xai/final_evaluation.py": "e7ec8d2354316b19301b3027e72931b029ab62fa94a9380545e978807f8f0310",
+    "xgb_doe_xai/local_explanations.py": "108102d87e3c039ced98a9b256719e44ddd58989fdceaf83d70c720369e261bd",
+    "xgb_doe_xai/profiler.py": "55ad6e2a532d75ce08ac56a1cb9f5f915fcfb7cac79ae244ffd926fc9565f2b0",
+    "xgb_doe_xai/reporting.py": "b2b23397e372119400a3a0177ccd579195553eef2059612f7cb1f2dbcfec970a",
+    "xgb_doe_xai/research_analysis.py": "a73ff8c50d1dfe0610fa9f23e54b8c7257c8bd073288a8f936b23777f9aecf7b",
+    "xgb_doe_xai/study.py": "a98769f765509d2676f1f3d125634cb9247489c0ee9b1dc4054af9c1c0adf9ad",
+    "xgb_doe_xai/study_reporting.py": "51c2494dcf3c1e23b2b9bb182b184709d195762b5ab9f8eb09ff667a1443aae5",
+    "xgb_doe_xai/surrogates.py": "d1e1f0800ab586f6e90c7a08e7bafb80d6378cf4cc31185c0fc91a0e9e4621e5",
+    "xgb_doe_xai/word_study.py": "f66961d39a4311b69513dda5e0bfbce9f258d085c056519f989fd800e742573d",
+    "xgb_doe_xai/xai.py": "a3fc3e4843fe0faf8aa53154294c80d7c74ef8537a4e44e49f9a27295b2c9c6f",
+    "xgb_doe_xai/__init__.py": "d346b0c5c9ea793a53a3fd8ab902e90a378ceca9446e10007125d69f5a83555c"
+  },
+  "confirmation": [
+    {
+      "point_id": "CONF_0",
+      "point_type": "confirmation",
+      "coded": {
+        "x1": -1.0,
+        "x2": 0.0,
+        "x3": 0.717195839823,
+        "x4": 0.394736058119
+      },
+      "block_id": 0
+    },
+    {
+      "point_id": "CONF_1",
+      "point_type": "confirmation",
+      "coded": {
+        "x1": -0.811645304225,
+        "x2": 1.0,
+        "x3": 0.522279403981,
+        "x4": 0.572128610554
+      },
+      "block_id": 0
+    },
+    {
+      "point_id": "CONF_2",
+      "point_type": "confirmation",
+      "coded": {
+        "x1": 1.0,
+        "x2": 0.0,
+        "x3": -0.258403951535,
+        "x4": 0.853529977697
+      },
+      "block_id": 0
+    },
+    {
+      "point_id": "CONF_3",
+      "point_type": "confirmation",
+      "coded": {
+        "x1": 0.287730240161,
+        "x2": 0.666666666667,
+        "x3": -0.113171602345,
+        "x4": -0.54552255643
+      },
+      "block_id": 0
+    },
+    {
+      "point_id": "CONF_4",
+      "point_type": "confirmation",
+      "coded": {
+        "x1": -1.0,
+        "x2": -1.0,
+        "x3": 0.655262343985,
+        "x4": 0.263328798244
+      },
+      "block_id": 0
+    },
+    {
+      "point_id": "CONF_5",
+      "point_type": "confirmation",
+      "coded": {
+        "x1": 0.516175480171,
+        "x2": -0.333333333333,
+        "x3": 0.94139604879,
+        "x4": 0.786242242644
+      },
+      "block_id": 0
+    },
+    {
+      "point_id": "CONF_6",
+      "point_type": "confirmation",
+      "coded": {
+        "x1": 1.0,
+        "x2": -0.666666666667,
+        "x3": -0.066557992546,
+        "x4": -0.912392468426
+      },
+      "block_id": 0
+    },
+    {
+      "point_id": "CONF_7",
+      "point_type": "confirmation",
+      "coded": {
+        "x1": -0.691421015865,
+        "x2": 0.333333333333,
+        "x3": 0.489524311816,
+        "x4": 0.935019464868
+      },
+      "block_id": 0
+    },
+    {
+      "point_id": "CONF_8",
+      "point_type": "confirmation",
+      "coded": {
+        "x1": -1.0,
+        "x2": -0.333333333333,
+        "x3": -0.060888377448,
+        "x4": -0.621057281831
+      },
+      "block_id": 0
+    },
+    {
+      "point_id": "CONF_9",
+      "point_type": "confirmation",
+      "coded": {
+        "x1": -0.740156989329,
+        "x2": 0.0,
+        "x3": -0.546181301898,
+        "x4": 0.339627989365
+      },
+      "block_id": 0
+    },
+    {
+      "point_id": "CONF_10",
+      "point_type": "confirmation",
+      "coded": {
+        "x1": 1.0,
+        "x2": 0.666666666667,
+        "x3": 0.400530204004,
+        "x4": -0.375266717236
+      },
+      "block_id": 0
+    },
+    {
+      "point_id": "CONF_11",
+      "point_type": "confirmation",
+      "coded": {
+        "x1": 0.66451960279,
+        "x2": 0.666666666667,
+        "x3": -0.22504324194,
+        "x4": -0.42334379214
+      },
+      "block_id": 0
+    }
+  ],
+  "background": [
+    [
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0
+    ],
+    [
+      -1.0,
+      -1.0,
+      -1.0,
+      1.0
+    ],
+    [
+      -1.0,
+      -1.0,
+      1.0,
+      -1.0
+    ],
+    [
+      -1.0,
+      -1.0,
+      1.0,
+      1.0
+    ],
+    [
+      -1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      -1.0,
+      1.0,
+      -1.0,
+      -1.0
+    ],
+    [
+      -1.0,
+      1.0,
+      -1.0,
+      1.0
+    ],
+    [
+      -1.0,
+      1.0,
+      1.0,
+      -1.0
+    ],
+    [
+      -1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    [
+      0.0,
+      -1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      -1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      -1.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      1.0,
+      -1.0,
+      -1.0,
+      -1.0
+    ],
+    [
+      1.0,
+      -1.0,
+      -1.0,
+      1.0
+    ],
+    [
+      1.0,
+      -1.0,
+      1.0,
+      -1.0
+    ],
+    [
+      1.0,
+      -1.0,
+      1.0,
+      1.0
+    ],
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      1.0,
+      1.0,
+      -1.0,
+      -1.0
+    ],
+    [
+      1.0,
+      1.0,
+      -1.0,
+      1.0
+    ],
+    [
+      1.0,
+      1.0,
+      1.0,
+      -1.0
+    ],
+    [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ]
+  ],
+  "search_fits_per_method": 420,
+  "confirmation_fits": 540,
+  "final_fits": 9,
+  "selection_rule": "largest dominated rectangle to predeclared reference; observed coordinate",
+  "acquisition_interpretation": "EI uses an equally normalized loss/latency scalarization with independent GP predictive variances; not EHVI",
+  "metrics": {
+    "loss": {
+      "source": "evaluations.jsonl:val_loss",
+      "unit": "1 - macro F1",
+      "aggregation": "mean across blocks"
+    },
+    "latency": {
+      "source": "evaluations.jsonl:latency_us",
+      "unit": "us/document",
+      "aggregation": "mean across blocks"
+    },
+    "hypervolume": {
+      "source": "search rows, block-averaged by coordinate",
+      "reference": [
+        1.0,
+        358.29999999999995
+      ]
+    },
+    "feasibility": {
+      "source": "same block-averaged search rows",
+      "limit_us": 162.8
+    },
+    "coverage": {
+      "source": "confirmation.json",
+      "definition": "fraction of reserved observations inside fixed-block OLS PI"
+    },
+    "explanations": {
+      "source": "snapshot_*.json",
+      "definition": "exact interventional Shapley values/interactions on declared background"
+    },
+    "final_test": {
+      "source": "final_results.json:results",
+      "definition": "test macro F1 and log loss reconstructed from final labels/probabilities; no post-test selection"
+    }
+  }
+}

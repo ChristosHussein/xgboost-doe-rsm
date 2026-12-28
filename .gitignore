@@ -1,0 +1,69 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Pytest / Testing / Virtualenvs
+.pytest_cache/
+.venv/
+venv/
+
+# Python package build intermediates
+build/
+*.egg-info/
+
+# TeX build intermediates
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Local-only thesis, agent, planning, and archive files (kept on disk, not published)
+/AGENTS.md
+/Values.md
+/EXPERIMENT_EXPLANATION.md
+/report/
+/findings/
+/evidence/
+/tasks/
+/specifications/
+/Followup.txt
+fix.md
+fix*.md
+Fix Plan*.md
+*Fix Plan*.md
+
+# Agent tools and large local experiment outputs
+graphify-out/
+/output/
+/archive/
+/Research Archive/
+/xgboost-workspace-archive-*/
+
+# Local ephemeral run outputs and unpacked Phase B archive (225 MB evaluations.jsonl)
+/results/extended_*/
+/results/prospective_*/
+/results/protocol_smoke/
+/results/verification_smoke/
+/results/run_*/
+/results/phase_b/imdb/
+/results/phase_b/imdb_words/
+/results/phase_b/auto_shutdown.log
+/results/phase_b/completion.json
+/results/phase_b/experiment_summary.json
+/results/phase_b/imdb_analysis.json
+/results/phase_b_calibration/
+**/smoke_*/
+**/smoke_verification/
+**/smoke_test/
+
+# Local dataset caches (fetched on demand via prepare stages)
+/data/
+/scripts/phase_b/data/
+/scripts/phase_b/results/
+/scripts/phase_a_c/results/
